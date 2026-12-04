@@ -137,8 +137,10 @@ ordination_html <- function() {
   grp <- vapply(tags, paper_group, "")
   pts <- vapply(seq_along(x), function(i) {
     s <- group_style[[grp[i]]]
-    sprintf("<span class=\"pt\" title=\"%s (%d)\" style=\"left:%.1f%%;top:%.1f%%;background:%s;border-color:%s;border-radius:%s;transform:%s\"></span>",
-            esc(pubs$title[i]), pubs$year[i], x[i], y[i], if (s$fill) s$col else "transparent", s$stroke, s$radius, s$rot)
+    cls <- paste0("pt", if (x[i] > 70) " tip-left" else if (x[i] < 30) " tip-right" else "", if (y[i] < 22) " tip-below" else "")
+    sprintf("<a class=\"%s\" href=\"%s\" data-tip=\"%s (%d)\" aria-label=\"%s (%d)\" style=\"left:%.1f%%;top:%.1f%%\"><i style=\"background:%s;border-color:%s;border-radius:%s;transform:%s\"></i></a>",
+            cls, pubs$doi[i], esc(pubs$title[i]), pubs$year[i], esc(pubs$title[i]), pubs$year[i], x[i], y[i],
+            if (s$fill) s$col else "transparent", s$stroke, s$radius, s$rot)
   }, "")
   labs <- vapply(names(group_style), function(g) {
     if (!any(grp == g)) return("")
@@ -148,5 +150,5 @@ ordination_html <- function() {
   paste0("<figure><div class=\"frs-ord\"><div class=\"ylab\">PCoA 2 (", pct[2], "%)</div><div class=\"plotcol\"><div class=\"plot\">",
          paste(pts, collapse = ""), paste(labs, collapse = ""), "</div><div class=\"xlab\">PCoA 1 (", pct[1], "%)</div></div></div>",
          "<figcaption>FIG. 3. Ordination of publications (n = ", nrow(pubs), "; PCoA, Jaccard) by topic. ",
-         "● bumble bee biology ○ wild bees &amp; cities ■ fire, forests &amp; flowers ◇ global change. Hover a point for the paper.</figcaption></figure>")
+         "● bumble bee biology ○ wild bees &amp; cities ■ fire, forests &amp; flowers ◇ global change. Hover over or tap a point to see the paper; click to open it.</figcaption></figure>")
 }
