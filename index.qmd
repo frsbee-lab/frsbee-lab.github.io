@@ -55,7 +55,10 @@ if (isTRUE(v$recruiting)) cat('<a class="frs-stamp" href="join.qmd">RECEIVED<sma
 #| output: asis
 # Fig. 1 photo and caption come from _variables.yml (*text* becomes italics)
 cap <- gsub("\\*([^*]+)\\*", "<i>\\1</i>", esc(v[["fig1-caption"]]))
-cat(sprintf('<figure class="frs-fig1"><img src="%s" alt="Field photo"><figcaption>%s</figcaption></figure>', v[["fig1-image"]], cap))
+credit <- v[["fig1-credit"]]
+if (!is.null(credit) && nzchar(credit)) cap <- paste0(cap, ' <span class="frs-credit">', esc(credit), '</span>')
+alt <- if (is.null(v[["fig1-alt"]])) "Field photo" else v[["fig1-alt"]]
+cat(sprintf('<figure class="frs-fig1"><img src="%s" alt="%s"><figcaption>%s</figcaption></figure>', v[["fig1-image"]], esc(alt), cap))
 ```
 
 ::: {.frs-section #news}
