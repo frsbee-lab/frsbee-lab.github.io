@@ -74,14 +74,19 @@ figcaption, .frs-caption { margin-top: 12px; font-size: 15px; line-height: 1.5; 
 .frs-more { margin: 16px 0 0; font-size: 15px; }
 
 // News listing
-.frs-news-lead { text-decoration: none; display: flex; flex-wrap: wrap; gap: 24px; padding: 22px 0; border-top: 2px solid $ink; }
+.frs-news-lead, .frs-news-item { position: relative; }
+.frs-news-lead { display: flex; flex-wrap: wrap; gap: 24px; padding: 22px 0; border-top: 2px solid $ink; }
 .frs-news-lead .img { flex: 1 1 280px; height: 200px; border: 1px solid $ink; background: $tan center / cover no-repeat; }
 .frs-news-lead .body { flex: 999 1 340px; min-width: 0; }
-.frs-news-lead h3 { font-size: 24px; line-height: 1.25; margin: 0 0 10px; font-weight: 700; }
-.frs-news-lead p { margin: 0; font-size: 16px; line-height: 1.6; }
-.frs-news-item { text-decoration: none; display: block; padding: 18px 0; border-top: 1px solid $ink; }
+.frs-news-lead .t { font-size: 24px; line-height: 1.25; margin: 0 0 10px; font-weight: 700; }
+.frs-news-item { padding: 18px 0; border-top: 1px solid $ink; }
 .frs-news-item:last-child { border-bottom: 1px solid $ink; }
-.frs-news-item .t { font-weight: 700; font-size: 18px; }
+.frs-news-item .t { font-weight: 700; font-size: 18px; margin-bottom: 4px; }
+.frs-news-lead .desc, .frs-news-item .desc { font-size: 16px; line-height: 1.6; }
+.frs-news-item .desc { font-size: 15px; }
+a.stretched { text-decoration: none; }
+a.stretched::after { content: ""; position: absolute; inset: 0; }
+.frs-news-lead:hover .t, .frs-news-item:hover .t { text-decoration: underline; text-underline-offset: 4px; }
 .frs-meta { font-size: 13px; margin-bottom: 8px; }
 .frs-tag { border: 1px solid $teal; color: $teal; padding: 2px 8px; margin-right: 8px; text-transform: uppercase; }
 
@@ -159,3 +164,4 @@ main.content img { max-width: 100%; }
 .frs-logo { width: 210px; height: 210px; display: block; }
 .frs-title-text { min-width: 0; }
 @media (max-width: 820px) { .frs-logo { width: 150px; height: 150px; } }
+.frs-news-lead .t a, .frs-news-item .t a { color: inherit; font-weight: 700; }
