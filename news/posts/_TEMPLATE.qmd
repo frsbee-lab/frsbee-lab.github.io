@@ -1,0 +1,16 @@
+---
+# HOW TO WRITE A POST
+# 1. Make a new folder in news/posts/ named YYYY-MM-DD-short-title, e.g. 2027-05-14-first-queens
+# 2. Copy this file into it and rename it index.qmd
+# 3. Drop your photos into the same folder (or images/news/) and point "image" at one of them.
+title: "Post title"
+description: "One or two sentences shown on the homepage."
+date: 2027-01-01
+author: "Your Name"
+categories: [Field note]   # Field note, News, or New paper
+image: photo.jpg
+---
+
+Write the post here. Add a photo inline like this:
+
+![Caption for the photo.](photo.jpg)

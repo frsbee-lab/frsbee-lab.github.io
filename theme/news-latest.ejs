@@ -1,0 +1,21 @@
+<%
+const authorOf = (item) => Array.isArray(item.author) ? item.author.join(', ') : (item.author || '');
+const tagOf = (item) => (item.categories && item.categories.length) ? item.categories[0] : 'News';
+%>
+<% for (let i = 0; i < items.length; i++) { const item = items[i]; %>
+<% if (i === 0) { %>
+<a class="frs-news-lead" href="<%- item.path %>" <%= metadataAttrs(item) %>>
+<div class="img" style="<%- item.image ? `background-image: url('${item.image}')` : '' %>"></div>
+<div class="body">
+<div class="frs-meta"><span class="frs-tag"><%= tagOf(item) %></span><%= item.date %><% if (authorOf(item)) { %> · <%= authorOf(item) %><% } %></div>
+<h3><%= item.title %></h3>
+<% if (item.description) { %><p><%= item.description %></p><% } %>
+</div>
+</a>
+<% } else { %>
+<a class="frs-news-item" href="<%- item.path %>" <%= metadataAttrs(item) %>>
+<div class="frs-meta"><span class="frs-tag"><%= tagOf(item) %></span><%= item.date %></div>
+<div class="t"><%= item.title %></div>
+</a>
+<% } %>
+<% } %>

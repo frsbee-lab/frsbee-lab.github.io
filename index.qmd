@@ -1,0 +1,135 @@
+---
+pagetitle: "FRSBEE Lab · Colorado State University"
+listing:
+  - id: latest-news
+    contents: news/posts
+    sort: "date desc"
+    max-items: 4
+    template: theme/news-latest.ejs
+    date-format: "D MMM YYYY"
+  - id: personnel-table
+    contents:
+      - people/*.qmd
+      - "!people/index.qmd"
+    sort: ["order", "title"]
+    template: theme/people-table.ejs
+---
+
+```{r}
+#| include: false
+source("R/site-helpers.R")
+v <- yaml::read_yaml("_variables.yml")
+```
+
+::: {.frs-title}
+# THE FRSBEE LAB
+
+[Forest & Rangeland Stewardship<br>Bee Ecology & Entomology]{.acronym style="display:block"}
+
+[Colorado State University, Fort Collins, Colorado]{.place style="display:block"}
+
+[Principal Investigator: [John M. Mola](people/john-mola.qmd)]{.pi style="display:block"}
+
+```{r}
+#| output: asis
+if (isTRUE(v$recruiting)) cat('<a class="frs-stamp" href="join.qmd">RECEIVED<small>APPLICATIONS FOR</small>GRAD STUDENTS</a>')
+```
+:::
+
+:::: {.frs-abstract-row}
+::: {.frs-abstract}
+**ABSTRACT.**—Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Cras mattis consectetur purus sit amet fermentum. Donec sed odio dui. Nullam quis risus eget urna mollis ornare vel eu leo.
+
+*Key words:* *Bombus*, movement ecology, urban ecology, pollinator conservation
+:::
+
+::: {.frs-currently}
+[CURRENTLY →]{.label style="display:block"}
+{{< var currently >}}
+
+[{{< var currently-signed >}}]{.signed style="display:block"}
+:::
+::::
+
+```{r}
+#| output: asis
+# Fig. 1 photo and caption come from _variables.yml (*text* becomes italics)
+cap <- gsub("\\*([^*]+)\\*", "<i>\\1</i>", esc(v[["fig1-caption"]]))
+cat(sprintf('<figure class="frs-fig1"><img src="%s" alt="Field photo"><figcaption>%s</figcaption></figure>', v[["fig1-image"]], cap))
+```
+
+::: {.frs-section #news}
+## [1]{.num .n1}NEWS & FIELD NOTES {.unnumbered .unlisted}
+
+[News, field notes and new papers from the lab.]{.frs-sub style="display:block"}
+
+::: {#latest-news}
+:::
+
+[All news & field notes →](news/index.qmd){.frs-more style="display:inline-block"}
+:::
+
+::: {.frs-section #personnel}
+## [2]{.num .n2}PERSONNEL {.unnumbered .unlisted}
+
+[TABLE 1. Current members of the laboratory.]{.frs-sub style="display:block"}
+
+::: {#personnel-table}
+:::
+
+[See also: former members →](people/index.qmd){.frs-more style="display:inline-block"}
+:::
+
+::: {.frs-section #scope}
+## [3]{.num .n3}RESEARCH THEMES & SCOPE {.unnumbered .unlisted}
+
+::: {.frs-intro}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.
+:::
+
+```{r}
+#| output: asis
+cat('<div class="frs-figs">', timeline_html(), ordination_html(), '</div>')
+cat('<p class="frs-figs-note">Figures generated automatically from OpenAlex; last updated ', format(Sys.Date(), "%d %b %Y"), '.</p>', sep = "")
+```
+:::
+
+::: {.frs-section #literature}
+## [4]{.num .n4}LITERATURE CITED {.unnumbered .unlisted}
+
+[Five most recent papers]{.frs-sub style="display:block"}
+
+```{r}
+#| output: asis
+cat(refs_html(5))
+```
+
+[Complete list of publications →](publications.qmd){.frs-more style="display:inline-block"}
+:::
+
+::: {.frs-back}
+::: {.short-rule}
+:::
+
+:::: {.cols}
+::: {}
+[CORRESPONDENCE]{.k}<br>
+John M. Mola, Principal Investigator<br>
+<john.mola@colostate.edu>
+:::
+
+::: {}
+[MAILING ADDRESS]{.k}<br>
+Forest and Rangeland Stewardship<br>
+1472 Campus Delivery<br>
+Fort Collins, CO 80523-1472
+:::
+
+::: {}
+[AFFILIATION]{.k}<br>
+Department of Forest and Rangeland Stewardship, Warner College of Natural Resources, Colorado State University
+:::
+::::
+
+Prospective students and collaborators: see [Join the lab](join.qmd). Extension resources and the Annual First Bumble Bee Contest are under [Outreach](outreach.qmd).
+:::

@@ -1,0 +1,15 @@
+---
+title: "Personnel"
+listing:
+  contents:
+    - "*.qmd"
+    - "!index.qmd"
+  sort: ["order", "title"]
+  template: ../theme/people-table.ejs
+---
+
+Current members of the laboratory.
+
+## Former members
+
+[List alumni here: Name, degree, year, where they went next.]

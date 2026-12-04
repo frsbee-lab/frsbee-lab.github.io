@@ -1,0 +1,40 @@
+# FRSBEE Lab website
+
+Source for the Forest & Rangeland Stewardship Bee Ecology & Entomology (FRSBEE) Lab website, built with [Quarto](https://quarto.org).
+Every change saved to `main` rebuilds the site automatically (takes ~3–5 minutes) and publishes it to **https://frsbee-lab.github.io**.
+
+> This is a test site. It's hidden from search engines until launch (see `theme/head.html`). molalab.org is still the live site.
+
+You can do everything below in the browser on GitHub — no installs needed. Open a file, click the ✏️ pencil to edit, then **Commit changes**.
+
+## Add yourself to the lab
+
+1. Upload a photo to `images/people/` (**Add file → Upload files**), named like `jane-doe.jpg`.
+2. Open `people/_TEMPLATE.qmd`, copy its contents, then in the `people/` folder choose **Add file → Create new file** and name it `jane-doe.qmd`.
+3. Paste, fill in your name, role, study areas and the photo path, and write a short bio.
+4. Commit. You'll appear in Table 1 on the homepage after the rebuild.
+
+## Write a news post or field note
+
+1. In `news/posts/`, choose **Add file → Create new file** and type a name like `2027-05-14-first-queens/index.qmd` (the slash makes the folder).
+2. Paste in the contents of `news/posts/_TEMPLATE.qmd` and fill it in.
+3. Upload photos into that same folder (or `images/news/`) and point `image:` at one.
+4. The newest four posts show on the homepage.
+
+## Change homepage text
+
+| What | Where |
+|---|---|
+| "Currently" note, Fig. 1 photo and caption, recruiting stamp | `_variables.yml` |
+| Abstract, key words, themes intro, contact info | `index.qmd` |
+| Join / Outreach pages | `join.qmd`, `outreach.qmd` |
+| Colors, fonts, layout | `theme/textbook.scss` |
+
+## Publications and the themes figures
+
+- `data/publications.csv` is refreshed from OpenAlex on every build (and every Monday) by `R/update-publications.R`. Literature Cited and `publications.qmd` read from it.
+- Figs. 2 and 3 group papers by topic. Tags for existing papers are set by hand in `data/paper-topics.csv`; new papers are tagged automatically using the keyword patterns in `data/topics.csv`. To fix a paper's tags, add or edit its row in `paper-topics.csv`.
+
+## Preview locally (optional)
+
+Install Quarto and R (with `knitr`, `rmarkdown`, `jsonlite`, `yaml`), then run `quarto preview` in this folder.

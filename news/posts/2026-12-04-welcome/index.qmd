@@ -1,0 +1,10 @@
+---
+title: "The new FRSBEE Lab website is under construction"
+description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec id elit non mi porta gravida at eget metus."
+date: 2026-12-04
+author: "John M. Mola"
+categories: [News]
+image: ../../../images/news/placeholder.svg
+---
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. This is a sample post — delete this folder once real posts exist.

@@ -1,0 +1,138 @@
+/*-- scss:defaults --*/
+// 70s textbook palette
+$mustard: #D9A23B;
+$orange:  #D2692A;
+$rust:    #A6402B;
+$olive:   #6F7A35;
+$teal:    #2F6F73;
+$ink:     #222019;
+$paper:   #F4EAD5;
+$tan:     #E3C79A;
+$rule-soft: #C9C2B0;
+
+$body-bg: $paper;
+$body-color: $ink;
+$link-color: $ink;
+$link-hover-color: $teal;
+$font-family-sans-serif: "Courier Prime", "Courier New", monospace;
+$font-family-monospace: "Courier Prime", "Courier New", monospace;
+$font-size-root: 17px;
+$headings-font-weight: 700;
+
+/*-- scss:rules --*/
+body { font-family: "Courier Prime", "Courier New", monospace; background: $paper; color: $ink; }
+a { color: $ink; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: $teal; }
+
+// Constrain everything to a typed-page column
+#quarto-content, .frs-header-wrap, .frs-footer-wrap { max-width: 1120px; margin-left: auto; margin-right: auto; padding-left: 48px; padding-right: 48px; }
+#quarto-content { display: block !important; }
+main.content { margin-top: 0; }
+@media (max-width: 640px) {
+  #quarto-content, .frs-header-wrap, .frs-footer-wrap { padding-left: 20px; padding-right: 20px; }
+}
+
+// Five-colour stripe
+.frs-stripes { width: 100vw; margin-left: calc(50% - 50vw); height: 30px; background: linear-gradient($mustard 0 20%, $orange 20% 40%, $rust 40% 60%, $olive 60% 80%, $teal 80% 100%); }
+
+// Running head (citation line + nav)
+.frs-header-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; padding-top: 26px; padding-bottom: 12px; font-size: 15px; }
+.frs-header-inner { border-bottom: 2px solid $ink; }
+.frs-header-inner nav { display: flex; flex-wrap: wrap; gap: 22px; }
+
+// Title block
+.frs-title { position: relative; text-align: center; padding: 80px 0 48px; }
+.frs-title h1 { font-size: clamp(40px, 7vw, 64px); font-weight: 700; margin: 0 0 22px; letter-spacing: 0.06em; color: $rust;
+  text-decoration: underline; text-decoration-color: $mustard; text-underline-offset: 12px; text-decoration-thickness: 6px; border: 0; }
+.frs-title .acronym { font-size: clamp(19px, 2.6vw, 26px); line-height: 1.45; margin: 0 auto 14px; max-width: 860px; }
+.frs-title .place { font-size: 17px; font-style: italic; margin: 0; }
+.frs-title .pi { font-size: 17px; margin: 14px 0 0; }
+.frs-stamp { position: absolute; right: 8px; top: 44px; transform: rotate(-8deg); border: 3px solid $teal; border-radius: 6px; color: $teal; padding: 10px 16px; font-weight: 700; font-size: 18px; letter-spacing: 0.1em; text-decoration: none; text-align: center; line-height: 1.35; opacity: 0.9; }
+.frs-stamp small { font-size: 14px; font-weight: 400; display: block; }
+
+// Abstract + currently
+.frs-abstract-row { display: flex; flex-wrap: wrap; gap: 40px; padding: 8px 0 40px; }
+.frs-abstract { flex: 999 1 560px; min-width: 0; border-top: 1px solid $ink; border-bottom: 1px solid $ink; padding: 22px 0; line-height: 1.75; }
+.frs-abstract p { margin: 0 0 14px; }
+.frs-abstract p:last-child { margin: 0; font-size: 15px; }
+.frs-currently { flex: 1 1 240px; min-width: 0; align-self: center; transform: rotate(-1.5deg); color: $teal; font-size: 16px; line-height: 1.6; border: 1px dashed $teal; padding: 16px; }
+.frs-currently .label { font-weight: 700; margin-bottom: 6px; }
+.frs-currently .signed { margin-top: 10px; font-size: 14px; }
+
+// Figures
+.frs-fig1 { margin: 0; padding-bottom: 56px; border-bottom: 1px solid $ink; }
+.frs-fig1 img { width: 100%; height: 460px; object-fit: cover; border: 1px solid $ink; background: $tan; display: block; }
+figcaption, .frs-caption { margin-top: 12px; font-size: 15px; line-height: 1.5; text-align: left; color: $ink; }
+
+// Section headings with numbered circles
+.frs-section { padding: 56px 0; border-bottom: 1px solid $ink; }
+.frs-section:last-of-type { border-bottom: 0; }
+.frs-section h2, .frs-h2 { font-size: 24px; font-weight: 700; margin: 0 0 8px; letter-spacing: 0.08em; text-align: center; border: 0; }
+.frs-section h2 .num, .frs-h2 .num { display: inline-flex; width: 36px; height: 36px; border-radius: 50%; color: #FFF; align-items: center; justify-content: center; margin-right: 12px; vertical-align: middle; }
+.n1 { background: $orange; } .n2 { background: $rust; } .n3 { background: $olive; } .n4 { background: $teal; }
+.frs-sub { margin: 0 0 24px; text-align: center; font-size: 15px; font-style: italic; }
+.frs-more { margin: 16px 0 0; font-size: 15px; }
+
+// News listing
+.frs-news-lead { text-decoration: none; display: flex; flex-wrap: wrap; gap: 24px; padding: 22px 0; border-top: 2px solid $ink; }
+.frs-news-lead .img { flex: 1 1 280px; height: 200px; border: 1px solid $ink; background: $tan center / cover no-repeat; }
+.frs-news-lead .body { flex: 999 1 340px; min-width: 0; }
+.frs-news-lead h3 { font-size: 24px; line-height: 1.25; margin: 0 0 10px; font-weight: 700; }
+.frs-news-lead p { margin: 0; font-size: 16px; line-height: 1.6; }
+.frs-news-item { text-decoration: none; display: block; padding: 18px 0; border-top: 1px solid $ink; }
+.frs-news-item:last-child { border-bottom: 1px solid $ink; }
+.frs-news-item .t { font-weight: 700; font-size: 18px; }
+.frs-meta { font-size: 13px; margin-bottom: 8px; }
+.frs-tag { border: 1px solid $teal; color: $teal; padding: 2px 8px; margin-right: 8px; text-transform: uppercase; }
+
+// Personnel table
+.frs-table-wrap { overflow-x: auto; }
+table.frs-people { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 16px; }
+table.frs-people thead tr { border-top: 2px solid $ink; border-bottom: 1px solid $ink; }
+table.frs-people tbody tr:last-child { border-bottom: 2px solid $ink; }
+table.frs-people th, table.frs-people td { padding: 8px; text-align: left; vertical-align: middle; border: 0; }
+table.frs-people .avatar { width: 44px; height: 44px; border-radius: 50%; border: 1px solid $ink; object-fit: cover; background: $tan; display: block; }
+
+// Themes figures
+.frs-intro { margin: 0 auto 32px; max-width: 760px; text-align: center; line-height: 1.65; }
+.frs-figs { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
+.frs-figs figure { flex: 1 1 460px; min-width: 0; margin: 0; }
+.frs-timeline { border-top: 2px solid $ink; border-bottom: 2px solid $ink; padding: 12px 0; overflow-x: auto; }
+.frs-timeline .tl-grid { min-width: 440px; }
+.frs-timeline .tl-row { display: grid; grid-template-columns: 158px repeat(var(--ncol), minmax(0, 1fr)); align-items: center; height: 26px; border-bottom: 1px dotted $rule-soft; margin: 0; }
+.frs-timeline .tl-row.axis { border: 0; height: auto; padding-top: 6px; font-size: 11px; text-align: center; }
+.frs-timeline .lab { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.frs-timeline .cell { display: flex; justify-content: center; }
+.frs-timeline .dot { border-radius: 50%; display: block; }
+.frs-ord { display: flex; gap: 6px; }
+.frs-ord .ylab { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 11px; text-align: center; }
+.frs-ord .plotcol { flex: 1; min-width: 0; }
+.frs-ord .plot { position: relative; height: 330px; border-left: 2px solid $ink; border-bottom: 2px solid $ink;
+  background-image: linear-gradient(#E4DDCB 1px, transparent 1px), linear-gradient(90deg, #E4DDCB 1px, transparent 1px); background-size: 25% 25%; }
+.frs-ord .pt { position: absolute; width: 11px; height: 11px; margin: -5px 0 0 -5px; box-sizing: border-box; border: 2px solid; }
+.frs-ord .grp { position: absolute; font-size: 12px; font-weight: 700; }
+.frs-ord .xlab { text-align: center; font-size: 11px; margin-top: 6px; }
+.frs-figs-note { margin: 18px 0 0; font-size: 13px; font-style: italic; }
+
+// Literature cited
+.frs-refs { display: flex; flex-direction: column; gap: 14px; font-size: 16px; line-height: 1.6; max-width: 860px; }
+.frs-refs p { margin: 0; padding-left: 40px; text-indent: -40px; }
+.frs-refs a { color: $teal; }
+
+// Back matter
+.frs-back { padding: 40px 0 48px; font-size: 15px; line-height: 1.7; }
+.frs-back .short-rule { width: 160px; border-top: 1px solid $ink; margin-bottom: 18px; }
+.frs-back .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+.frs-back .k { font-weight: 700; }
+.frs-back p { margin: 22px 0 0; font-style: italic; }
+
+// Footer
+.frs-footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 22px; padding-bottom: 40px; font-size: 14px; border-top: 2px solid $ink; }
+
+// Inner pages (news posts, people, publications)
+main.content h1.title, .frs-page-title { font-size: 40px; font-weight: 700; color: $rust; letter-spacing: 0.04em; margin: 48px 0 8px; }
+main.content h2 { font-size: 24px; font-weight: 700; letter-spacing: 0.06em; border: 0; }
+main.content img { max-width: 100%; }
+.quarto-title-meta, #title-block-header .description { font-size: 15px; }
+.frs-section .quarto-listing { min-height: 0; margin-bottom: 0; }
+.frs-section .listing-no-matching { display: none; }

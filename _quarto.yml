@@ -1,0 +1,27 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - images/
+
+website:
+  title: "FRSBEE Lab"
+  description: "Forest & Rangeland Stewardship Bee Ecology & Entomology Lab, Colorado State University"
+  site-url: "https://frsbee-lab.github.io"
+  favicon: images/figures/favicon.svg
+
+format:
+  html:
+    theme: [cosmo, theme/textbook.scss]
+    toc: false
+    page-layout: full
+    title-block-style: none
+    include-in-header: theme/head.html
+    include-before-body: theme/header.html
+    include-after-body: theme/footer.html
+    link-external-newwindow: true
+
+execute:
+  echo: false
+  warning: false
+  message: false

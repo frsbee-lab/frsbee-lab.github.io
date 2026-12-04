@@ -1,0 +1,15 @@
+---
+title: "Literature Cited"
+---
+
+```{r}
+#| include: false
+source("R/site-helpers.R")
+```
+
+All publications from the laboratory, newest first. Updated automatically from OpenAlex.
+
+```{r}
+#| output: asis
+cat(refs_html())
+```

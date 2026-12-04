@@ -1,0 +1,11 @@
+---
+title: "John M. Mola"
+role: "Principal Investigator"
+study-areas: "Bumble bee movement ecology; urban pollinators; Bombus affinis conservation"
+image: ../images/people/john-mola.svg
+order: 1
+---
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.
+
+**Email:** <john.mola@colostate.edu>

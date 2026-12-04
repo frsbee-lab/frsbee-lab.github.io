@@ -1,0 +1,128 @@
+# Helpers used by index.qmd and publications.qmd to draw the figures and reference lists.
+# Base R only (plus yaml, which comes with rmarkdown).
+
+esc <- function(x) {
+  x <- gsub("&", "&amp;", x, fixed = TRUE)
+  x <- gsub("<", "&lt;", x, fixed = TRUE)
+  gsub(">", "&gt;", x, fixed = TRUE)
+}
+
+read_pubs <- function() {
+  p <- read.csv("data/publications.csv", stringsAsFactors = FALSE, encoding = "UTF-8")
+  p[order(-p$year), ]
+}
+
+# ---- Reference formatting, old-journal style -------------------------------
+# "John M. Mola" -> first author "MOLA, J. M."; later authors "J. M. MOLA"
+initials <- function(given) {
+  parts <- strsplit(trimws(given), "[ ]+")[[1]]
+  paste(vapply(parts, function(p) if (grepl("\\.$", p) && nchar(p) <= 3) p else paste0(substr(p, 1, 1), "."), ""), collapse = " ")
+}
+split_name <- function(n) {
+  parts <- strsplit(trimws(n), " ")[[1]]
+  list(family = parts[length(parts)], given = paste(parts[-length(parts)], collapse = " "))
+}
+fmt_authors <- function(authors) {
+  a <- trimws(strsplit(authors, ";")[[1]])
+  a <- a[nzchar(a)]
+  first <- split_name(a[1])
+  lead <- paste0(toupper(first$family), ", ", initials(first$given))
+  if (length(a) == 1) return(paste0(lead, "."))
+  if (length(a) > 3) return(paste0(lead, ", ET AL."))
+  rest <- vapply(a[-1], function(n) { s <- split_name(n); paste(initials(s$given), toupper(s$family)) }, "")
+  if (length(rest) == 1) return(paste0(lead, ", AND ", rest, "."))
+  paste0(lead, ", ", paste(rest[-length(rest)], collapse = ", "), ", AND ", rest[length(rest)], ".")
+}
+ref_html <- function(p) {
+  title <- sub("([^.?!])$", "\\1.", esc(p$title))
+  paste0("<p>", esc(fmt_authors(p$authors)), " ", p$year, ". ", title, " <i>", esc(p$journal), "</i>. ",
+         "<a href=\"", p$doi, "\">doi ↗</a></p>")
+}
+refs_html <- function(n = Inf) {
+  p <- read_pubs()
+  p <- head(p, min(n, nrow(p)))
+  paste0("<div class=\"frs-refs\">\n", paste(vapply(seq_len(nrow(p)), function(i) ref_html(p[i, ]), ""), collapse = "\n"), "\n</div>")
+}
+
+# ---- Topic tags --------------------------------------------------------------
+# Hand-set tags in data/paper-topics.csv win; any newer paper is tagged by the
+# keyword patterns in data/topics.csv (matched against title + OpenAlex keywords).
+topic_table <- function() read.csv("data/topics.csv", stringsAsFactors = FALSE)
+paper_tags <- function(pubs, topics) {
+  manual <- read.csv("data/paper-topics.csv", stringsAsFactors = FALSE)
+  lapply(seq_len(nrow(pubs)), function(i) {
+    m <- manual$tags[tolower(manual$doi) == tolower(pubs$doi[i])]
+    if (length(m) && nzchar(m[1])) return(strsplit(m[1], ";")[[1]])
+    txt <- tolower(paste(pubs$title[i], pubs$keywords[i]))
+    topics$tag[vapply(topics$pattern, function(pt) grepl(pt, txt, perl = TRUE), TRUE)]
+  })
+}
+paper_group <- function(tags) {
+  if (any(tags %in% c("fire", "forest"))) return("fire")
+  if (any(tags %in% c("climate", "vert")) && !("bumble" %in% tags)) return("global")
+  if ("bumble" %in% tags) return("bumble")
+  if (all(tags %in% c("poll", "phen"))) return("fire")
+  "urban"
+}
+
+group_style <- list(
+  bumble = list(col = "#D9A23B", stroke = "#7A5208", fill = TRUE,  radius = "50%", rot = "none",          label = "Bumble bee biology",       labcol = "#7A5208"),
+  urban  = list(col = "#2F6F73", stroke = "#2F6F73", fill = FALSE, radius = "50%", rot = "none",          label = "Wild bees &amp; cities",   labcol = "#2F6F73"),
+  fire   = list(col = "#A6402B", stroke = "#A6402B", fill = TRUE,  radius = "0",   rot = "none",          label = "Fire, forests &amp; flowers", labcol = "#A6402B"),
+  global = list(col = "#6F7A35", stroke = "#6F7A35", fill = FALSE, radius = "0",   rot = "rotate(45deg)", label = "Global change",            labcol = "#6F7A35")
+)
+
+# ---- Fig. 2: topics through time --------------------------------------------
+timeline_html <- function(n_rows = 12) {
+  pubs <- read_pubs(); topics <- topic_table()
+  tags <- paper_tags(pubs, topics)
+  counts <- vapply(topics$tag, function(t) sum(vapply(tags, function(x) t %in% x, TRUE)), 0)
+  top <- topics[order(-counts), ][seq_len(min(n_rows, nrow(topics))), ]
+  top <- top[counts[top$tag] > 0, ]
+  yrs <- seq(min(pubs$year), max(pubs$year))
+  rows <- vapply(seq_len(nrow(top)), function(r) {
+    t <- top$tag[r]; col <- group_style[[top$group[r]]]$col
+    cells <- vapply(yrs, function(y) {
+      n <- sum(vapply(seq_along(tags), function(i) pubs$year[i] == y && t %in% tags[[i]], TRUE))
+      sz <- if (n == 0) 0 else if (n == 1) 11 else 18
+      sprintf("<span class=\"cell\"><span class=\"dot\" style=\"width:%dpx;height:%dpx;background:%s\"></span></span>", sz, sz, col)
+    }, "")
+    paste0("<div class=\"tl-row\"><span class=\"lab\">", esc(top$label[r]), "</span>", paste(cells, collapse = ""), "</div>")
+  }, "")
+  axis <- paste0("<div class=\"tl-row axis\"><span></span>", paste0("<span>'", substr(yrs, 3, 4), "</span>", collapse = ""), "</div>")
+  paste0("<figure><div class=\"frs-timeline\" style=\"--ncol:", length(yrs), "\"><div class=\"tl-grid\">",
+         paste(rows, collapse = ""), axis, "</div></div>",
+         "<figcaption>FIG. 2. Topics through time. Each dot is a publication on that topic in that year (larger = two).</figcaption></figure>")
+}
+
+# ---- Fig. 3: PCoA of papers by topic (Jaccard) --------------------------------
+ordination_html <- function() {
+  pubs <- read_pubs(); topics <- topic_table()
+  tags <- paper_tags(pubs, topics)
+  ok <- lengths(tags) > 0
+  pubs <- pubs[ok, ]; tags <- tags[ok]
+  X <- t(vapply(tags, function(x) as.integer(topics$tag %in% x), integer(nrow(topics))))
+  d <- dist(X, method = "binary")            # Jaccard dissimilarity for presence/absence
+  ord <- cmdscale(d, k = 2, eig = TRUE)
+  pos <- ord$eig[ord$eig > 0]
+  pct <- round(100 * ord$eig[1:2] / sum(pos))
+  set.seed(3)
+  xy <- ord$points + matrix(rnorm(length(ord$points), 0, 0.02), ncol = 2)
+  sc <- function(v) (v - min(v)) / (max(v) - min(v))
+  x <- 6 + sc(xy[, 1]) * 88; y <- 8 + sc(xy[, 2]) * 80
+  grp <- vapply(tags, paper_group, "")
+  pts <- vapply(seq_along(x), function(i) {
+    s <- group_style[[grp[i]]]
+    sprintf("<span class=\"pt\" title=\"%s (%d)\" style=\"left:%.1f%%;top:%.1f%%;background:%s;border-color:%s;border-radius:%s;transform:%s\"></span>",
+            esc(pubs$title[i]), pubs$year[i], x[i], y[i], if (s$fill) s$col else "transparent", s$stroke, s$radius, s$rot)
+  }, "")
+  labs <- vapply(names(group_style), function(g) {
+    if (!any(grp == g)) return("")
+    cx <- min(max(mean(x[grp == g]) - 10, 1), 70); cy <- min(max(mean(y[grp == g]) - 9, 1), 92)
+    sprintf("<span class=\"grp\" style=\"left:%.0f%%;top:%.0f%%;color:%s\">%s</span>", cx, cy, group_style[[g]]$labcol, group_style[[g]]$label)
+  }, "")
+  paste0("<figure><div class=\"frs-ord\"><div class=\"ylab\">PCoA 2 (", pct[2], "%)</div><div class=\"plotcol\"><div class=\"plot\">",
+         paste(pts, collapse = ""), paste(labs, collapse = ""), "</div><div class=\"xlab\">PCoA 1 (", pct[1], "%)</div></div></div>",
+         "<figcaption>FIG. 3. Ordination of publications (n = ", nrow(pubs), "; PCoA, Jaccard) by topic. ",
+         "● bumble bee biology ○ wild bees &amp; cities ■ fire, forests &amp; flowers ◇ global change. Hover a point for the paper.</figcaption></figure>")
+}

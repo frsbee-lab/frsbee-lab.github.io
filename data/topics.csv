@@ -1,0 +1,21 @@
+tag,label,group,pattern
+bumble,Bumble bees,bumble,bumble ?bee|bombus|bumblebee
+wild,Wild & solitary bees,urban,wild bee|solitary bee|native bee|\bbees\b
+move,Movement & foraging,bumble,movement|foraging|dispersal|flight
+fire,Wildfire & fire ecology,fire,fire|flammab
+forest,Forests,fire,forest|canopy|conifer
+affinis,Bombus affinis,bumble,affinis|rusty patched
+samp,Sampling methods,bumble,sampling|survey|detection|capture|clipping|methods
+urban,Urban ecology,urban,urban|city|cities|park
+honey,Honey bees,urban,honey ?bee|apis
+pest,Pesticides,bumble,pesticide|neonic|imidacloprid
+climate,Climate & drought,global,climate|drought
+poll,Pollination biology,urban,pollination|floral|flower
+nest,Overwintering & nesting,bumble,nest|overwinter
+phen,Phenology,fire,phenolog
+decl,Pollinator declines,bumble,decline
+plant,Flower plantings,urban,planting|native plant
+vert,Vertebrate wildlife,global,vertebrate|wildlife
+exotic,Exotic bees,urban,exotic|invasi
+public,Public attitudes,urban,public|knowledge|willingness|survey of residents
+gen,Conservation genetics,bumble,genetic|genomic

@@ -1,0 +1,9 @@
+---
+title: "News & Field Notes"
+listing:
+  contents: posts
+  sort: "date desc"
+  type: table
+  fields: [date, title, categories, author]
+  date-format: "D MMM YYYY"
+---
