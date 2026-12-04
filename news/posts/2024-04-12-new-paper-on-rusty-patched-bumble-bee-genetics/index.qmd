@@ -1,0 +1,17 @@
+---
+title: "New paper on Rusty Patched Bumble Bee Genetics"
+description: "Our paper on Rusty Patched Bumble Bee (Bombus affinis) genetics is out in Journal of Insect Ecology."
+date: 2024-04-12
+author: "John M. Mola"
+categories: [New paper]
+# Imported from the old WordPress site (molalab.org).
+---
+Our paper on Rusty Patched Bumble Bee (*Bombus affinis*) genetics is out in [*Journal of Insect Ecology*.](https://doi.org/10.1093/jisesa/ieae041) It's open access, so give it a read.
+
+There has also been a decent chunk of press coverage on it. You can see some of that below:
+
+-   [CSU Source](https://warnercnr.source.colostate.edu/rusty-patched-bumblebees-struggle-for-survival-found-in-its-genes/)
+-   [Minnesota Public Radio](https://www.mprnews.org/story/2024/04/09/study-finds-minnesota-state-bee-in-tough-shape)
+-   [CBS Minnesota (video)](https://www.youtube.com/watch?v=HztyR1pNZtg)
+-   [Entomology Today](https://entomologytoday.org/2024/04/09/genetic-analysis-conservation-endangered-rusty-patched-bumble-bee/)
+-   [E&E News](https://www.eenews.net/articles/big-dna-study-yields-clues-to-help-endangered-bumblebee/)

@@ -1,0 +1,11 @@
+---
+title: "Interested in Graduate School? Join us!"
+description: "The lab is accepting applications for master's or PhD students to join us at Colorado State University."
+date: 2022-10-12
+author: "John M. Mola"
+categories: [News]
+# Imported from the old WordPress site (molalab.org).
+---
+The lab is accepting applications for master's or PhD students to join us at Colorado State University. Students can apply through either the Forest and Rangeland Stewardship Department or the Graduate Degree Program in Ecology.
+
+To apply, [fill out this google form here](https://forms.gle/DFL28CLuPdx88oXUA). (Please note: this is just to collect your details for our lab, to actually apply to CSU, you'll go through the department websites)

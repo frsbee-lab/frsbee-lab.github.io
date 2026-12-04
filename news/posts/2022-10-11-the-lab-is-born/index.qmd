@@ -1,0 +1,9 @@
+---
+title: "The Lab is Born!"
+description: "October 3rd was John's first official day at CSU."
+date: 2022-10-11
+author: "John M. Mola"
+categories: [News]
+# Imported from the old WordPress site (molalab.org).
+---
+October 3rd was John's first official day at CSU. We're currently getting computers, cleaning out spaces, and otherwise getting stuff going. Soon we'll post flyers for a lab manager, work-study positions, and graduate students for Fall 2023. Keep an eye out!
