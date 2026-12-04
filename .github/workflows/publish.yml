@@ -33,6 +33,7 @@ jobs:
             any::rmarkdown
             any::jsonlite
             any::yaml
+            any::magick
 
       - name: Update publications from OpenAlex
         run: Rscript R/update-publications.R
