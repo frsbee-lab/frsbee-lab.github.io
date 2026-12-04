@@ -27,7 +27,8 @@ The `people/zz-placeholder-*.qmd` files are dummy entries to show the layout. De
 
 | What | Where |
 |---|---|
-| "Currently" note, Fig. 1 photo and caption, recruiting stamp | `_variables.yml` |
+| "Currently" note (newest at the top; older ones go to the archive page) | `data/currently.yml` |
+| Fig. 1 photo and caption, recruiting stamp | `_variables.yml` |
 | Abstract, key words, themes intro, contact info | `index.qmd` |
 | Join / Outreach pages | `join.qmd`, `outreach.qmd` |
 | Colors, fonts, layout | `theme/textbook.scss` |

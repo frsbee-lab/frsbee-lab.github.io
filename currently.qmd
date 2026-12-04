@@ -1,0 +1,14 @@
+---
+title: "Currently"
+---
+
+A running log of what the lab is up to, newest first.
+
+```{r}
+#| output: asis
+notes <- yaml::read_yaml("data/currently.yml")
+for (n in notes) {
+  cat(sprintf('\n::: {.frs-log-entry}\n[%s · %s]{.frs-log-date}\n\n%s\n:::\n',
+              format(as.Date(n$date), "%d %b %Y"), n$by, n$text))
+}
+```

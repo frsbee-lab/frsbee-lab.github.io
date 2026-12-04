@@ -43,12 +43,13 @@ if (isTRUE(v$recruiting)) cat('<a class="frs-stamp" href="join.qmd">RECEIVED<sma
 *Key words:* *Bombus*, movement ecology, urban ecology, pollinator conservation
 :::
 
-::: {.frs-currently}
-[CURRENTLY →]{.label style="display:block"}
-{{< var currently >}}
-
-[{{< var currently-signed >}}]{.signed style="display:block"}
-:::
+```{r}
+#| output: asis
+# Latest "Currently" note from data/currently.yml
+cur <- yaml::read_yaml("data/currently.yml")[[1]]
+cat(sprintf('\n::: {.frs-currently}\n[CURRENTLY →]{.label style="display:block"}\n\n%s\n\n[— %s, %s]{.signed style="display:block"}\n\n[Past notes →](currently.qmd){.frs-past}\n:::\n',
+            cur$text, cur$by, format(as.Date(cur$date), "%d %b %Y")))
+```
 ::::
 
 ```{r}

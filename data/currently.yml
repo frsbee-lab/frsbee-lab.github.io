@@ -1,0 +1,9 @@
+# "CURRENTLY" notes — the lab's running log.
+# Add a new entry at the TOP. The top entry shows on the homepage;
+# everything appears on the archive page (currently.qmd), newest first.
+# `text` can use Markdown: [link text](https://...), *italics*, **bold**.
+# Keep the text in double quotes.
+
+- date: 2026-12-04
+  by: JMM
+  text: "Researching and discussing the responsible use of Generative AI in Ecology. Ask us for paper recommendations!"

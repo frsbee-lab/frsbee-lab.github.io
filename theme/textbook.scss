@@ -147,3 +147,9 @@ main.content img { max-width: 100%; }
 .frs-section .quarto-listing { min-height: 0; margin-bottom: 0; }
 .frs-section .listing-no-matching { display: none; }
 .frs-credit { font-style: italic; opacity: 0.85; }
+.frs-currently .frs-past { display: inline-block; margin-top: 8px; font-size: 13px; color: inherit; }
+.frs-currently p { margin: 0; }
+.frs-log-entry { border-top: 1px dashed #2F6F73; padding: 14px 0; max-width: 760px; }
+.frs-log-entry:last-child { border-bottom: 1px dashed #2F6F73; }
+.frs-log-entry p { margin: 0; }
+.frs-log-date { display: block; font-size: 13px; color: #2F6F73; font-weight: 700; margin-bottom: 4px; }
