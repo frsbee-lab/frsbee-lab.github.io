@@ -153,3 +153,9 @@ main.content img { max-width: 100%; }
 .frs-log-entry:last-child { border-bottom: 1px dashed #2F6F73; }
 .frs-log-entry p { margin: 0; }
 .frs-log-date { display: block; font-size: 13px; color: #2F6F73; font-weight: 700; margin-bottom: 4px; }
+// Logo beside the title block
+.frs-title-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px 44px; }
+.frs-title-row > p { margin: 0; }
+.frs-logo { width: 210px; height: 210px; display: block; }
+.frs-title-text { min-width: 0; }
+@media (max-width: 820px) { .frs-logo { width: 150px; height: 150px; } }

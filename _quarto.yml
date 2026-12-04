@@ -4,12 +4,13 @@ project:
   pre-render: R/resize-images.R
   resources:
     - images/
+    - theme/*.png
 
 website:
   title: "FRSBEE Lab"
   description: "Forest & Rangeland Stewardship Bee Ecology & Entomology Lab, Colorado State University"
   site-url: "https://frsbee-lab.github.io"
-  favicon: images/figures/favicon.svg
+  favicon: theme/favicon.png
 
 format:
   html:

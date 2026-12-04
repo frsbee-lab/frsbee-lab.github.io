@@ -22,6 +22,10 @@ v <- yaml::read_yaml("_variables.yml")
 ```
 
 ::: {.frs-title}
+:::: {.frs-title-row}
+<img class="frs-logo" src="theme/temporary-logo.png" alt="FRSBEE Lab logo">
+
+::: {.frs-title-text}
 # THE FRSBEE LAB
 
 [Forest & Rangeland Stewardship<br>Bee Ecology & Entomology]{.acronym style="display:block"}
@@ -29,6 +33,8 @@ v <- yaml::read_yaml("_variables.yml")
 [Colorado State University, Fort Collins, Colorado]{.place style="display:block"}
 
 [Principal Investigator: [John M. Mola](people/john-mola.qmd)]{.pi style="display:block"}
+:::
+::::
 
 ```{r}
 #| output: asis
