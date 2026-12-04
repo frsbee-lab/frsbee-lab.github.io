@@ -1,8 +1,8 @@
 # Short bits of homepage text that change often. Edit them here.
 
 # The "Currently" note next to the abstract. One line.
-currently: "[One-line lab status, e.g. Identifying specimens from the 2026 field season.]"
-currently-signed: "— [initials], [date]"
+currently: "Researching and discussing the responsible use of Generative AI in Ecology. Ask us for paper recommendations!"
+currently-signed: "— JMM, 2026-12-04"
 
 # Set to true to show the "Received applications for grad students" stamp on the homepage.
 recruiting: false
@@ -10,5 +10,5 @@ recruiting: false
 # Fig. 1 on the homepage. Put the photo in images/figures/ and change the file name here.
 fig1-image: images/figures/IMG_7299.JPG
 fig1-caption: "FIG. 1. test test test *Bombus* [species] at [site], [county], Colorado, [year]."
-fig1-credit: "dunno who took the photo, I think Sophia didddd"          # e.g. "Photo: Jane Doe." Leave as "" for no credit line.
+fig1-credit: "Photo: Sophia Gulutzo"          # e.g. "Photo: Jane Doe." Leave as "" for no credit line.
 fig1-alt: "Field photo"  # short description of the photo for screen readers
