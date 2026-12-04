@@ -1,8 +1,9 @@
 <div class="frs-stripes"></div>
 <div class="frs-header-wrap">
 <header class="frs-header-inner">
-<span>FRSBEE Lab (<span class="frs-year">2026</span>). <i>Pollinator ecology at Colorado State University.</i></span>
+<span><a href="/" style="text-decoration: none">FRSBEE Lab</a> (<span class="frs-year">2026</span>). <i>Pollinator ecology at Colorado State University.</i></span>
 <nav>
+<a href="/" class="frs-home">Home</a>
 <a href="/#news">News</a>
 <a href="/#personnel">Personnel</a>
 <a href="/#scope">Scope</a>
@@ -13,3 +14,4 @@
 </header>
 </div>
 <script>document.querySelectorAll('.frs-year').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
+<script>if (location.pathname === '/' || location.pathname === '/index.html') document.querySelectorAll('.frs-home').forEach(function (e) { e.style.display = 'none'; });</script>

@@ -1,0 +1,10 @@
+---
+# PLACEHOLDER — delete this file once real lab members have added themselves.
+title: "[Lab Member 3]"
+role: "M.S. student"
+study-areas: "[Bee nesting and overwintering habitat]"
+image: ../images/people/placeholder.svg
+order: 40
+---
+
+Placeholder profile. Lorem ipsum dolor sit amet, consectetur adipiscing elit.

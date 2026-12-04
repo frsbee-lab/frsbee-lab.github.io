@@ -13,35 +13,59 @@ read_pubs <- function() {
 }
 
 # ---- Reference formatting, old-journal style -------------------------------
-# "John M. Mola" -> first author "MOLA, J. M."; later authors "J. M. MOLA"
+# "John M. Mola" -> first author "MOLA, J. M."; later authors "J. M. MOLA".
+# Lab members listed in data/lab-authors.csv are shown in bold.
+particles <- c("van", "von", "der", "den", "de", "da", "du", "del", "la", "le", "st.")
 initials <- function(given) {
-  parts <- strsplit(trimws(given), "[ ]+")[[1]]
+  parts <- strsplit(trimws(given), "[ -]+")[[1]]
+  parts <- parts[nzchar(parts)]
   paste(vapply(parts, function(p) if (grepl("\\.$", p) && nchar(p) <= 3) p else paste0(substr(p, 1, 1), "."), ""), collapse = " ")
 }
 split_name <- function(n) {
   parts <- strsplit(trimws(n), " ")[[1]]
-  list(family = parts[length(parts)], given = paste(parts[-length(parts)], collapse = " "))
+  k <- length(parts)
+  while (k > 2 && tolower(parts[k - 1]) %in% particles) k <- k - 1
+  list(family = paste(parts[k:length(parts)], collapse = " "),
+       given = paste(parts[seq_len(k - 1)], collapse = " "))
 }
-fmt_authors <- function(authors) {
+name_key <- function(n) {
+  s <- split_name(n)
+  paste(tolower(s$family), tolower(substr(s$given, 1, 1)))
+}
+lab_keys <- function() {
+  f <- "data/lab-authors.csv"
+  if (!file.exists(f)) return(character())
+  l <- read.csv(f, stringsAsFactors = FALSE)
+  vapply(l$name, name_key, "")
+}
+fmt_authors <- function(authors, max_authors = 3, bold = character()) {
   a <- trimws(strsplit(authors, ";")[[1]])
   a <- a[nzchar(a)]
+  b <- function(txt, n) if (name_key(n) %in% bold) paste0("<b>", txt, "</b>") else txt
   first <- split_name(a[1])
-  lead <- paste0(toupper(first$family), ", ", initials(first$given))
+  lead <- b(esc(paste0(toupper(first$family), ", ", initials(first$given))), a[1])
   if (length(a) == 1) return(paste0(lead, "."))
-  if (length(a) > 3) return(paste0(lead, ", ET AL."))
-  rest <- vapply(a[-1], function(n) { s <- split_name(n); paste(initials(s$given), toupper(s$family)) }, "")
+  if (length(a) > max_authors) {
+    if (max_authors <= 3) return(paste0(lead, ", ET AL."))
+    shown <- a[2:max_authors]
+    rest <- vapply(shown, function(n) { s <- split_name(n); b(esc(paste(initials(s$given), toupper(s$family))), n) }, "")
+    return(paste0(lead, ", ", paste(rest, collapse = ", "), ", ET AL."))
+  }
+  rest <- vapply(a[-1], function(n) { s <- split_name(n); b(esc(paste(initials(s$given), toupper(s$family))), n) }, "")
   if (length(rest) == 1) return(paste0(lead, ", AND ", rest, "."))
   paste0(lead, ", ", paste(rest[-length(rest)], collapse = ", "), ", AND ", rest[length(rest)], ".")
 }
-ref_html <- function(p) {
+ref_html <- function(p, max_authors = 3, bold = character()) {
   title <- sub("([^.?!])$", "\\1.", esc(p$title))
-  paste0("<p>", esc(fmt_authors(p$authors)), " ", p$year, ". ", title, " <i>", esc(p$journal), "</i>. ",
+  paste0("<p>", fmt_authors(p$authors, max_authors, bold), " ", p$year, ". ", title, " <i>", esc(p$journal), "</i>. ",
          "<a href=\"", p$doi, "\">doi ↗</a></p>")
 }
-refs_html <- function(n = Inf) {
+# n = how many papers; max_authors = list this many authors before "ET AL." (3 = first author + ET AL.)
+refs_html <- function(n = Inf, max_authors = 3, emphasize_lab = TRUE) {
   p <- read_pubs()
   p <- head(p, min(n, nrow(p)))
-  paste0("<div class=\"frs-refs\">\n", paste(vapply(seq_len(nrow(p)), function(i) ref_html(p[i, ]), ""), collapse = "\n"), "\n</div>")
+  bold <- if (emphasize_lab) lab_keys() else character()
+  paste0("<div class=\"frs-refs\">\n", paste(vapply(seq_len(nrow(p)), function(i) ref_html(p[i, ], max_authors, bold), ""), collapse = "\n"), "\n</div>")
 }
 
 # ---- Topic tags --------------------------------------------------------------

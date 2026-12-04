@@ -14,6 +14,8 @@ You can do everything below in the browser on GitHub — no installs needed. Ope
 3. Paste, fill in your name, role, study areas and the photo path, and write a short bio.
 4. Commit. You'll appear in Table 1 on the homepage after the rebuild.
 
+The `people/zz-placeholder-*.qmd` files are dummy entries to show the layout. Delete them once real people have added themselves.
+
 ## Write a news post or field note
 
 1. In `news/posts/`, choose **Add file → Create new file** and type a name like `2027-05-14-first-queens/index.qmd` (the slash makes the folder).
@@ -31,6 +33,8 @@ You can do everything below in the browser on GitHub — no installs needed. Ope
 | Colors, fonts, layout | `theme/textbook.scss` |
 
 ## Publications and the themes figures
+
+- On the full publications page, up to 10 authors are listed per paper, and anyone named in `data/lab-authors.csv` is shown in **bold**. Add lab members (current and former) there, one per row, as they appear on papers (e.g. `Jane A. Doe`).
 
 - `data/publications.csv` is refreshed from OpenAlex on every build (and every Monday) by `R/update-publications.R`. Literature Cited and `publications.qmd` read from it.
 - Figs. 2 and 3 group papers by topic. Tags for existing papers are set by hand in `data/paper-topics.csv`; new papers are tagged automatically using the keyword patterns in `data/topics.csv`. To fix a paper's tags, add or edit its row in `paper-topics.csv`.
