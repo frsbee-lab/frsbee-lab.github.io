@@ -4,7 +4,7 @@ description: "In late October, Nicki Bailey passed her qualifying exam becoming 
 date: 2026-11-24
 author: "Laura Lukens"
 categories: [News]
-image: "https://molalab.org/wp-content/uploads/2026/11/Screenshot-2026-11-24-154451-300x232.png"
+image: "screenshot-2026-11-24-154451.png"
 # Imported from the old WordPress site (molalab.org).
 ---
 In late October, Nicki Bailey passed her qualifying exam becoming a PhD Candidate! Congrats, Nicki!
@@ -13,35 +13,35 @@ November was conference season! The lab traveled to Columbus, Ohio, for Entomolo
 
 #### **Entomology 2026**
 
-![](https://molalab.org/wp-content/uploads/2026/11/Screenshot-2026-11-24-154451-300x232.png)
+![](screenshot-2026-11-24-154451.png)
 Undergraduate researcher **Keirs Manlapas**, mentored by Hannah Burke, presented a poster examining bumble bee foraging patterns across a landscape gradient. The study compared bee foraging with floral availability across different land-use types. Keirs won second place in the P-IE Beneficial Insects, Conservation, and Biodiversity Undergraduate Poster session - well done, Keirs and Hannah!
 
-![](https://molalab.org/wp-content/uploads/2026/11/PXL_20261109_164044337-1-1-edited-2-300x202.jpg)
+![](pxl_20261109_164044337-1-1-edited-2.jpg)
 PhD student **Hannah Burke** presented research on how environmental stressors interact synergistically to harm bees and whether abundant food can buffer harmful effects of pesticide exposure. She was also a co-author on Dr. Jacquelyn Fitzgerald's presentation examining whether pesticides affect bumble bee wing size, wing shape, deformities, and fluctuating asymmetry. 
 
-![](https://molalab.org/wp-content/uploads/2026/11/Screenshot-2026-11-24-154825-300x225.png)
+![](screenshot-2026-11-24-154825.png)
 PhD candidate **Kyle Ruszkowski** presented a poster on how proximity to residential development influences cavity-nesting bee communities, pollen provisioning, and reproductive output in Fort Collins Natural Areas.
 
-![](https://molalab.org/wp-content/uploads/2026/11/Screenshot-2026-11-24-155042-300x249.png)
+![](screenshot-2026-11-24-155042.png)
 PhD candidate **Nicki Bailey** presented her work studying the effects of honey bee introductions on native bee reproductive success, and a poster on how native bee interactions change when honey bees are introduced on public lands. Nicki won first place in the P-IE Pollinators and Pollination 2 Graduate Competition - congrats, Nicki! 
 
-![](https://molalab.org/wp-content/uploads/2026/11/Screenshot-2026-11-24-155258-300x230.png)
+![](screenshot-2026-11-24-155258.png)
 PhD candidate **Laura Lukens** presented a poster exploring the effects of urban fragmentation on population genetics of bees in Denver, Colorado, and a talk on how urbanization reshapes bumble bee community composition and colony abundance along Colorado's Front Range.
 
-![](https://molalab.org/wp-content/uploads/2026/11/Screenshot-2026-11-24-155458-300x226.png)
+![](screenshot-2026-11-24-155458.png)
 **Nicki and Laura** also organized a “Pollinators in the City” symposium, which brought together researchers from different systems and regions to discuss the challenges of studying pollinators within and across cities, the innovative approaches researchers are using to overcome them, and how we can work together to conserve pollinators in these spaces.
 
-![](https://molalab.org/wp-content/uploads/2026/11/Screenshot-2026-11-24-155601-300x243.png)
+![](screenshot-2026-11-24-155601.png)
 **John Mola** presented a talk on Front Range studies of converting turf grass in urban parks to climate-appropriate native habitat, showing that such conversions can benefit pollinators but that success also depends on managing people's expectations and perceptions. John also co-organized a Pollinator Movement Ecology symposium with Dr. Elsa Youngsteadt to discuss emerging technologies for tracking movement, practical applications for conservation, and new opportunities for collaboration and synthesis.
 
-![](https://molalab.org/wp-content/uploads/2026/11/PB070014-edited-300x228.jpg)
+![](pb070014-edited.jpg)
 The **NPS Inventory and Assessment Team** also organized two symposia at the meeting. The symposium “What Can Researchers and Land Managers Learn from Each Other to Better Manage Pollinator Habitat?” brought together researchers (including Dr. John Mola) and conservation practitioners to share best practices for managing habitat for pollinators. The symposium “Collaboration is Key: Partnerships Enhance Pollinator Conservation on Public Lands” highlighted multiple collaborative projects on federally managed land. The NPS I&A pollinator team presented on multiple projects, including pollinator inventories at Rocky Mountain National Park and Voyageurs National Park. Lastly, **Dr. Michelle Boone** transitioned from her role as Vice President Elect to Vice President of EntSoc’s Plant-Insect Ecosystem Section.
 
 ::: {layout-ncol=2}
 
-![](https://molalab.org/wp-content/uploads/2026/11/15620-1-1-1024x768.jpg)
+![](15620-1-1.jpg)
 
-![](https://molalab.org/wp-content/uploads/2026/11/PB070027-1-edited-1024x763.jpg)
+![](pb070027-1-edited.jpg)
 
 :::
 
@@ -51,9 +51,9 @@ Shortly after the Entomology meeting, **Hannah** and **Nicki** also presented th
 
 ::: {layout-ncol=2}
 
-![](https://molalab.org/wp-content/uploads/2026/11/PXL_20261118_175138540-scaled.jpg)
+![](pxl_20261118_175138540-scaled.jpg)
 
-![](https://molalab.org/wp-content/uploads/2026/11/PXL_20261118_175825919-scaled.jpg)
+![](pxl_20261118_175825919-scaled.jpg)
 
 :::
 
@@ -63,24 +63,24 @@ The lab was also proud to take part in the [**Colorado Pollinator Summit**](http
 
 ::: {layout-ncol=3}
 
-![](https://molalab.org/wp-content/uploads/2026/11/PXL_20261120_220845836.MP_-edited-2-1024x775.jpg)
+![](pxl_20261120_220845836.mp_-edited-2.jpg)
 
-![](https://molalab.org/wp-content/uploads/2026/11/IMG_20261124_151913-1-1024x780.png)
+![](img_20261124_151913-1.png)
 
-![](https://molalab.org/wp-content/uploads/2026/11/IMG_9690-1024x768.jpg)
+![](img_9690.jpg)
 
-![](https://molalab.org/wp-content/uploads/2026/11/IMG-20261110-WA0117-2-edited-1024x532.jpg)
+![](img-20261110-wa0117-2-edited.jpg)
 
-![](https://molalab.org/wp-content/uploads/2026/11/IMG-20261109-WA0021-1024x768.jpg)
+![](img-20261109-wa0021.jpg)
 
-![](https://molalab.org/wp-content/uploads/2026/11/PXL_20261110_163532500-edited-1024x683.jpg)
+![](pxl_20261110_163532500-edited.jpg)
 
-![](https://molalab.org/wp-content/uploads/2026/11/IMG-20261109-WA0063-1.jpg)
+![](img-20261109-wa0063-1.jpg)
 
-![](https://molalab.org/wp-content/uploads/2026/11/IMG-20261109-WA0093-1024x768.jpg)
+![](img-20261109-wa0093.jpg)
 
-![](https://molalab.org/wp-content/uploads/2026/11/IMG_1038-1-1-1024x768.jpg)
+![](img_1038-1-1.jpg)
 
-![](https://molalab.org/wp-content/uploads/2026/11/PXL_20261108_162448955-edited-2-1024x785.jpg)
+![](pxl_20261108_162448955-edited-2.jpg)
 
 :::

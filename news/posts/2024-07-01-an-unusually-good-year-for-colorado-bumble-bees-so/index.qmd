@@ -4,10 +4,10 @@ description: "A Bombus occidentalis (Western Bumble Bee) worker forages on Japan
 date: 2024-07-01
 author: "John M. Mola"
 categories: [Field note]
-image: "http://molalab.org/wp-content/uploads/2024/07/image-e1719849611521-1024x537.jpeg"
+image: "image-e1719849611521.jpeg"
 # Imported from the old WordPress site (molalab.org).
 ---
-![](http://molalab.org/wp-content/uploads/2024/07/image-e1719849611521-1024x537.jpeg)
+![](image-e1719849611521.jpeg)
 *A* Bombus occidentalis *(Western Bumble Bee) worker forages on Japanese Spirea on the CSU Campus outside my office.* Photo by John Mola
 
 There have been several interesting and notable bumble bee observations along the Front Range this year. I wanted to summarize them to bring attention to these intriguing observations in hopes of gathering more information and energizing folk's interest in seeking more bumble bee observations. 
