@@ -190,3 +190,11 @@ table.frs-winners, .frs-winners table { font-size: 15px; }
 table.frs-winners caption { caption-side: top; text-align: center; font-size: 15px; color: $ink; padding-bottom: 10px; }
 .frs-contest-fig { margin: 32px 0 40px; }
 table.frs-winners td:nth-child(2), table.frs-winners td:nth-child(1) { white-space: nowrap; }
+
+/* Research page themes */
+.frs-theme { margin-top: 44px; }
+.frs-theme h2 { display: flex; align-items: center; gap: 12px; }
+.frs-theme-mark { display: inline-block; flex: none; width: 14px; height: 14px; border: 2px solid; }
+.frs-theme-stat { margin: -6px 0 14px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+.frs-theme-sub { margin: 22px 0 10px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.frs-theme-img img { max-width: 100%; }

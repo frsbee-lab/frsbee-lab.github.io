@@ -1,0 +1,31 @@
+# Research themes shown on the Research page (research.qmd), in this order.
+# Each theme matches a color/shape group in the Fig. 2 & 3 figures (key: bumble, urban, fire, global).
+# Papers are sorted into themes automatically from their topic tags; you only edit the words here.
+#   heading: section title on the Research page
+#   text:    a short description (Markdown is fine: *italics*, **bold**, [links](https://...))
+#   image:   optional photo path, e.g. images/research/meadow.jpg (leave "" for none)
+#   caption: optional photo caption
+
+- key: bumble
+  heading: "Bumble Bee Biology & Conservation"
+  text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+  image: ""
+  caption: ""
+
+- key: urban
+  heading: "Wild Bees in Human Landscapes"
+  text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+  image: ""
+  caption: ""
+
+- key: fire
+  heading: "Fire, Forests & Flowers"
+  text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+  image: ""
+  caption: ""
+
+- key: global
+  heading: "Pollinators & Global Change"
+  text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+  image: ""
+  caption: ""

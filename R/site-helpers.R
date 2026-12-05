@@ -152,3 +152,34 @@ ordination_html <- function() {
          "<figcaption>FIG. 3. Ordination of publications (n = ", nrow(pubs), "; PCoA, Jaccard) by topic. ",
          "● bumble bee biology ○ wild bees &amp; cities ■ fire, forests &amp; flowers ◇ global change. Hover over or tap a point to see the paper; click to open it.</figcaption></figure>")
 }
+
+# ---- Research page: one section per theme -----------------------------------
+# Words come from data/research-themes.yml; papers are sorted into themes automatically
+# with the same grouping used for the Fig. 2 & 3 colors/shapes.
+theme_marker <- function(g) {
+  s <- group_style[[g]]
+  sprintf("<i class=\"frs-theme-mark\" style=\"background:%s;border-color:%s;border-radius:%s;transform:%s\"></i>",
+          if (s$fill) s$col else "transparent", s$stroke, s$radius, s$rot)
+}
+research_themes_md <- function(n_papers = 5, max_authors = 3) {
+  themes <- yaml::read_yaml("data/research-themes.yml")
+  pubs <- read_pubs(); tags <- paper_tags(pubs, topic_table())
+  grp <- vapply(tags, function(t) if (length(t)) paper_group(t) else NA_character_, "")
+  bold <- lab_keys()
+  out <- vapply(themes, function(th) {
+    g <- th$key; p <- pubs[!is.na(grp) & grp == g, , drop = FALSE]
+    s <- group_style[[g]]
+    img <- if (length(th$image) && nzchar(th$image))
+      sprintf("\n\n![%s](%s){.frs-theme-img}", if (length(th$caption)) th$caption else "", th$image) else ""
+    stat <- if (nrow(p)) sprintf("%d papers, %d&ndash;%d", nrow(p), min(p$year), max(p$year)) else "no papers yet"
+    refs <- if (nrow(p)) paste0("<div class=\"frs-refs\">\n",
+      paste(vapply(seq_len(min(n_papers, nrow(p))), function(i) ref_html(p[i, ], max_authors, bold), ""), collapse = "\n"), "\n</div>") else ""
+    paste0("::: {.frs-theme #theme-", g, "}\n",
+           "## ", theme_marker(g), esc(th$heading), " {.unnumbered}\n\n",
+           "<p class=\"frs-theme-stat\" style=\"color:", s$labcol, "\">", stat, "</p>\n\n",
+           th$text, img, "\n\n",
+           if (nrow(p)) paste0("<p class=\"frs-theme-sub\">Recent publications</p>\n\n", refs, "\n\n") else "",
+           ":::\n")
+  }, "")
+  paste(out, collapse = "\n")
+}

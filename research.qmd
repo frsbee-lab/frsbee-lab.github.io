@@ -1,61 +1,26 @@
 ---
-title: "Research"
-# Imported from molalab.org. Edit freely.
+title: "Research Themes & Scope"
+# Theme headings and text live in data/research-themes.yml.
+# Figures and the paper lists under each theme update automatically from OpenAlex.
 ---
 
-Research in the lab largely is focused on plant-insect interactions with bees being the most common organisms we study. Themes include endangered species **conservation**, **forest ecology**, **fire ecology**, and **urban ecology** (and more!). Some of these themes overlap and criss cross, but this provides a broad look at what the lab focuses on, including ongoing work yet to be published. We use tools from **genetics**, **landscape ecology**, and good ol' fashioned **field work** to get the job done. Increasingly, we're working more on incorporating **social values** and policy into our studies.This is not intended as an exhaustive list.
+```{r}
+#| include: false
+source("R/site-helpers.R")
+```
 
-Please check out our [Publications](publications.qmd "Publications") page to see a complete list of published work.
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
 
-![](images/pages/img_2215-1.png)
+```{r}
+#| output: asis
+cat('<div class="frs-figs">', timeline_html(), ordination_html(), '</div>')
+cat('<p class="frs-figs-note">Figures generated automatically from OpenAlex; last updated ', format(Sys.Date(), "%d %b %Y"),
+    '. Each theme below matches a color and shape in the figures.</p>', sep = "")
+```
 
-### Endangered Species Conservation and Biology
+```{r}
+#| output: asis
+cat(research_themes_md())
+```
 
-In 2017 the first bumble bee species was listed under the US Endangered Species Act: The Rusty Patched Bumble Bee (*Bombus affinis*). Conservation of this species, and other bumble bee species, requires carefully directed research to inform ongoing management actions. John has worked with collaborators at USGS, USFWS, non-profit, and University partners over the past few years on population genetics, habitat quality, and causes of decline, among other areas. The Mola Lab will continue this work and also begin focusing more on The Western Bumble Bee (B*ombus occidentalis*). Ongoing projects include population genetics, overwintering habitat, pathogen and pesticide impacts, and continued long-term monitoring.  
-
-## Relevant Publications
--   Mola, J. M., I. S. Pearse, M. L. Boone, E. Evans, M. J. Hepner, R. P. Jean, J. M. Kochanski, C. Nordmeyer, E. Runquist, T. A. Smith, J. P. Strange, J. Watson, and J. B. U. Koch. 2024. Range-wide genetic analysis of an endangered bumble bee (*Bombus affinis*, Hymenoptera: Apidae) reveals population structure, isolation by distance, and low colony abundance. Journal of Insect Science 24:19.
--   J.M. Mola, L. L. Richardson, G. Spyreas, D. N. Zaya, and I. S. Pearse. 2021. Long‐term surveys support declines in early season forest plants used by bumblebees. Journal of Applied Ecology:1365-2664.13886.
--   J.M. Mola, J. Hemberger, J. Kochanski, L. L. Richardson, and I. S. Pearse. 2021. Importance of forests in bumble bee biology and conservation. BioScience.
--   Smith, T.A., J.P. Strange, E.C. Evans, B.M. Sadd, J.C. Steiner, J.M. Mola and K. Traylor-Holzer.(Eds.). 2020. Rusty Patched Bumble Bee, *Bombus affinis*, Ex Situ Assessment and Planning Workshop: Final Report. IUCN SSC Conservation Planning Specialist Group, Apple Valley, MN, USA
-
-### The Role of Forests in Bumble Bee Biology and Conservation
-
-For many bumble bee species, multiple types of habitat are used throughout the life cycle. Despite this, forests are often overlooked as important components in bumble bee life history. Especially within temperate areas, forests can offer critical early-season floral resources and be preferred locations for nesting and overwintering. Recent work by John and collaborators has sought to understand the trends of resource availability for bumble bees within varied habitats, document the importance of forests in bumble bee biology and conservation, and to understand how bumble bee behavior changes in response to forest cover. 
-
-![](images/pages/forestsfig3.jpeg)
-
-## Relevant Publications
--   Janousek, W. M., M. R. Douglas, S. Cannings, M. A. Clément, C. M. Delphia, J. G. Everett, R. G. Hatfield, D. A. Keinath, J. B. U. Koch, L. M. McCabe, J. M. Mola, J. E. Ogilvie, I. Rangwala, L. L. Richardson, A. T. Rohde, J. P. Strange, L. M. Tronstad, and T. A. Graves. 2023. Recent and future declines of a historically widespread pollinator linked to climate, land cover, and pesticides. Proceedings of the National Academy of Sciences 120:e2211223120.
--   J.M. Mola, L. L. Richardson, G. Spyreas, D. N. Zaya, and I. S. Pearse. 2021. Long‐term surveys support declines in early season forest plants used by bumblebees. Journal of Applied Ecology:1365-2664.13886.
--   J.M. Mola, J. Hemberger, J. Kochanski, L. L. Richardson, and I. S. Pearse. 2021. Importance of forests in bumble bee biology and conservation. BioScience.
--   Mola J.M., M.R. Miller, S. O’Rourke & N.M. Williams. 2020. Forests do not limit bumble bee foraging movements in a montane meadow complex. Ecological Entomology
--   Williams, N.M., J.M. Mola, Stuligross, C., Harrison, T., Page, M., Brennan, R., Rosenberger, N., & Rundlöf, M. 2019. Fantastic bees and where to find them: locating the cryptic overwintering queens of a western bumble bee. Ecosphere 9(1):e02056.
-
-### Urban ecology, competitive interactions with honeybees, and social science and policy
-
-![](images/pages/img_4592.jpg)
-
-Urban landscapes have complex relationships with bees and other pollinators. As largely constructed environments, with strange mixes of native, non-native, and highly cultivated plants and artificial surfaces, the bees that assemble in urban environments are far from one might consider "expected". Our lab has been working in collaboration with Denver Parks and Recreation, the Salazar Center for North American Conservation, the City of Fort Collins Natural Areas, and more to understand bee and butterfly communities in human dominated landscapes.
-
-Ongoing projects include a biodiversity survey across Denver Parks, improving recommendations for pollinator-friendly plantings, and understanding the interactions between non-native honeybees and native bee species. Stay tuned for more output from this work.
-
-## Relevant Publications and Reports
--   Davis, T. S., J. Mola, and N. Comai. 2025. Honeybee presence restructures pollination networks more than landscape context by reducing foraging breadths of wild bees. Landscape and Urban Planning 257:105305.
--   Ruszkowski, K. M., and J. M. Mola. 2025. Exotic Bees in Urban Ecosystems: Establishment, Impact, and Potential for Invasion. Current Opinion in Insect Science:101339.
--   Niemiec, R., Mola, J.M., Teel, T., Archambeau, N., White S., Reading, R. 2025. Public and beekeeper perspectives on honeybees and native bee conservation. Animal-Human Policy Center Report. <https://sites.warnercnr.colostate.edu/animalhumanpolicy/home/projects/>
--   Champine V., Niemiec R. 2024. Task force: Carper A., Keske C., Briles C., Inouye D., Mola J.M., Kennedy J., Dicks L., Rosmarino N., Irwin R., Hoffman Black S., Davis S., Armistead S., Mauk T. Colorado Resident Survey on Native Insect Pollinator Conservation and Potential Policy Solutions. Animal-Human Policy Center Report. <https://sites.warnercnr.colostate.edu/animalhumanpolicy/wp-content/uploads/sites/171/2024/02/AHPC-Pollinator-Policy-Report-1.pdf>
--   Armstead, S., Carper, A., Davidson, D., Blanchard, M., Hopwood, J., Larcom, R., Black, S., Briles, C., Irwin, R., Jolma, G., Resasco, J., Davis, S., Mola, J.M., Inouye, D., 2023. Colorado Native Pollinating Insects Health Study. <https://dnr.colorado.gov/native-pollinating-insects-health-study>
-
-![](images/pages/img_2025.png)
-
-### Impacts of Fire on Plants, Insects, and Plant-Insect Interactions
-
-Fire is a dominant disturbance force in landscapes and regions throughout the world. Changing fire regimes, fire behavior, and changes in extent, intensity, and severity make it a fascinating subject area to study. John has studied the impacts of fire from a variety of perspectives and future research in the lab will continue to address this topic area. Please see select publications below, as well as the Publications page, for some work on this subject area. 
-
-## Relevant Publications
-
--   Mola J.M., M.R. Miller, S. O’Rourke and N.M. Williams. 2020. Wildfire reveals transient change to individual traits and population responses of a native bumble bee *Bombus vosnesenskii*. Journal of Animal Ecology
--   LoPresti, E. F., J. I. V. Wyk, J. M. Mola, K. Toll, T. J. Miller, and N. M. Williams. 2018. Effects of wildfire on floral display size and pollinator community reduce outcrossing rate in a plant with a mixed mating system. American Journal of Botany 105:1154–1164.
--   Mola, J. M., and N. M. Williams. 2018. Fire-induced change in floral abundance, density, and phenology benefits bumble bee foragers. Ecosphere 9. 
--   Mola, J. M., J. M. Varner, E. S. Jules, and T. Spector. 2014. Altered Community Flammability in Florida’s Apalachicola Ravines and Implications for the Persistence of the Endangered Conifer Torreya taxifolia. PLoS ONE 9:e103933.
+[All publications →](publications.qmd){style="display:inline-block;margin-top:36px"}
