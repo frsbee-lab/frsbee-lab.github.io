@@ -3,7 +3,14 @@ title: "Annual First Bumble Bee Contest"
 # Imported from molalab.org. Edit freely.
 ---
 
-Find a bumble bee in Larimer County or on the CSU campus before anyone else this year, prove it, and win a pitcher at a lab happy hour. [Details and past winners below.](#previous-winners)
+## Background
+
+Starting in 2023, the lab initiated an "Annual First Bumble Bee of the Year Contest".
+
+The rules are simple, find a bumble bee (and prove it) before anyone else in Larimer County, Colorado and/or on the CSU Campus, and you win a pitcher of beer (or ice cream!) at a FRSBEE Lab Happy Hour, where you will be the guest of honor.
+
+[See previous winners below!](#previous-winners "See previous winners below!")
+
 
 ```{r}
 #| include: false
@@ -18,13 +25,7 @@ cat(winners_table_html())
 
 <!-- To add a new year: add a row to data/contest-winners.csv. The table and Fig. 1 update on the next build. -->
 
-## Background
 
-Starting in 2023, the lab initiated an "Annual First Bumble Bee of the Year Contest".
-
-The rules are simple, find a bumble bee (and prove it) before anyone else in Larimer County, Colorado and/or on the CSU Campus, and you win a pitcher of beer (or its equivalent) at a Mola Lab Happy Hour, where you will be the guest of honor.
-
-[See previous winners below!](#previous-winners "See previous winners below!")
 
 ## Contest Details
 
