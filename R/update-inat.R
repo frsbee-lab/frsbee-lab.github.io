@@ -1,11 +1,12 @@
-# Refresh data/inat-first-bombus.csv: the earliest research-grade, wild bumble bee
-# (Bombus) observation on iNaturalist in Larimer County, Colorado, for each contest year.
+# Refresh data/inat-spring-bombus.csv: every research-grade, wild bumble bee (Bombus)
+# observation on iNaturalist in Larimer County, Colorado, from Jan 1 to Apr 30 of each
+# contest year (just the dates). Drawn as gray ticks in Fig. 1 on the contest page.
 # Runs automatically on every site build (see .github/workflows/publish.yml).
 # You can also run it in RStudio: source("R/update-inat.R")
 # If iNaturalist can't be reached, the existing CSV is left untouched.
 
 library(jsonlite)
-out_file   <- "data/inat-first-bombus.csv"
+out_file   <- "data/inat-spring-bombus.csv"
 first_year <- 2023                      # first year of the contest
 bombus_id  <- 52775                     # iNaturalist taxon id for genus Bombus
 api <- "https://api.inaturalist.org/v1"
@@ -28,21 +29,21 @@ if (is.na(place_id)) {
 this_year <- as.integer(format(Sys.Date(), "%Y"))
 rows <- list()
 for (y in first_year:this_year) {
-  url <- sprintf(paste0("%s/observations?taxon_id=%d&place_id=%d&d1=%d-01-01&d2=%d-12-31",
-                        "&quality_grade=research&captive=false&order_by=observed_on&order=asc&per_page=1"),
-                 api, bombus_id, place_id, y, y)
-  res <- get(url)
-  Sys.sleep(1)                           # be polite to the API
-  if (is.null(res)) { message("iNaturalist unavailable; keeping ", out_file); quit(save = "no", status = 0) }
-  if (!length(res$results)) next
-  o <- res$results[[1]]
-  rows[[length(rows) + 1]] <- data.frame(
-    year = y, date = o$observed_on %||% NA,
-    taxon = o$taxon$name %||% "Bombus",
-    observer = o$user$name %||% o$user$login %||% "",
-    url = o$uri %||% "", stringsAsFactors = FALSE)
+  page <- 1
+  repeat {
+    url <- sprintf(paste0("%s/observations?taxon_id=%d&place_id=%d&d1=%d-01-01&d2=%d-04-30",
+                          "&quality_grade=research&captive=false&order_by=observed_on&order=asc&per_page=200&page=%d"),
+                   api, bombus_id, place_id, y, y, page)
+    res <- get(url)
+    Sys.sleep(1)                         # be polite to the API
+    if (is.null(res)) { message("iNaturalist unavailable; keeping ", out_file); quit(save = "no", status = 0) }
+    d <- vapply(res$results, function(o) o$observed_on %||% NA_character_, "")
+    d <- d[!is.na(d)]
+    if (length(d)) rows[[length(rows) + 1]] <- data.frame(year = y, date = d)
+    if (length(res$results) < 200 || page >= 10) break
+    page <- page + 1
+  }
 }
-if (length(rows)) {
-  write.csv(do.call(rbind, rows), out_file, row.names = FALSE, fileEncoding = "UTF-8")
-  message("Wrote ", length(rows), " years of first iNaturalist Bombus records to ", out_file)
-}
+out <- if (length(rows)) do.call(rbind, rows) else data.frame(year = integer(), date = character())
+write.csv(out, out_file, row.names = FALSE)
+message("Wrote ", nrow(out), " spring iNaturalist Bombus observations to ", out_file)

@@ -44,7 +44,7 @@ Each person file has a `group:` (pi, staff, grad, undergrad, or collaborator) th
 ## First Bumble Bee Contest
 
 - Winners live in `data/contest-winners.csv` (one row per winner; `area` is `county` or `campus`). Add a row each spring and the winners table and Fig. 1 on the contest page update on the next build.
-- The open diamonds in Fig. 1 are the earliest research-grade, wild *Bombus* observation in Larimer County on iNaturalist each year. `R/update-inat.R` refreshes them on every build (and every Monday) into `data/inat-first-bombus.csv`. Run it in RStudio to refresh your local copy.
+- The gray ticks in Fig. 1 are research-grade, wild *Bombus* observations posted to iNaturalist from Larimer County each spring (Jan–Apr). `R/update-inat.R` refreshes them on every build (and every Monday) into `data/inat-spring-bombus.csv`. Run it in RStudio to refresh your local copy.
 
 ## Preview locally (optional)
 

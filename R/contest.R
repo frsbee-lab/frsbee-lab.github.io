@@ -1,6 +1,6 @@
 # Winners table and Fig. 1 for the First Bumble Bee Contest page.
 # Data: data/contest-winners.csv (add one row each spring) and
-#       data/inat-first-bombus.csv (filled automatically by R/update-inat.R).
+#       data/inat-spring-bombus.csv (filled automatically by R/update-inat.R).
 
 source("R/site-helpers.R")   # for esc()
 species_col <- c(huntii = "#D9A23B", pensylvanicus = "#A6402B", occidentalis = "#2F6F73",
@@ -11,7 +11,7 @@ read_winners <- function() {
   w$date <- as.Date(w$date); w[order(-w$year, w$date), ]
 }
 read_inat <- function() {
-  f <- "data/inat-first-bombus.csv"
+  f <- "data/inat-spring-bombus.csv"
   if (!file.exists(f)) return(NULL)
   i <- read.csv(f, stringsAsFactors = FALSE)
   if (!nrow(i)) return(NULL)
@@ -35,8 +35,8 @@ contest_figure_html <- function() {
   years <- seq(min(c(w$year, inat$year)), max(c(w$year, inat$year)))
   # days since Mar 1; axis spans the data, rounded out to half-months
   dsm <- function(d) as.numeric(d - as.Date(paste0(format(d, "%Y"), "-03-01")))
-  all_d <- c(dsm(w$date), if (!is.null(inat)) dsm(inat$date))
-  y0 <- min(0, floor(min(all_d) / 15) * 15); y1 <- max(45, ceiling(max(all_d) / 15) * 15)
+  wd <- dsm(w$date)   # axis: Feb 15 to May 1, widened if a winner falls outside it
+  y0 <- min(-14, floor(min(wd) / 15) * 15); y1 <- max(61, ceiling(max(wd) / 15) * 15)
   X <- function(yr) L + (yr - min(years) + 0.5) * (W - L - R) / length(years)
   Y <- function(v) (H - B) - (v - y0) * (H - T - B) / (y1 - y0)
   ref <- as.Date("2001-03-01")
@@ -51,11 +51,20 @@ contest_figure_html <- function() {
                     L, L, T, H - B, INK, L, W - R, H - B, H - B, INK))
   for (yr in years) s <- c(s, sprintf('<text x="%.1f" y="%d" font-size="14" text-anchor="middle" fill="%s">%d</text>', X(yr), H - B + 22, INK, yr))
   s <- c(s, sprintf('<text x="22" y="%.1f" font-size="13" text-anchor="middle" fill="%s" transform="rotate(-90 22 %.1f)">Date first bumble bee found</text>', (T + H - B) / 2, INK, (T + H - B) / 2))
-  # iNaturalist first records: open diamonds, nudged left of the year so they don't sit on contest points
-  if (!is.null(inat)) for (i in seq_len(nrow(inat))) {
-    x <- X(inat$year[i]) - 22; y <- Y(dsm(inat$date[i]))
-    s <- c(s, sprintf('<a href="%s"><title>iNaturalist: %s, %s, %s</title><rect x="%.1f" y="%.1f" width="12" height="12" fill="%s" stroke="%s" stroke-width="2" transform="rotate(45 %.1f %.1f)"/></a>',
-                      esc(inat$url[i]), esc(inat$taxon[i]), fmt_date(inat$date[i]), esc(inat$observer[i]), x - 6, y - 6, PAPER, INK, x, y))
+  # iNaturalist spring observations: one small gray tick per sighting, stacked to the left of each year
+  if (!is.null(inat)) {
+    inat$v <- dsm(inat$date)
+    inat <- inat[inat$v >= y0 & inat$v <= y1, ]
+    for (yr in unique(inat$year)) {
+      vv <- sort(inat$v[inat$year == yr])
+      for (v in unique(vv)) {
+        n <- sum(vv == v)
+        for (k in seq_len(min(n, 8))) {
+          x1 <- X(yr) - 16 - (k - 1) * 6
+          s <- c(s, sprintf('<line x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f" stroke="#8F8670" stroke-width="2"/>', x1 - 4, x1, Y(v), Y(v)))
+        }
+      }
+    }
   }
   for (i in seq_len(nrow(w))) {
     x <- X(w$year[i]); y <- Y(dsm(w$date[i]))
@@ -79,10 +88,10 @@ contest_figure_html <- function() {
   yy <- yy + 22
   s <- c(s, sprintf('<rect x="%d" y="%d" width="14" height="14" fill="#B9B09A" stroke="%s" stroke-width="1.5"/><text x="%d" y="%d" font-size="13" fill="%s">Contest, CSU campus</text>', kx, yy - 11, INK, kx + 22, yy, INK))
   if (!is.null(inat)) { yy <- yy + 22
-    s <- c(s, sprintf('<rect x="%d" y="%d" width="11" height="11" fill="%s" stroke="%s" stroke-width="2" transform="rotate(45 %.1f %.1f)"/><text x="%d" y="%d" font-size="13" fill="%s">First on iNaturalist</text>', kx + 1, yy - 10, PAPER, INK, kx + 6.5, yy - 4.5, kx + 22, yy, INK)) }
+    s <- c(s, sprintf('<line x1="%d" x2="%d" y1="%d" y2="%d" stroke="#8F8670" stroke-width="2"/><line x1="%d" x2="%d" y1="%d" y2="%d" stroke="#8F8670" stroke-width="2"/><text x="%d" y="%d" font-size="13" fill="%s">iNaturalist sightings</text>', kx, kx + 4, yy - 4, yy - 4, kx + 8, kx + 12, yy - 4, yy - 4, kx + 22, yy, INK)) }
   s <- c(s, "</svg>")
   cap <- paste0("FIG. 1. Date of the first bumble bee found each year. Colored points are contest winners (color = species; circles = Larimer County, squares = CSU campus). ",
-                if (!is.null(inat)) "Open diamonds show the earliest research-grade, wild <i>Bombus</i> observation in Larimer County on iNaturalist that year (updated automatically; click a diamond to open it). " else "",
+                if (!is.null(inat)) "Gray ticks are bumble bee sightings posted to iNaturalist from Larimer County that spring, one tick per observation (updated automatically). " else "",
                 "Later dates are higher.")
   paste0('<figure class="frs-contest-fig">', paste(s, collapse = "\n"), "<figcaption>", cap, "</figcaption></figure>")
 }
