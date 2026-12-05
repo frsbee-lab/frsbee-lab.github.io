@@ -8,7 +8,7 @@ species_col <- c(huntii = "#D9A23B", pensylvanicus = "#A6402B", occidentalis = "
 INK <- "#222019"; PAPER <- "#F4EAD5"
 read_winners <- function() {
   w <- read.csv("data/contest-winners.csv", stringsAsFactors = FALSE)
-  w[is.na(w)] <- ""; w$temp_c <- suppressWarnings(as.numeric(w$temp_c))
+  w[is.na(w)] <- ""
   w$date <- as.Date(w$date); w[order(-w$year, w$date), ]
 }
 FLOWER <- "#8E6FB8"   # flower dots (lavender)
@@ -22,21 +22,22 @@ fmt_date <- function(d) paste(format(d, "%b"), as.integer(format(d, "%d")))
 
 winners_table_html <- function() {
   w <- read_winners()
-  sp <- function(s, caste) paste0("<i>Bombus ", esc(s), "</i>", if (nzchar(caste)) paste0(" (", esc(caste), ")") else "")
+  sp <- function(s) paste0("<i>Bombus ", esc(s), "</i>")
   doing <- function(i) {
     b <- w$behavior[i]; f <- w$flower[i]
     if (nzchar(f)) paste0(esc(b), " on <i>", esc(f), "</i>") else esc(b)
   }
-  when <- function(i) {
-    out <- fmt_date(w$date[i])
-    if (!is.na(w$temp_c[i])) out <- paste0(out, "<br><small>", w$temp_c[i], " °C</small>")
-    out
+  when <- function(i) fmt_date(w$date[i])
+  wx <- if (file.exists("data/contest-weather.csv")) read.csv("data/contest-weather.csv") else data.frame(date = character(), high_c = numeric())
+  high <- function(i) {
+    h <- wx$high_c[as.Date(wx$date) == w$date[i]]
+    if (length(h) && !is.na(h[1])) sprintf("%.0f °C <small>(%.0f °F)</small>", h[1], h[1] * 9 / 5 + 32) else "—"
   }
   who <- function(i) if (nzchar(w$inat_url[i])) sprintf('<a href="%s">%s</a>', w$inat_url[i], esc(w$found_by[i])) else esc(w$found_by[i])
-  rows <- vapply(seq_len(nrow(w)), function(i) sprintf("<tr><td>%d</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>",
-    w$year[i], when(i), sp(w$species[i], w$caste[i]), doing(i), who(i), esc(w$where[i])), "")
-  paste0('<div class="frs-table-wrap"><table class="frs-people frs-winners"><caption>TABLE 1. First bumble bees of the year.</caption>',
-         '<thead><tr><th>Year</th><th>Date</th><th>Species</th><th>Doing</th><th>Found by</th><th>Where</th></tr></thead><tbody>',
+  rows <- vapply(seq_len(nrow(w)), function(i) sprintf("<tr><td>%d</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>",
+    w$year[i], when(i), high(i), sp(w$species[i]), doing(i), who(i), esc(w$where[i])), "")
+  paste0('<div class="frs-table-wrap"><table class="frs-people frs-winners"><caption>TABLE 1. First bumble bees of the year. Day&rsquo;s high is the recorded maximum temperature in Fort Collins that day.</caption>',
+         '<thead><tr><th>Year</th><th>Date</th><th>Day&rsquo;s high</th><th>Species</th><th>Doing</th><th>Found by</th><th>Where</th></tr></thead><tbody>',
          paste(rows, collapse = ""), "</tbody></table></div>")
 }
 
