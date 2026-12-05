@@ -198,3 +198,18 @@ table.frs-winners td:nth-child(2), table.frs-winners td:nth-child(1) { white-spa
 .frs-theme-stat { margin: -6px 0 14px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
 .frs-theme-sub { margin: 22px 0 10px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
 .frs-theme-img img { max-width: 100%; }
+
+/* 404: specimen label */
+.frs-404 { max-width: 640px; margin: 10px 0 40px; }
+.frs-404 p { font-size: 16px; line-height: 1.6; }
+.frs-label { position: relative; display: inline-flex; flex-direction: column; gap: 2px; margin: 10px 0 28px 18px;
+  padding: 14px 20px 14px 34px; background: #FBF6EA; border: 1px solid $ink; box-shadow: 3px 3px 0 rgba(34,32,25,.18);
+  font-size: 14px; line-height: 1.45; transform: rotate(-1.2deg); }
+.frs-label::before { content: ""; position: absolute; left: -6px; top: 50%; width: 22px; height: 22px; margin-top: -11px;
+  border-radius: 50%; background: radial-gradient(circle at 35% 35%, #E8E2D6, #8A8578 70%, #55524A); box-shadow: 1px 2px 2px rgba(0,0,0,.3); }
+.frs-label .l1 { font-weight: 700; letter-spacing: .04em; }
+.frs-label .l3 { margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(34,32,25,.5); }
+#frs-404-path { word-break: break-all; }
+.frs-label p { margin: 0; font-size: 14px; }
+.frs-label .l1, .frs-label .l2, .frs-label .l3 { display: block; }
+.frs-label { max-width: 420px; }

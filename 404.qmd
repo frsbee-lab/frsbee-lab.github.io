@@ -1,0 +1,29 @@
+---
+title: "Specimen not found"
+pagetitle: "404 · Specimen not found · FRSBEE Lab"
+# Shown for any broken link. Edit the label lines freely; the URL and date fill in automatically.
+---
+
+::: {.frs-404}
+:::: {.frs-label}
+[COLORADO: Larimer Co.]{.l1}
+[frsbee-lab.github.io]{.l2}
+[Locality: [this page]{#frs-404-path}]{.l2}
+[[date]{#frs-404-date} · Coll. unknown]{.l2}
+[Det. *Pagina absentia* (404)]{.l3}
+::::
+
+The page you were looking for has not been collected. It may have flown, been moved to another drawer, or never existed.
+
+[Home](/) · [News](/#news) · [Personnel](/people/) · [Research](/research.html) · [Publications](/publications.html)
+:::
+
+```{=html}
+<script>
+(function () {
+  var p = document.getElementById("frs-404-path"), d = document.getElementById("frs-404-date");
+  if (p) p.textContent = decodeURIComponent(location.pathname);
+  if (d) d.textContent = new Date().toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" }).toUpperCase();
+})();
+</script>
+```

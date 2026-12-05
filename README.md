@@ -30,7 +30,9 @@ Each person file has a `group:` (pi, staff, grad, undergrad, or collaborator) th
 | "Currently" note (newest at the top; older ones go to the archive page) | `data/currently.yml` |
 | Fig. 1 photo and caption, recruiting stamp | `_variables.yml` |
 | Abstract, key words, themes intro, contact info | `index.qmd` |
-| Join / Outreach / Research / First Bumble Bee Contest pages | `join.qmd`, `outreach.qmd`, `research.qmd`, `first-bumble-bee-contest.qmd` |
+| Join / Outreach / First Bumble Bee Contest pages | `join.qmd`, `outreach.qmd`, `first-bumble-bee-contest.qmd` |
+| Research page: theme headings and text (papers and figures fill in automatically) | `data/research-themes.yml` |
+| "Page not found" (404) specimen label | `404.qmd` |
 | Personnel page sections, alumni list, lab photos | `people/index.qmd` |
 | Colors, fonts, layout | `theme/textbook.scss` |
 
