@@ -4,7 +4,7 @@ description: "In late October, Nicki Bailey passed her qualifying exam becoming 
 date: 2026-11-24
 author: "Laura Lukens"
 categories: [News]
-image: "screenshot-2026-11-24-154451.png"
+image: "img-20261109-wa0093.jpg"
 # Imported from the old WordPress site (molalab.org).
 ---
 In late October, Nicki Bailey passed her qualifying exam becoming a PhD Candidate! Congrats, Nicki!

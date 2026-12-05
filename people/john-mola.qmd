@@ -1,11 +1,13 @@
 ---
 title: "John M. Mola"
 role: "Principal Investigator"
-study-areas: "Bumble bee movement ecology; urban pollinators; Bombus affinis conservation"
-image: ../images/people/john-mola.svg
+study-areas: "Bumble bee; movement ecology; urban ecology; pollinator conservation"
+image: ../images/people/john-mola.jpeg
 order: 1
 ---
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.
+John (he/him) completed his PhD at the University of California Davis and a postdoc at U.S. Geological Survey. John grew up in Connecticut/Florida and is a first-generation college student. His favorite bee is a frisbee.
 
+[**Faculty Webpage**](https://warnercnr.colostate.edu/person/?user=tydZ7VXjHCf%2BUFaGUM7%2B%2Bw%3D%3D)
+[**Personal Website**](johnmola.com)
 **Email:** <john.mola@colostate.edu>
