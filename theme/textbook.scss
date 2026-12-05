@@ -174,3 +174,15 @@ main.content img { max-width: 100%; }
 .frs-profile-meta { flex: 1 1 280px; min-width: 0; font-size: 17px; line-height: 1.6; }
 .frs-profile-meta .role { font-size: 20px; font-weight: 700; color: $teal; margin-bottom: 6px; }
 #quarto-content, main.content, body { margin-top: 0 !important; padding-top: 0 !important; }
+
+// Outreach dropdown
+.frs-dd { position: relative; }
+.frs-dd-menu { display: none; position: absolute; top: 100%; left: -14px; padding-top: 8px; z-index: 50; min-width: 250px; }
+.frs-dd-menu::before { content: ""; display: block; border: 2px solid $ink; border-bottom: 0; height: 0; }
+.frs-dd-menu a { display: block; white-space: nowrap; background: $paper; border-left: 2px solid $ink; border-right: 2px solid $ink; padding: 8px 14px; text-decoration: none; }
+.frs-dd-menu a:last-child { border-bottom: 2px solid $ink; }
+.frs-dd-menu a:hover { background: $tan; }
+.frs-dd:hover .frs-dd-menu, .frs-dd:focus-within .frs-dd-menu { display: block; }
+// Support line in back matter
+.frs-back .support { margin-top: 26px; padding-top: 14px; border-top: 1px dashed $ink; font-style: normal; }
+table.frs-winners, .frs-winners table { font-size: 15px; }
