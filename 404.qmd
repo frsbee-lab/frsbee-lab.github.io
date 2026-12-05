@@ -15,7 +15,7 @@ pagetitle: "404 · Specimen not found · FRSBEE Lab"
 
 The page you were looking for has not been collected. It may have flown, been moved to another drawer, or never existed.
 
-[Home](/) · [News](/#news) · [Personnel](/people/) · [Research](/research.html) · [Publications](/publications.html)
+[Home](/) · [News](/news/) · [Personnel](/people/) · [Research](/research.html) · [Publications](/publications.html)
 :::
 
 ```{=html}
