@@ -186,3 +186,6 @@ main.content img { max-width: 100%; }
 // Support line in back matter
 .frs-back .support { margin-top: 26px; padding-top: 14px; border-top: 1px dashed $ink; font-style: normal; }
 table.frs-winners, .frs-winners table { font-size: 15px; }
+// Contest page
+table.frs-winners caption { caption-side: top; text-align: center; font-size: 15px; color: $ink; padding-bottom: 10px; }
+.frs-contest-fig { margin: 32px 0 40px; }

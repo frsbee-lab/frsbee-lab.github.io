@@ -41,6 +41,11 @@ Each person file has a `group:` (pi, staff, grad, undergrad, or collaborator) th
 - `data/publications.csv` is refreshed from OpenAlex on every build (and every Monday) by `R/update-publications.R`. Literature Cited and `publications.qmd` read from it.
 - Figs. 2 and 3 group papers by topic. Tags for existing papers are set by hand in `data/paper-topics.csv`; new papers are tagged automatically using the keyword patterns in `data/topics.csv`. To fix a paper's tags, add or edit its row in `paper-topics.csv`.
 
+## First Bumble Bee Contest
+
+- Winners live in `data/contest-winners.csv` (one row per winner; `area` is `county` or `campus`). Add a row each spring and the winners table and Fig. 1 on the contest page update on the next build.
+- The open diamonds in Fig. 1 are the earliest research-grade, wild *Bombus* observation in Larimer County on iNaturalist each year. `R/update-inat.R` refreshes them on every build (and every Monday) into `data/inat-first-bombus.csv`. Run it in RStudio to refresh your local copy.
+
 ## Preview locally (optional)
 
 Install Quarto and R (with `knitr`, `rmarkdown`, `jsonlite`, `yaml`), then run `quarto preview` in this folder.
