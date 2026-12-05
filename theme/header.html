@@ -13,5 +13,10 @@
 </nav>
 </header>
 </div>
+<script>(function () {
+  // put the stripes + running head at the very top of the page, above any page title
+  var hw = document.querySelector('.frs-header-wrap'), st = hw && hw.previousElementSibling, m = hw && hw.parentElement;
+  if (m && st) { m.prepend(hw); m.prepend(st); }
+})();</script>
 <script>document.querySelectorAll('.frs-year').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
 <script>if (location.pathname === '/' || location.pathname === '/index.html') document.querySelectorAll('.frs-home').forEach(function (e) { e.style.display = 'none'; });</script>

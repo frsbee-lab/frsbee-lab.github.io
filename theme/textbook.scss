@@ -25,11 +25,13 @@ a { color: $ink; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { color: $teal; }
 
 // Constrain everything to a typed-page column
-#quarto-content, .frs-header-wrap, .frs-footer-wrap { max-width: 1120px; margin-left: auto; margin-right: auto; padding-left: 48px; padding-right: 48px; }
+#quarto-content { max-width: 1120px; margin-left: auto; margin-right: auto; padding-left: 48px; padding-right: 48px; }
+// header and footer sit inside the main column, so they share its exact width
+.frs-header-wrap, .frs-footer-wrap { width: 100%; padding: 0; margin: 0; }
 #quarto-content { display: block !important; }
 main.content { margin-top: 0; }
 @media (max-width: 640px) {
-  #quarto-content, .frs-header-wrap, .frs-footer-wrap { padding-left: 20px; padding-right: 20px; }
+  #quarto-content { padding-left: 20px; padding-right: 20px; }
 }
 
 // Five-colour stripe
@@ -165,3 +167,10 @@ main.content img { max-width: 100%; }
 .frs-title-text { min-width: 0; }
 @media (max-width: 820px) { .frs-logo { width: 150px; height: 150px; } }
 .frs-news-lead .t a, .frs-news-item .t a { color: inherit; font-weight: 700; }
+
+// Person profile block (added automatically to people/*.qmd pages)
+.frs-profile { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; margin: 8px 0 32px; padding-bottom: 24px; border-bottom: 1px solid $ink; }
+.frs-profile-photo { width: 220px; height: 220px; object-fit: cover; border-radius: 50%; border: 2px solid $ink; background: $tan; }
+.frs-profile-meta { flex: 1 1 280px; min-width: 0; font-size: 17px; line-height: 1.6; }
+.frs-profile-meta .role { font-size: 20px; font-weight: 700; color: $teal; margin-bottom: 6px; }
+#quarto-content, main.content, body { margin-top: 0 !important; padding-top: 0 !important; }

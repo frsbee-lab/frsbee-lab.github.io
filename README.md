@@ -12,7 +12,7 @@ You can do everything below in the browser on GitHub — no installs needed. Ope
 1. Upload a photo to `images/people/` (**Add file → Upload files**), named like `jane-doe.jpg`.
 2. Open `people/_TEMPLATE.qmd`, copy its contents, then in the `people/` folder choose **Add file → Create new file** and name it `jane-doe.qmd`.
 3. Paste, fill in your name, role, study areas and the photo path, and write a short bio.
-4. Commit. You'll appear in Table 1 on the homepage after the rebuild.
+4. Commit. You'll appear in Table 1 on the homepage after the rebuild, and your profile page shows the same photo, role and study areas automatically.
 
 The `people/zz-placeholder-*.qmd` files are dummy entries to show the layout. Delete them once real people have added themselves.
 

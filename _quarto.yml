@@ -22,6 +22,8 @@ format:
     include-before-body: theme/header.html
     include-after-body: theme/footer.html
     link-external-newwindow: true
+    filters:
+      - theme/profile.lua
 
 execute:
   echo: false
