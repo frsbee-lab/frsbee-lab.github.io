@@ -2,7 +2,7 @@
 title: "Jon Tetlie"
 role: "Visiting Researcher"
 study-areas: "Prairie restoration; neonicotinoids"
-image: "https://molalab.org/wp-content/uploads/2025/03/tetlie.jpeg"
+image: "../images/people/jon-tetlie.jpeg"
 group: collaborator
 order: 40
 # Imported from molalab.org/people. Edit freely.

@@ -2,7 +2,7 @@
 title: "Micah Sharer"
 role: "Pollinator Ecology Assistant (NPS)"
 study-areas: "Bumble Bee Atlas; Minnesota Nest Quest"
-image: "https://molalab.org/wp-content/uploads/2026/06/micah.jpg"
+image: "../images/people/micah-sharer.jpg"
 group: collaborator
 order: 46
 # Imported from molalab.org/people. Edit freely.

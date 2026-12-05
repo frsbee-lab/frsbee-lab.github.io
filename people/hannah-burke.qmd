@@ -2,7 +2,7 @@
 title: "Hannah Burke"
 role: "Ph.D. Student"
 study-areas: "Nutrition and neonicotinoid effects on bumble bees"
-image: "https://molalab.org/wp-content/uploads/2026/10/WCNR_Headshots_Hannah_Burke-4-1024x683.jpg"
+image: "../images/people/hannah-burke.jpg"
 group: grad
 order: 23
 # Imported from molalab.org/people. Edit freely.

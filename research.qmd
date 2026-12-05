@@ -7,7 +7,7 @@ Research in the lab largely is focused on plant-insect interactions with bees be
 
 Please check out our [Publications](publications.qmd "Publications") page to see a complete list of published work.
 
-![](http://molalab.org/wp-content/uploads/2022/10/IMG_2215-1.png)
+![](images/pages/img_2215-1.png)
 
 ### Endangered Species Conservation and Biology
 
@@ -23,7 +23,7 @@ In 2017 the first bumble bee species was listed under the US Endangered Species 
 
 For many bumble bee species, multiple types of habitat are used throughout the life cycle. Despite this, forests are often overlooked as important components in bumble bee life history. Especially within temperate areas, forests can offer critical early-season floral resources and be preferred locations for nesting and overwintering. Recent work by John and collaborators has sought to understand the trends of resource availability for bumble bees within varied habitats, document the importance of forests in bumble bee biology and conservation, and to understand how bumble bee behavior changes in response to forest cover. 
 
-![](http://molalab.org/wp-content/uploads/2022/10/forestsfig3.jpeg)
+![](images/pages/forestsfig3.jpeg)
 
 ## Relevant Publications
 -   Janousek, W. M., M. R. Douglas, S. Cannings, M. A. Clément, C. M. Delphia, J. G. Everett, R. G. Hatfield, D. A. Keinath, J. B. U. Koch, L. M. McCabe, J. M. Mola, J. E. Ogilvie, I. Rangwala, L. L. Richardson, A. T. Rohde, J. P. Strange, L. M. Tronstad, and T. A. Graves. 2023. Recent and future declines of a historically widespread pollinator linked to climate, land cover, and pesticides. Proceedings of the National Academy of Sciences 120:e2211223120.
@@ -34,7 +34,7 @@ For many bumble bee species, multiple types of habitat are used throughout the l
 
 ### Urban ecology, competitive interactions with honeybees, and social science and policy
 
-![](http://molalab.org/wp-content/uploads/2024/06/IMG_4592-768x1024.jpg)
+![](images/pages/img_4592.jpg)
 
 Urban landscapes have complex relationships with bees and other pollinators. As largely constructed environments, with strange mixes of native, non-native, and highly cultivated plants and artificial surfaces, the bees that assemble in urban environments are far from one might consider "expected". Our lab has been working in collaboration with Denver Parks and Recreation, the Salazar Center for North American Conservation, the City of Fort Collins Natural Areas, and more to understand bee and butterfly communities in human dominated landscapes.
 
@@ -47,7 +47,7 @@ Ongoing projects include a biodiversity survey across Denver Parks, improving re
 -   Champine V., Niemiec R. 2024. Task force: Carper A., Keske C., Briles C., Inouye D., Mola J.M., Kennedy J., Dicks L., Rosmarino N., Irwin R., Hoffman Black S., Davis S., Armistead S., Mauk T. Colorado Resident Survey on Native Insect Pollinator Conservation and Potential Policy Solutions. Animal-Human Policy Center Report. <https://sites.warnercnr.colostate.edu/animalhumanpolicy/wp-content/uploads/sites/171/2024/02/AHPC-Pollinator-Policy-Report-1.pdf>
 -   Armstead, S., Carper, A., Davidson, D., Blanchard, M., Hopwood, J., Larcom, R., Black, S., Briles, C., Irwin, R., Jolma, G., Resasco, J., Davis, S., Mola, J.M., Inouye, D., 2023. Colorado Native Pollinating Insects Health Study. <https://dnr.colorado.gov/native-pollinating-insects-health-study>
 
-![](http://molalab.org/wp-content/uploads/2022/10/IMG_2025-1024x768.png)
+![](images/pages/img_2025.png)
 
 ### Impacts of Fire on Plants, Insects, and Plant-Insect Interactions
 

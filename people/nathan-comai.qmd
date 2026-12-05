@@ -2,7 +2,7 @@
 title: "Nathan Comai"
 role: "Research Associate (Colorado Natural Heritage Program)"
 study-areas: "Native bee identification and curation; statewide insect surveys"
-image: "http://molalab.org/wp-content/uploads/2023/06/F4A226CF-7FEE-4020-9968-7451CE3A2B7E-edited.jpeg"
+image: "../images/people/nathan-comai.jpeg"
 group: staff
 order: 11
 # Imported from molalab.org/people. Edit freely.

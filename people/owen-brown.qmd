@@ -2,7 +2,7 @@
 title: "Owen Brown"
 role: "Pollinator Ecology Assistant (NPS)"
 study-areas: "Bumble Bee Atlas surveys; milkweed herbivory"
-image: "https://molalab.org/wp-content/uploads/2026/06/owen-1.jpg"
+image: "../images/people/owen-brown.jpg"
 group: collaborator
 order: 45
 # Imported from molalab.org/people. Edit freely.

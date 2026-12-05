@@ -86,26 +86,26 @@ Madisyn Pinney (2025 CSU Extension Intern), Olivia Linscomb (2025 Research Techn
 
 ::: {layout-ncol=3}
 
-![](https://molalab.org/wp-content/uploads/2026/05/Lab_Summer2026-edited.png)
+![](../images/people/lab_summer2026-edited.png)
 
-![](https://molalab.org/wp-content/uploads/2026/11/IMG-20261109-WA0094-1-edited-1024x579.jpg)
+![](../images/people/img-20261109-wa0094-1-edited.jpg)
 
-![](https://molalab.org/wp-content/uploads/2026/05/6608E62C-87FE-424F-BDAC-AF59A123CB4D_1_105_c-edited.jpeg)
+![](../images/people/6608e62c-87fe-424f-bdac-af59a123cb4d_1_105_c-edited.jpeg)
 
-![](https://molalab.org/wp-content/uploads/2026/05/IMG_3396-1-edited-scaled.jpg)
+![](../images/people/img_3396-1-edited-scaled.jpg)
 
-![](https://molalab.org/wp-content/uploads/2026/05/IMG_2358-edited-1.jpg)
+![](../images/people/img_2358-edited-1.jpg)
 
-![](https://molalab.org/wp-content/uploads/2026/05/Bumblebee-Lab-19-1024x683.jpg)
+![](../images/people/bumblebee-lab-19.jpg)
 
-![](https://molalab.org/wp-content/uploads/2026/05/PXL_20240516_161117152.MP_-scaled.jpg)
+![](../images/people/pxl_20240516_161117152.mp_-scaled.jpg)
 
-![](https://molalab.org/wp-content/uploads/2026/05/2025_BigDayofBugs-1-1024x768.jpg)
+![](../images/people/2025_bigdayofbugs-1.jpg)
 
-![](https://molalab.org/wp-content/uploads/2026/05/Bee-Telemetry-3-edited.jpg)
+![](../images/people/bee-telemetry-3-edited.jpg)
 
-![](https://molalab.org/wp-content/uploads/2026/05/2026_APR_GSC-edited-scaled.jpeg)
+![](../images/people/2026_apr_gsc-edited-scaled.jpeg)
 
-![](https://molalab.org/wp-content/uploads/2026/05/entsoc2025-2-2-edited-scaled.jpg)
+![](../images/people/entsoc2025-2-2-edited-scaled.jpg)
 
 :::

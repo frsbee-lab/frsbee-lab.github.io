@@ -2,7 +2,7 @@
 title: "Allie McQuiston"
 role: "Undergraduate Researcher"
 study-areas: "Bumble bee colonies; overwintering behavior"
-image: "https://molalab.org/wp-content/uploads/2024/10/allie-1024x665.jpg"
+image: "../images/people/allie-mcquiston.jpg"
 group: undergrad
 order: 31
 # Imported from molalab.org/people. Edit freely.

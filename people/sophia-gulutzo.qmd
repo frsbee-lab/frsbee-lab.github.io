@@ -2,7 +2,7 @@
 title: "Sophia Gulutzo"
 role: "Lab Manager & Research Associate"
 study-areas: "Insect overwintering; bumble bee nesting; movement ecology"
-image: "https://molalab.org/wp-content/uploads/2026/08/IMG_5997-1024x679.jpeg"
+image: "../images/people/sophia-gulutzo.jpeg"
 group: staff
 order: 10
 # Imported from molalab.org/people. Edit freely.

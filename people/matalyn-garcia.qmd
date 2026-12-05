@@ -2,7 +2,7 @@
 title: "Matalyn Garcia"
 role: "Pollinator Ecology Technician"
 study-areas: "Rocky Mountain NP bumble bee & monarch surveys"
-image: "https://molalab.org/wp-content/uploads/2026/05/Matalyn.jpg"
+image: "../images/people/matalyn-garcia.jpg"
 group: collaborator
 order: 44
 # Imported from molalab.org/people. Edit freely.

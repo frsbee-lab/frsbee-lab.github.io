@@ -2,7 +2,7 @@
 title: "Kyle M. Ruszkowski"
 role: "Ph.D. Candidate"
 study-areas: "Invasive bees; Megachile rotundata movement; parasitoids"
-image: "http://molalab.org/wp-content/uploads/2023/03/image-e1679858506557-edited-3.png"
+image: "../images/people/kyle-ruszkowski.png"
 group: grad
 order: 22
 # Imported from molalab.org/people. Edit freely.

@@ -2,7 +2,7 @@
 title: "Nicki Bailey"
 role: "Ph.D. Candidate"
 study-areas: "Honey bee\u2013native bee competition"
-image: "https://molalab.org/wp-content/uploads/2025/01/thumbnail_Nicki_Baily-web-2-1024x1024.jpg"
+image: "../images/people/nicki-bailey.jpg"
 group: grad
 order: 20
 # Imported from molalab.org/people. Edit freely.

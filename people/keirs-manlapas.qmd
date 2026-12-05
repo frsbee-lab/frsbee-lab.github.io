@@ -2,7 +2,7 @@
 title: "Keirs Manlapas"
 role: "Undergraduate Researcher"
 study-areas: "Nutrition and pesticide effects on bumble bees"
-image: "http://molalab.org/wp-content/uploads/2025/05/Screenshot-2025-05-08-at-2.31.53%E2%80%AFPM.png"
+image: "../images/people/keirs-manlapas.png"
 group: undergrad
 order: 30
 # Imported from molalab.org/people. Edit freely.

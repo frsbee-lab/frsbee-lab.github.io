@@ -2,7 +2,7 @@
 title: "Laura Lukens"
 role: "Ph.D. Candidate"
 study-areas: "Population & conservation genetics; urban ecology"
-image: "https://molalab.org/wp-content/uploads/2026/05/9d072637-51b5-4970-98d0-cc5c9fa27c42-1024x1024.png"
+image: "../images/people/laura-lukens.png"
 group: grad
 order: 21
 # Imported from molalab.org/people. Edit freely.

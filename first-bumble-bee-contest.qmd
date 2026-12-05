@@ -6,7 +6,7 @@ title: "Annual First Bumble Bee Contest"
 ## 2026 winner declared!
 The first Bombus huntii was observed on March 13th by an anonymous 8 year old at a school and reported to her teacher (a former student in our lab!). See this little silly collage for this year's "report"
 
-![](https://molalab.org/wp-content/uploads/2026/04/processed-EB1A3120-71DA-416E-8B35-FD618654E833-768x1024.jpeg)
+![](images/pages/processed-eb1a3120-71da-416e-8b35-fd618654e833.jpeg)
 
 ## Background
 
@@ -20,7 +20,7 @@ The rules are simple, find a bumble bee (and prove it) before anyone else in Lar
 
 ## Details for the 2026 contest in this image below!
 
-![](https://molalab.org/wp-content/uploads/2026/02/2026-annualbumblebeecontest-detailed-1.png)
+![](images/pages/2026-annualbumblebeecontest-detailed-1.png)
 
 ## Previous Winners
 
@@ -32,7 +32,7 @@ The first bumble bee observed was the general Larimer county bee - observed by L
 
 The second first bumble bee observed was an exciting observation of *Bombus occidentalis* by Megan Fenner on campus on April 9th. This queen was seen foraging on Golden Currant (*Ribes aureum*) near some dorms on campus. This was rather exciting as *B. occidentalis* is a species of conservation concern - however, also somewhat unsurprising as for reasons unknown, 2023 was a very productive year for *B. occidentalis* on campus.
 
-![](https://molalab.org/wp-content/uploads/2026/02/2025-megan-fenner-occidentalis-20250409_084946-scaled.jpg)
+![](images/pages/2025-megan-fenner-occidentalis-20250409_084946-scaled.jpg)
 
 *Bombus occidentalis* observed on April 9th, 2025 foraging on golden currant (*Ribes aureum*). Photo by Megan Fenner
 
@@ -42,7 +42,7 @@ In 2024 we declared two winners!
 
 Rylee McMillan, Forest and Rangeland Stewardship undergrad, made the very first sighting – a *Bombus pensylvanicus *(American Bumble Bee) queen observed on a concrete sidewalk on March 9 (right).
 
-![](https://molalab.org/wp-content/uploads/2024/05/2024RyleeMcMillan3.jpg)
+![](images/pages/2024ryleemcmillan3.jpg)
 
 *Photo by Rylee McMillan*, 2024 co-winner
 
@@ -50,7 +50,7 @@ Because of this odd sighting on a sidewalk and exceptionally early, we decided t
 
 The second winner was Anders Hastings, FRS undergrad, who observed a *Bombus huntii* (Hunt’s Bumble Bee) queen on *Townsendia hookeri* (Easter Daisy) on March 21 near Dixon Reservoir on the west side of town.
 
-![](https://molalab.org/wp-content/uploads/2024/05/2024AndersHastings2.jpeg)
+![](images/pages/2024andershastings2.jpeg)
 
 *Photo by Anders Hastings*, 2024 co-winner
 
@@ -60,6 +60,6 @@ Janet Hardin of CSU's Agricultural Biology Department became the first winner af
 
 The queen was foraging on *Townsendia hookeri* in the foothills on the edge of Fort Collins. Fittingly, the *Townsendia hookeri* is known as Easter Daisy, and Janet's observation was made Easter morning.
 
-![](https://molalab.org/wp-content/uploads/2024/05/2023JanetHarding2-1024x846.jpeg)
+![](images/pages/2023janetharding2.jpeg)
 
 *Photo by Janet Harding, 2023 winner*
