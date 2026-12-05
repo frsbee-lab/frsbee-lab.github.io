@@ -44,7 +44,7 @@ if (isTRUE(v$recruiting)) cat('<a class="frs-stamp" href="join.qmd">RECEIVED<sma
 
 :::: {.frs-abstract-row}
 ::: {.frs-abstract}
-**ABSTRACT.** The FRSBEE Lab is located in the Forest and Rangeland Stewardship Department at Colorado State University. We’re a part of the Graduate Degree Program in Ecology. 
+**ABSTRACT.** The FRSBEE Lab is located in the [Forest and Rangeland Stewardship Department](https://warnercnr.colostate.edu/frs/) at Colorado State University. We’re a part of the [Graduate Degree Program in Ecology](https://ecology.colostate.edu/). 
 
 <!-- The lab conducts a variety of work mostly centered on pollinator ecology and conservation. We also maintain an active outreach and education program. Check out individual lab member's profiles, our publications, or the themes and scope section below for more on our work. Feel free to reach out to discuss anything related to insects or plants! -->
 
@@ -96,7 +96,7 @@ cat(sprintf('<figure class="frs-fig1"><img src="%s" alt="%s"><figcaption>%s</fig
 ## [3]{.num .n3}RESEARCH THEMES & SCOPE {.unnumbered .unlisted}
 
 ::: {.frs-intro}
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.
+Below are figures representing our research themes. They are automatically generated and updated from our published work, so ongoing projects may not be well represented and this is by no means intended to be exhaustive. 
 :::
 
 ```{r}
@@ -143,5 +143,5 @@ Department of Forest and Rangeland Stewardship, Warner College of Natural Resour
 :::
 ::::
 
-Prospective students and collaborators: see [Join the lab](join.qmd). Extension resources and the Annual First Bumble Bee Contest are under [Outreach](outreach.qmd).
+<!-- Prospective students and collaborators: see [Join the lab](join.qmd). Extension resources and the Annual First Bumble Bee Contest are under [Outreach](outreach.qmd). -->
 :::
