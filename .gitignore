@@ -6,3 +6,6 @@
 
 **/*.quarto_ipynb
 .Rproj.user/
+
+# Raw contest datasheets (exact locations, personal notes) stay private
+data/*data_annual_bb_contest*
