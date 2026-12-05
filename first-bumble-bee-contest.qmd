@@ -12,16 +12,11 @@ source("R/contest.R")
 
 ```{r}
 #| output: asis
-cat(winners_table_html())
 cat(contest_figure_html())
+cat(winners_table_html())
 ```
 
 <!-- To add a new year: add a row to data/contest-winners.csv. The table and Fig. 1 update on the next build. -->
-
-## 2026 winner declared!
-The first Bombus huntii was observed on March 13th by an anonymous 8 year old at a school and reported to her teacher (a former student in our lab!). See this little silly collage for this year's "report"
-
-![](images/pages/processed-eb1a3120-71da-416e-8b35-fd618654e833.jpeg)
 
 ## Background
 
@@ -33,11 +28,19 @@ The rules are simple, find a bumble bee (and prove it) before anyone else in Lar
 
 ## Contest Details
 
-## Details for the 2026 contest in this image below!
+## Details for the 2027 contest coming in the new year. Here's last year's info (it'll be basically the same every year). 
 
 ![](images/pages/2026-annualbumblebeecontest-detailed-1.png)
 
 ## Previous Winners
+
+## 2026 
+
+The first *Bombus huntii* was observed on March 13th by an anonymous 8 year old at a school and reported to her teacher (a former student in our lab!). The first observation on campus with by Nathan Comai of a *Bombus occidentalis* nest searching. 
+
+See this little handmade collage for this year's "report"
+
+![](images/pages/processed-eb1a3120-71da-416e-8b35-fd618654e833.jpeg)
 
 ### 2025
 
