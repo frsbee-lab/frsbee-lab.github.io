@@ -9,7 +9,7 @@ title: "Research Themes & Scope"
 source("R/site-helpers.R")
 ```
 
-Detailed section information coming soon!
+Below are figures representing our research themes. They are automatically generated and updated from our published work, so ongoing projects may not be well represented and this is by no means intended to be exhaustive.
 
 ```{r}
 #| output: asis
