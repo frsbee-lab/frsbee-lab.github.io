@@ -10,8 +10,8 @@ read_winners <- function() {
   w <- read.csv("data/contest-winners.csv", stringsAsFactors = FALSE)
   w$date <- as.Date(w$date); w[order(-w$year, w$date), ]
 }
-read_inat <- function() {
-  f <- "data/inat-spring-bombus.csv"
+FLOWER <- "#8E6FB8"   # pasqueflower lavender
+read_inat <- function(f = "data/inat-spring-bombus.csv") {
   if (!file.exists(f)) return(NULL)
   i <- read.csv(f, stringsAsFactors = FALSE)
   if (!nrow(i)) return(NULL)
@@ -30,8 +30,8 @@ winners_table_html <- function() {
 }
 
 contest_figure_html <- function() {
-  w <- read_winners(); inat <- read_inat()
-  W <- 800; H <- 430; L <- 92; R <- 210; T <- 30; B <- 62
+  w <- read_winners(); inat <- read_inat(); flw <- read_inat("data/inat-spring-flower.csv")
+  W <- 820; H <- 430; L <- 92; R <- 232; T <- 30; B <- 62
   years <- seq(min(c(w$year, inat$year)), max(c(w$year, inat$year)))
   # days since Mar 1; axis spans the data, rounded out to half-months
   dsm <- function(d) as.numeric(d - as.Date(paste0(format(d, "%Y"), "-03-01")))
@@ -66,14 +66,28 @@ contest_figure_html <- function() {
       }
     }
   }
+  # Pasqueflower sightings: small lavender dots stacked to the right of each year
+  if (!is.null(flw)) {
+    flw$v <- dsm(flw$date)
+    flw <- flw[flw$v >= y0 & flw$v <= y1, ]
+    for (yr in unique(flw$year)) {
+      vv <- sort(flw$v[flw$year == yr])
+      for (v in unique(vv)) {
+        n <- sum(vv == v)
+        for (k in seq_len(min(n, 8))) {
+          cx <- X(yr) + 16 + (k - 1) * 6
+          s <- c(s, sprintf('<circle cx="%.1f" cy="%.1f" r="2.4" fill="%s"/>', cx, Y(v), FLOWER))
+        }
+      }
+    }
+  }
   for (i in seq_len(nrow(w))) {
     x <- X(w$year[i]); y <- Y(dsm(w$date[i]))
     col <- if (w$species[i] %in% names(species_col)) species_col[[w$species[i]]] else species_col[["other"]]
     tip <- sprintf("<title>%s: B. %s, found by %s</title>", fmt_date(w$date[i]), esc(w$species[i]), esc(w$found_by[i]))
     shape <- if (w$area[i] == "campus") sprintf('<rect x="%.1f" y="%.1f" width="15" height="15" fill="%s" stroke="%s" stroke-width="1.5"/>', x - 7.5, y - 7.5, col, INK)
              else sprintf('<circle cx="%.1f" cy="%.1f" r="8" fill="%s" stroke="%s" stroke-width="1.5"/>', x, y, col, INK)
-    s <- c(s, paste0("<g>", tip, shape, "</g>"),
-           sprintf('<text x="%.1f" y="%.1f" font-size="12" fill="%s">%s</text>', x + 13, y + 4, INK, fmt_date(w$date[i])))
+    s <- c(s, paste0("<g>", tip, shape, "</g>"))
   }
   # key
   kx <- W - R + 24; ky <- T + 10
@@ -88,10 +102,14 @@ contest_figure_html <- function() {
   yy <- yy + 22
   s <- c(s, sprintf('<rect x="%d" y="%d" width="14" height="14" fill="#B9B09A" stroke="%s" stroke-width="1.5"/><text x="%d" y="%d" font-size="13" fill="%s">Contest, CSU campus</text>', kx, yy - 11, INK, kx + 22, yy, INK))
   if (!is.null(inat)) { yy <- yy + 22
-    s <- c(s, sprintf('<line x1="%d" x2="%d" y1="%d" y2="%d" stroke="#8F8670" stroke-width="2"/><line x1="%d" x2="%d" y1="%d" y2="%d" stroke="#8F8670" stroke-width="2"/><text x="%d" y="%d" font-size="13" fill="%s">iNaturalist sightings</text>', kx, kx + 4, yy - 4, yy - 4, kx + 8, kx + 12, yy - 4, yy - 4, kx + 22, yy, INK)) }
+    s <- c(s, sprintf('<line x1="%d" x2="%d" y1="%d" y2="%d" stroke="#8F8670" stroke-width="2"/><line x1="%d" x2="%d" y1="%d" y2="%d" stroke="#8F8670" stroke-width="2"/><text x="%d" y="%d" font-size="13" fill="%s">Bumble bee sightings</text>', kx, kx + 4, yy - 4, yy - 4, kx + 8, kx + 12, yy - 4, yy - 4, kx + 22, yy, INK)) }
+  if (!is.null(flw)) { yy <- yy + 22
+    s <- c(s, sprintf('<circle cx="%d" cy="%d" r="2.6" fill="%s"/><circle cx="%d" cy="%d" r="2.6" fill="%s"/><text x="%d" y="%d" font-size="13" fill="%s">Pasqueflower sightings</text>', kx + 3, yy - 4, FLOWER, kx + 10, yy - 4, FLOWER, kx + 22, yy, INK)) }
   s <- c(s, "</svg>")
-  cap <- paste0("FIG. 1. Date of the first bumble bee found each year. Colored points are contest winners (color = species; circles = Larimer County, squares = CSU campus). ",
-                if (!is.null(inat)) "Gray ticks are bumble bee sightings posted to iNaturalist from Larimer County that spring, one tick per observation (updated automatically). " else "",
+  cap <- paste0("FIG. 1. Date of the first bumble bee found each year. Colored points are contest winners (color = species; circles = Larimer County, squares = CSU campus; hover for the finder and date). ",
+                if (!is.null(inat)) "Gray ticks (left of each year) are bumble bee sightings posted to iNaturalist from Larimer County that spring, one per observation. " else "",
+                if (!is.null(flw)) "Lavender dots (right) are pasqueflower (<i>Pulsatilla nuttalliana</i>), an early food source for queens. " else "",
+                if (!is.null(inat) || !is.null(flw)) "Sightings update automatically. " else "",
                 "Later dates are higher.")
   paste0('<figure class="frs-contest-fig">', paste(s, collapse = "\n"), "<figcaption>", cap, "</figcaption></figure>")
 }

@@ -27,23 +27,46 @@ if (is.na(place_id)) {
 }
 
 this_year <- as.integer(format(Sys.Date(), "%Y"))
-rows <- list()
-for (y in first_year:this_year) {
-  page <- 1
-  repeat {
-    url <- sprintf(paste0("%s/observations?taxon_id=%d&place_id=%d&d1=%d-01-01&d2=%d-04-30",
-                          "&quality_grade=research&captive=false&order_by=observed_on&order=asc&per_page=200&page=%d"),
-                   api, bombus_id, place_id, y, y, page)
-    res <- get(url)
-    Sys.sleep(1)                         # be polite to the API
-    if (is.null(res)) { message("iNaturalist unavailable; keeping ", out_file); quit(save = "no", status = 0) }
-    d <- vapply(res$results, function(o) o$observed_on %||% NA_character_, "")
-    d <- d[!is.na(d)]
-    if (length(d)) rows[[length(rows) + 1]] <- data.frame(year = y, date = d)
-    if (length(res$results) < 200 || page >= 10) break
-    page <- page + 1
+fetch_spring <- function(taxon_id) {
+  rows <- list()
+  for (y in first_year:this_year) {
+    page <- 1
+    repeat {
+      url <- sprintf(paste0("%s/observations?taxon_id=%d&place_id=%d&d1=%d-01-01&d2=%d-04-30",
+                            "&quality_grade=research&captive=false&order_by=observed_on&order=asc&per_page=200&page=%d"),
+                     api, taxon_id, place_id, y, y, page)
+      res <- get(url)
+      Sys.sleep(1)                       # be polite to the API
+      if (is.null(res)) return(NULL)
+      d <- vapply(res$results, function(o) o$observed_on %||% NA_character_, "")
+      d <- d[!is.na(d)]
+      if (length(d)) rows[[length(rows) + 1]] <- data.frame(year = y, date = d)
+      if (length(res$results) < 200 || page >= 10) break
+      page <- page + 1
+    }
+  }
+  if (length(rows)) do.call(rbind, rows) else data.frame(year = integer(), date = character())
+}
+
+# Bumble bees
+bees <- fetch_spring(bombus_id)
+if (is.null(bees)) { message("iNaturalist unavailable; keeping ", out_file); quit(save = "no", status = 0) }
+write.csv(bees, out_file, row.names = FALSE)
+message("Wrote ", nrow(bees), " spring iNaturalist Bombus observations to ", out_file)
+
+# An early-spring flower for comparison. Change `flower_name` to try a different plant.
+flower_name <- "Pulsatilla nuttalliana"     # American pasqueflower, an early queen resource
+flower_file <- "data/inat-spring-flower.csv"
+tx <- get(paste0(api, "/taxa?q=", utils::URLencode(flower_name), "&per_page=5"))
+flower_id <- NA
+if (!is.null(tx) && length(tx$results)) {
+  hit <- Filter(function(t) identical(tolower(t$name), tolower(flower_name)), tx$results)
+  flower_id <- if (length(hit)) hit[[1]]$id else tx$results[[1]]$id
+}
+if (!is.na(flower_id)) {
+  fl <- fetch_spring(flower_id)
+  if (!is.null(fl)) {
+    write.csv(fl, flower_file, row.names = FALSE)
+    message("Wrote ", nrow(fl), " spring iNaturalist ", flower_name, " observations to ", flower_file)
   }
 }
-out <- if (length(rows)) do.call(rbind, rows) else data.frame(year = integer(), date = character())
-write.csv(out, out_file, row.names = FALSE)
-message("Wrote ", nrow(out), " spring iNaturalist Bombus observations to ", out_file)
