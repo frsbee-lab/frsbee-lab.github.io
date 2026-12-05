@@ -6,7 +6,7 @@
 recruiting: false
 
 # Fig. 1 on the homepage. Put the photo in images/figures/ and change the file name here.
-fig1-image: images/figures/IMG_7299.JPG
-fig1-caption: "FIG. 1. test test test *Bombus* [species] at [site], [county], Colorado, [year]."
-fig1-credit: "Photo: Sophia Gulutzo"          # e.g. "Photo: Jane Doe." Leave as "" for no credit line.
-fig1-alt: "Field photo"  # short description of the photo for screen readers
+fig1-image: images/figures/Bumblebee-Lab-19.jpg
+fig1-caption: "FIG. 1. Lab colony of *Bombus huntii*, Larimer County, Colorado, 2024."
+fig1-credit: "Photo: Griffin Moores"          # e.g. "Photo: Jane Doe." Leave as "" for no credit line.
+fig1-alt: "Lab colony of Bombus huntii"  # short description of the photo for screen readers

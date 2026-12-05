@@ -44,9 +44,11 @@ if (isTRUE(v$recruiting)) cat('<a class="frs-stamp" href="join.qmd">RECEIVED<sma
 
 :::: {.frs-abstract-row}
 ::: {.frs-abstract}
-**ABSTRACT.**—Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Cras mattis consectetur purus sit amet fermentum. Donec sed odio dui. Nullam quis risus eget urna mollis ornare vel eu leo.
+**ABSTRACT.** The FRSBEE Lab is located in the Forest and Rangeland Stewardship Department at Colorado State University. We’re a part of the Graduate Degree Program in Ecology. 
 
-*Key words:* *Bombus*, movement ecology, urban ecology, pollinator conservation
+<!-- The lab conducts a variety of work mostly centered on pollinator ecology and conservation. We also maintain an active outreach and education program. Check out individual lab member's profiles, our publications, or the themes and scope section below for more on our work. Feel free to reach out to discuss anything related to insects or plants! -->
+
+*Key words:* wild bees, *Bombus*, movement ecology, urban ecology, pollinator conservation, global change, nutritional ecology, conservation genetics
 :::
 
 ```{r}
