@@ -3,7 +3,7 @@ title: "Grayce Wojniak"
 role: "Undergraduate Researcher"
 study-areas: "Urban bee population genetics"
 image: "../images/people/grayce-wojniak.jpeg"
-group: undergrad
+group: alumni
 order: 32
 # Imported from molalab.org/people. Edit freely.
 ---

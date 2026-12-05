@@ -3,7 +3,7 @@ title: "Katie Carpenter"
 role: "Undergraduate Researcher"
 study-areas: "Urban bee population genetics"
 image: "../images/people/katie-carpenter.jpg"
-group: undergrad
+group: alumni
 order: 33
 # Imported from molalab.org/people. Edit freely.
 ---

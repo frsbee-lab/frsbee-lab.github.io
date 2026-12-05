@@ -11,10 +11,8 @@ listing:
     contents:
       - people/*.qmd
       - "!people/index.qmd"
-    exclude:
-      group: collaborator
     sort: ["order", "title"]
-    template: theme/people-table.ejs
+    template: theme/people-table-home.ejs
 ---
 
 ```{r}
@@ -91,7 +89,7 @@ cat(sprintf('<figure class="frs-fig1"><img src="%s" alt="%s"><figcaption>%s</fig
 ::: {#personnel-table}
 :::
 
-[See also: former members →](people/index.qmd){.frs-more style="display:inline-block"}
+[See the full personnel list and former members →](people/index.qmd){.frs-more style="display:inline-block"}
 :::
 
 ::: {.frs-section #scope}

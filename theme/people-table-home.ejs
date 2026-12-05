@@ -1,0 +1,15 @@
+<div class="frs-table-wrap">
+<table class="frs-people">
+<thead><tr><th style="width: 64px"></th><th style="width: 26%">Name</th><th style="width: 22%">Position</th><th>Study areas</th></tr></thead>
+<tbody>
+<% for (const item of items) { if (item.group === "collaborator" || item.group === "alumni") continue; %>
+<tr <%= metadataAttrs(item) %>>
+<td><% if (item.image) { %><img class="avatar" src="<%- item.image %>" alt=""><% } else { %><span class="avatar"></span><% } %></td>
+<td><a href="<%- item.path %>"><%= item.title %></a></td>
+<td><%= item.role || '' %></td>
+<td><%= item['study-areas'] || '' %></td>
+</tr>
+<% } %>
+</tbody>
+</table>
+</div>
