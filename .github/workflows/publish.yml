@@ -39,6 +39,14 @@ jobs:
         run: Rscript R/update-publications.R
         continue-on-error: true
 
+      - name: Update contest-day high temperatures
+        run: Rscript R/update-weather.R
+        continue-on-error: true
+
+      - name: Update first Larimer County bumble bee records from iNaturalist
+        run: Rscript R/update-inat.R
+        continue-on-error: true
+
       - uses: quarto-dev/quarto-actions/setup@v2
 
       - name: Render site
