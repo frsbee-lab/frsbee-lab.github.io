@@ -1,0 +1,10 @@
+---
+title: "Allie McQuiston"
+role: "Undergraduate Researcher"
+study-areas: "Bumble bee colonies; overwintering behavior"
+image: "https://molalab.org/wp-content/uploads/2024/10/allie-1024x665.jpg"
+group: undergrad
+order: 31
+# Imported from molalab.org/people. Edit freely.
+---
+Allie (she/her) is a senior undergraduate studying Fish, Wildlife, and Conservation Biology. She is helping multiple graduate students in their research, including work with Laura Lukens' bumble bee colonies and Sophia Gulutzo's research on overwintering behavior in bumble bees. Born and raised in Atlanta, Georgia, Allie moved to Colorado following a passion for ecology, backpacking, climbing, and her interest in eusocial wasps.

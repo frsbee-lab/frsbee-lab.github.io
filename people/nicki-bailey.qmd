@@ -1,0 +1,12 @@
+---
+title: "Nicki Bailey"
+role: "Ph.D. Candidate"
+study-areas: "Honey bee\u2013native bee competition"
+image: "https://molalab.org/wp-content/uploads/2025/01/thumbnail_Nicki_Baily-web-2-1024x1024.jpg"
+group: grad
+order: 20
+# Imported from molalab.org/people. Edit freely.
+---
+Nicki (she/her) is a PhD Candidate in the Graduate Degree Program in Ecology. Her dissertation research investigates honey bee-native bee competition across the Front Range of Colorado. Nicki graduated with an MS in Ecology from CSU in 2025, and a BA in Biology from Kalamazoo College in 2021. In her previous work, she investigated how wild bee and butterfly communities in Denver city parks differed across a gradient of neighborhood income levels. In her free time, she likes to do art, see live music, and take pictures of every insect she sees while hiking.
+
+nicki.bailey[at]colostate.edu \| [nickibailey.com](http://www.nickibailey.com "nickibailey.com")

@@ -1,0 +1,10 @@
+---
+title: "Katie Carpenter"
+role: "Undergraduate Researcher"
+study-areas: "Urban bee population genetics"
+image: "https://molalab.org/wp-content/uploads/2026/05/katiepic2-1.jpg"
+group: undergrad
+order: 33
+# Imported from molalab.org/people. Edit freely.
+---
+Katie (she/her) is a senior undergraduate studying Ecosystem Science and Sustainability with minors in Sustainable Energy and Economics. She is working with Laura Lukens studying urban bee population genetics and habitat connectivity around Denver, Colorado. Being from Colorado, Katie has a passion for nature and the outdoors. In her free time, she enjoys crafting and watching movies.

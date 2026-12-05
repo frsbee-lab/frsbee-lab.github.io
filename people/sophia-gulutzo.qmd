@@ -1,0 +1,12 @@
+---
+title: "Sophia Gulutzo"
+role: "Lab Manager & Research Associate"
+study-areas: "Insect overwintering; bumble bee nesting; movement ecology"
+image: "https://molalab.org/wp-content/uploads/2026/08/IMG_5997-1024x679.jpeg"
+group: staff
+order: 10
+# Imported from molalab.org/people. Edit freely.
+---
+Sophia (she/her) recently defended her master’s thesis in the lab, where she explored topics including insect overwintering, bumble bee nesting, and bumble bee movement ecology. She now works as FRSBEE Lab Manager and Research Associate. Sophia is passionate about bridging science and art, whether it be through scientific illustration or data visualization. In the wild, Sophia can often be found working at the farmer’s market, crafting, fishing, or skiing. 
+
+sophia.gulutzo[at]colostate.edu \| [sophiagulutzo.com](http://www.sophiagulutzo.com)

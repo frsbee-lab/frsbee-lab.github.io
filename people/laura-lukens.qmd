@@ -1,0 +1,12 @@
+---
+title: "Laura Lukens"
+role: "Ph.D. Candidate"
+study-areas: "Population & conservation genetics; urban ecology"
+image: "https://molalab.org/wp-content/uploads/2026/05/9d072637-51b5-4970-98d0-cc5c9fa27c42-1024x1024.png"
+group: grad
+order: 21
+# Imported from molalab.org/people. Edit freely.
+---
+Laura (she/her) is a PhD Candidate in the Graduate Degree Program in Ecology. Her dissertation research explores questions in population and conservation genetics, urban ecology, and responses to environmental stressors. She earned her BS from the University of Minnesota in 2015 and previously studied monarch butterflies, parasitoids, and grassland ecology at the University of Minnesota and with Monarch Joint Venture. Outside of research, Laura enjoys spending time outdoors with her dog, camping, hiking, gardening, cross-country skiing, and baking.
+
+laura.lukens[at]colostate.edu \| [lauralukens.com](https://www.lauralukens.com "lauralukens.com")

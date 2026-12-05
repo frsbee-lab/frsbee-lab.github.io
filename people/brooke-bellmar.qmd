@@ -1,0 +1,10 @@
+---
+title: "Brooke Bellmar"
+role: "Pollinator Ecology Assistant (NPS)"
+study-areas: "Rocky Mountain NP bumble bee & monarch inventory"
+image: "http://molalab.org/wp-content/uploads/2026/05/Brooke.jpg"
+group: collaborator
+order: 42
+# Imported from molalab.org/people. Edit freely.
+---
+Brooke (she/her) is a Pollinator Ecology Assistant with NPS Inventory and Assessment Program through the Scientists in Parks program. She is currently serving as field lead on the 2026/2027 Rocky Mountain National Park bumble bee and monarch inventory. She earned her B.S. in Biology and B.A. in Environmental Studies from Knox College in 2025 and is passionate about pollinator conservation and outreach. Outside of work, she enjoys playing ultimate frisbee and volleyball, going for meandering walks, losing at trivia, and playing music. Brooke is based at Rocky Mountain National Park during field season and Fort Collins in the off season.

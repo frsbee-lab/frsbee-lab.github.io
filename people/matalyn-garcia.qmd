@@ -1,0 +1,10 @@
+---
+title: "Matalyn Garcia"
+role: "Pollinator Ecology Technician"
+study-areas: "Rocky Mountain NP bumble bee & monarch surveys"
+image: "https://molalab.org/wp-content/uploads/2026/05/Matalyn.jpg"
+group: collaborator
+order: 44
+# Imported from molalab.org/people. Edit freely.
+---
+Matalyn Garcia is a Pollinator Ecology Technician for the Mola Lab conducting bumble bee and monarch surveys in Rocky Mountain National Park in collaboration with the NPS Inventory and Assessment Program. She is interested in human-wildlife interactions, social science, and data collection. Matalyn completed her BS in Fish, Wildlife, and Conservation Biology at Colorado State University and is looking forward to studying these fascinating insects! Before graduating, Matalyn worked on Mexican Spotted Owl surveys, participated in insect inventories, and tested the efficacy of non-lethal deterrent methods for pumas and coyotes. She likes to paint wildlife and play darts in her free time. Matalyn is based at Rocky Mountain National Park.

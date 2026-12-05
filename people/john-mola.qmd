@@ -3,6 +3,7 @@ title: "John M. Mola"
 role: "Principal Investigator"
 study-areas: "Bumble bees; movement ecology; urban ecology; forest ecology; pollinator conservation"
 image: ../images/people/john-mola.jpeg
+group: pi
 order: 1
 ---
 
@@ -10,6 +11,6 @@ John (he/him) completed his PhD at the University of California Davis and a post
 
 [**Faculty Webpage**](https://warnercnr.colostate.edu/person/?user=tydZ7VXjHCf%2BUFaGUM7%2B%2Bw%3D%3D)
 
-[**Personal Website**](johnmola.com)
+[**Personal Website**](https://johnmola.com)
 
 **Email:** <john.mola@colostate.edu>

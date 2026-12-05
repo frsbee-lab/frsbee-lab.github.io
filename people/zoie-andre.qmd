@@ -1,0 +1,10 @@
+---
+title: "Zoie Andre"
+role: "Pollinator Ecology Assistant (NPS)"
+study-areas: "Voyageurs NP pollinator inventory"
+image: "https://molalab.org/wp-content/uploads/2026/05/Picture2.jpg"
+group: collaborator
+order: 43
+# Imported from molalab.org/people. Edit freely.
+---
+Zoie (she/her) is a Pollinator Ecology Assistant with NPS Inventory and Assessment Program through the Scientists in Parks program. She is working on an inventory of pollinators at Voyageurs National Park in collaboration with the Cariveau Native Bee Lab at the University of Minnesota to support a NPS-funded project. She earned a BS in Ecology, Behavior, and Evolution from UC San Diego in 2025. In her free time, she enjoys pottery, hiking, and reading. Zoie is based at the University of Minnesota Native Bee Lab.

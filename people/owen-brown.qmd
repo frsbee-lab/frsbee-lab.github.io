@@ -1,0 +1,10 @@
+---
+title: "Owen Brown"
+role: "Pollinator Ecology Assistant (NPS)"
+study-areas: "Bumble Bee Atlas surveys; milkweed herbivory"
+image: "https://molalab.org/wp-content/uploads/2026/06/owen-1.jpg"
+group: collaborator
+order: 45
+# Imported from molalab.org/people. Edit freely.
+---
+Owen (he/him) recently graduated with his B.S. in Earth Systems from Stanford University. He is now serving as a Pollinator Ecology Assistant in Rocky Mountain National Park. His work includes utilizing Bumble Bee Atlas protocols to sample for bumble bees and comparing milkweed herbivory between Monarch Butterfly and Milkweed Tussock Moth larvae. Owen has previously worked with the Bureau of Land Management to complete a *Lepidoptera* census in the state of Idaho and with the National Park Service conducting eDNA surveys for amphibians at park units across the Southwest. In his free time, Owen enjoys playing spikeball, going to the movies, and hiking. Owen is based at Rocky Mountain National Park during field season and Fort Collins in the off season.

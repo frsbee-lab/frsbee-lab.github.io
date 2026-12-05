@@ -1,0 +1,10 @@
+---
+title: "Maya Wadhwani"
+role: "Pollinator Ecology Assistant (NPS)"
+study-areas: "Rocky Mountain NP pollinator surveys"
+image: "https://molalab.org/wp-content/uploads/2026/06/maya.png"
+group: collaborator
+order: 47
+# Imported from molalab.org/people. Edit freely.
+---
+Maya (she/her) is a Pollinator Ecology Assistant with NPS Inventory and Assessment Program through the Scientists in Parks program. She recently graduated from Brown University with a B.S. in Environmental Sciences. With a focus on conservation biology and policy, she enjoys learning about ecology and agriculture. Thus far, she has worked in outdoor education and marketing at the Rhode Island Department of Environmental Management. In her free time, you can find her playing frisbee, climbing, or gardening. Maya is based at Rocky Mountain National Park.

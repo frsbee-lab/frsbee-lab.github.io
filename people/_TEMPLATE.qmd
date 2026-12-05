@@ -8,7 +8,8 @@ title: "Jane Doe"
 role: "Ph.D. student"          # Ph.D. student, M.S. student, Postdoc, Technician, Undergraduate...
 study-areas: "Topic one; topic two; topic three"
 image: ../images/people/jane-doe.jpg
-order: 10                      # smaller numbers appear higher in Table 1
+group: grad                    # pi, staff, grad, undergrad, or collaborator
+order: 25                      # smaller numbers appear higher in Table 1
 ---
 
 A few sentences about you and your research.

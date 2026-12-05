@@ -1,0 +1,10 @@
+---
+title: "Jon Tetlie"
+role: "Visiting Researcher"
+study-areas: "Prairie restoration; neonicotinoids"
+image: "https://molalab.org/wp-content/uploads/2025/03/tetlie.jpeg"
+group: collaborator
+order: 40
+# Imported from molalab.org/people. Edit freely.
+---
+Jon (he/him) recently completed his PhD in the Harmon-Threatt Lab of the Entomology Department at the University of Illinois. He is interested in prairie restoration ecosystems, characterizing structural community interactions, and understanding how these interactions are altered by the near ubiquitous contamination of neonicotinoid insecticides found in midwestern agricultural regions. Before joining the Mola lab, Jon completed his MS at the University of Illinois and BA at Concordia College in Moorhead, MN. In his free time, Jon enjoys spending time outdoors, reading, playing soccer, and disc golfing.

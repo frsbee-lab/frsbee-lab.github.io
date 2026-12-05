@@ -1,0 +1,10 @@
+---
+title: "Keirs Manlapas"
+role: "Undergraduate Researcher"
+study-areas: "Nutrition and pesticide effects on bumble bees"
+image: "http://molalab.org/wp-content/uploads/2025/05/Screenshot-2025-05-08-at-2.31.53%E2%80%AFPM.png"
+group: undergrad
+order: 30
+# Imported from molalab.org/people. Edit freely.
+---
+Keirs (they/them) is a senior undergraduate studying Ecosystem Science & Sustainability. They are working with Hannah Burke to research how nutrition and pesticides influence bumblebees. Born and raised in Roswell, Georgia, Keirs moved to Colorado to explore their passion for ecology, nature, and adventure. In their free time, Keirs enjoys crafting and spending time outdoors.

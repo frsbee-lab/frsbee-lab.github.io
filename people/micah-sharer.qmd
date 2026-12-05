@@ -1,0 +1,10 @@
+---
+title: "Micah Sharer"
+role: "Pollinator Ecology Assistant (NPS)"
+study-areas: "Bumble Bee Atlas; Minnesota Nest Quest"
+image: "https://molalab.org/wp-content/uploads/2026/06/micah.jpg"
+group: collaborator
+order: 46
+# Imported from molalab.org/people. Edit freely.
+---
+Micah (he/they) is a Scientists in Parks Pollinator Ecology Assistant with the NPS Inventory and Assessment Program working on Bumble Bee Atlas and Minnesota Nest Quest surveys in the Midwest in collaboration with University of Minnesota Extension and the Xerces Society for Invertebrate Conservation. Additionally, he works on bumble bee outreach projects. He is fascinated by bees and interested in their ecology, conservation, and taxonomy. He earned his bachelor's in biology from Emory University, where he worked in the Brosi Lab as an undergraduate research assistant. While in the lab, he completed an REU at the Rocky Mountain Biological Laboratory on pollinator niche breadth changes in response to early snowmelt. After college, Micah surveyed pollinators, sampled bees, and curated the pinned collection at the Atlanta Botanical Garden with the Southeastern Center for Conservation. Most recently, he completed a bumble bee conservation internship with the FWS, where he enjoyed working on rusty patched bumble bee conservation. In his free time, Micah likes making art, playing with his cat Bucky, and doing the daily Wordle. Micah is based at the University of Minnesota Native Bee Lab.

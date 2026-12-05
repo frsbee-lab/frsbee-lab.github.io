@@ -1,0 +1,12 @@
+---
+title: "Kyle M. Ruszkowski"
+role: "Ph.D. Candidate"
+study-areas: "Invasive bees; Megachile rotundata movement; parasitoids"
+image: "http://molalab.org/wp-content/uploads/2023/03/image-e1679858506557-edited-3.png"
+group: grad
+order: 22
+# Imported from molalab.org/people. Edit freely.
+---
+Kyle (he/him) is a PhD Candidate in the Graduate Degree Program in Ecology. In 2023, he completed a master’s degree with Dr. Jennifer Bousselot, focusing on plant phenology and pollinator forage opportunities on green roofs. He is interested in multi-trophic systems and understanding how invasive species interact with native species. His current work examines how *Megachile rotundata* navigates different land cover types and how invasive bees influence interactions between native bees and their associated wasp parasitoids. Kyle is deeply committed to outreach, extension, and fostering community within the Graduate Degree Program in Ecology.
+
+k.ruszkowski[at]colostate.edu

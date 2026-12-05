@@ -1,0 +1,12 @@
+---
+title: "Hannah Burke"
+role: "Ph.D. Student"
+study-areas: "Nutrition and neonicotinoid effects on bumble bees"
+image: "https://molalab.org/wp-content/uploads/2026/10/WCNR_Headshots_Hannah_Burke-4-1024x683.jpg"
+group: grad
+order: 23
+# Imported from molalab.org/people. Edit freely.
+---
+Hannah (she/her) is a PhD student in the Graduate Degree Program in Ecology interested in how diet and nutrition interplays with various ecological stressors in bumblebee systems. Her current research project investigates how nutrition influences bumblebee responses to neonicotinoid pesticides. Hannah grew up in Ormond Beach, a small beach town in Florida, and graduated with a B.S. in Biology from Florida State University in 2024. Before attending CSU, Hannah spent two summer field seasons at the Rocky Mountain Biological Laboratory studying thermal tolerance in bumblebees and working on The Phenology Project. In her free time, Hannah enjoys playing violin, hiking, climbing, running, reading, and traveling with friends.
+
+h.burke[at]colostate.edu \| [burkes-bees.com](http://www.burkes-bees.com "www.burkes-bees.com")

@@ -14,7 +14,7 @@ You can do everything below in the browser on GitHub — no installs needed. Ope
 3. Paste, fill in your name, role, study areas and the photo path, and write a short bio.
 4. Commit. You'll appear in Table 1 on the homepage after the rebuild, and your profile page shows the same photo, role and study areas automatically.
 
-The `people/zz-placeholder-*.qmd` files are dummy entries to show the layout. Delete them once real people have added themselves.
+Each person file has a `group:` (pi, staff, grad, undergrad, or collaborator) that decides which section of the Personnel page they appear in. Collaborators are listed on the Personnel page but not in the homepage's Table 1.
 
 ## Write a news post or field note
 
@@ -30,7 +30,8 @@ The `people/zz-placeholder-*.qmd` files are dummy entries to show the layout. De
 | "Currently" note (newest at the top; older ones go to the archive page) | `data/currently.yml` |
 | Fig. 1 photo and caption, recruiting stamp | `_variables.yml` |
 | Abstract, key words, themes intro, contact info | `index.qmd` |
-| Join / Outreach pages | `join.qmd`, `outreach.qmd` |
+| Join / Outreach / Research / First Bumble Bee Contest pages | `join.qmd`, `outreach.qmd`, `research.qmd`, `first-bumble-bee-contest.qmd` |
+| Personnel page sections, alumni list, lab photos | `people/index.qmd` |
 | Colors, fonts, layout | `theme/textbook.scss` |
 
 ## Publications and the themes figures

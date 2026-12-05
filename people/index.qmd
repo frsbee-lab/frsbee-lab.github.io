@@ -1,15 +1,111 @@
 ---
 title: "Personnel"
 listing:
-  contents:
-    - "*.qmd"
-    - "!index.qmd"
-  sort: ["order", "title"]
-  template: ../theme/people-table.ejs
+  - id: pi
+    contents:
+      - "*.qmd"
+      - "!index.qmd"
+    include:
+      group: pi
+    sort: ["order", "title"]
+    template: ../theme/people-table.ejs
+  - id: staff
+    contents:
+      - "*.qmd"
+      - "!index.qmd"
+    include:
+      group: staff
+    sort: ["order", "title"]
+    template: ../theme/people-table.ejs
+  - id: grad
+    contents:
+      - "*.qmd"
+      - "!index.qmd"
+    include:
+      group: grad
+    sort: ["order", "title"]
+    template: ../theme/people-table.ejs
+  - id: undergrad
+    contents:
+      - "*.qmd"
+      - "!index.qmd"
+    include:
+      group: undergrad
+    sort: ["order", "title"]
+    template: ../theme/people-table.ejs
+  - id: collab
+    contents:
+      - "*.qmd"
+      - "!index.qmd"
+    include:
+      group: collaborator
+    sort: ["order", "title"]
+    template: ../theme/people-table.ejs
 ---
 
-Current members of the laboratory.
+Click a name for a full profile.
 
-## Former members
+## Principal Investigator
 
-[List alumni here: Name, degree, year, where they went next.]
+::: {#pi}
+:::
+
+## Lab Staff & Associates
+
+::: {#staff}
+:::
+
+## Graduate Students
+
+::: {#grad}
+:::
+
+## Undergraduates
+
+::: {#undergrad}
+:::
+
+## Visitors & Collaborators
+
+The National Park Service (NPS) [Inventory and Assessment Program (I&A](https://www.nps.gov/im/inventories.htm)) collaborate with the Mola Lab to conduct pollinator inventories on park lands.
+
+::: {#collab}
+:::
+
+## Eclosed (Former) Lab Members
+
+**Postdoctoral Scholars**
+
+Veronica Champine, PhD (with Dr. Becky Niemiec and the Animal Human Policy Center) - now with a food systems think tank!
+
+**Undergraduates**
+
+Madisyn Pinney (2025 CSU Extension Intern), Olivia Linscomb (2025 Research Technician), Dylan Mitchell (2025 CSU Extension Intern), Megan Fenner (2024 Research Technician), Zella Benson (2024 CSU Extension Intern), Nancy Bartholomew, Ava Tolbert (2023 Research Technician)
+
+## Lab Photos
+
+::: {layout-ncol=3}
+
+![](https://molalab.org/wp-content/uploads/2026/05/Lab_Summer2026-edited.png)
+
+![](https://molalab.org/wp-content/uploads/2026/11/IMG-20261109-WA0094-1-edited-1024x579.jpg)
+
+![](https://molalab.org/wp-content/uploads/2026/05/6608E62C-87FE-424F-BDAC-AF59A123CB4D_1_105_c-edited.jpeg)
+
+![](https://molalab.org/wp-content/uploads/2026/05/IMG_3396-1-edited-scaled.jpg)
+
+![](https://molalab.org/wp-content/uploads/2026/05/IMG_2358-edited-1.jpg)
+
+![](https://molalab.org/wp-content/uploads/2026/05/Bumblebee-Lab-19-1024x683.jpg)
+
+![](https://molalab.org/wp-content/uploads/2026/05/PXL_20240516_161117152.MP_-scaled.jpg)
+
+![](https://molalab.org/wp-content/uploads/2026/05/2025_BigDayofBugs-1-1024x768.jpg)
+
+![](https://molalab.org/wp-content/uploads/2026/05/Bee-Telemetry-3-edited.jpg)
+
+![](https://molalab.org/wp-content/uploads/2026/05/2026_APR_GSC-edited-scaled.jpeg)
+
+![](https://molalab.org/wp-content/uploads/2026/05/entsoc2025-2-2-edited-scaled.jpg)
+
+:::
