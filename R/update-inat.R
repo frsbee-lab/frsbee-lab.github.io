@@ -55,7 +55,7 @@ write.csv(bees, out_file, row.names = FALSE)
 message("Wrote ", nrow(bees), " spring iNaturalist Bombus observations to ", out_file)
 
 # An early-spring flower for comparison. Change `flower_name` to try a different plant.
-flower_name <- "Pulsatilla nuttalliana"     # American pasqueflower, an early queen resource
+flower_name <- "Townsendia hookeri"         # Easter daisy; two contest winners were foraging on it
 flower_file <- "data/inat-spring-flower.csv"
 tx <- get(paste0(api, "/taxa?q=", utils::URLencode(flower_name), "&per_page=5"))
 flower_id <- NA

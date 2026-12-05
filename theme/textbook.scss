@@ -189,3 +189,4 @@ table.frs-winners, .frs-winners table { font-size: 15px; }
 // Contest page
 table.frs-winners caption { caption-side: top; text-align: center; font-size: 15px; color: $ink; padding-bottom: 10px; }
 .frs-contest-fig { margin: 32px 0 40px; }
+table.frs-winners td:nth-child(2), table.frs-winners td:nth-child(1) { white-space: nowrap; }

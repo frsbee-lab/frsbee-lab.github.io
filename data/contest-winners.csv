@@ -1,7 +1,7 @@
-year,date,species,caste,found_by,where,area
-2026,2026-03-13,huntii,,Anonymous 8-year-old,At school,county
-2025,2025-03-24,huntii,queen,Lizzy Rodelius,"Near Warren Lake, Larimer Co.",county
-2025,2025-04-09,occidentalis,queen,Megan Fenner,CSU campus,campus
-2024,2024-03-09,pensylvanicus,queen,Rylee McMillan,On a sidewalk,county
-2024,2024-03-21,huntii,queen,Anders Hastings,Near Dixon Reservoir,county
-2023,2023-04-09,huntii,queen,Janet Hardin,"Foothills, edge of Fort Collins",county
+year,date,time,temp_c,species,caste,found_by,where,area,flower,behavior,inat_url
+2026,2026-03-13,,,huntii,,Anonymous 8-year-old,At school,county,,,
+2025,2025-03-24,,,huntii,queen,Izzy Rodelius,"Near Warren Lake, Fort Collins",county,,crawling,
+2025,2025-04-09,8:49 AM,,occidentalis,queen,Megan Fenner,"Aggie Village, CSU campus",campus,Ribes aureum,foraging,
+2024,2024-03-09,3:00 PM,12,pensylvanicus,queen,Rylee McMillan,"Andrews Peak Drive, Fort Collins",county,,crawling,
+2024,2024-03-21,2:04 PM,17.7,huntii,queen,Anders Hastings,"Near Dixon Reservoir, Fort Collins",county,Townsendia hookeri,foraging,https://www.inaturalist.org/observations/203415365
+2023,2023-04-09,11:58 AM,15.5,huntii,queen,Janet Hardin,"Pineridge Natural Area, Fort Collins",county,Townsendia hookeri,foraging,
