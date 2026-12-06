@@ -231,3 +231,18 @@ table.frs-winners td:nth-child(2), table.frs-winners td:nth-child(1) { white-spa
 .cf-pt { cursor: pointer; outline: none; }
 .cf-pt:hover > :not([fill="transparent"]), .cf-pt:focus-visible > :not([fill="transparent"]), .cf-pt.on > :not([fill="transparent"]) { filter: drop-shadow(0 0 2px #222019); }
 .cf-win.on circle:not([fill="transparent"]), .cf-win.on rect { stroke-width: 3; }
+
+/* Contest: Hall of Fame + collapsible full records */
+.frs-records { margin: 6px 0 36px; }
+.frs-records > summary { cursor: pointer; display: inline-block; font-size: 15px; letter-spacing: .04em; border-bottom: 1px dashed rgba(34,32,25,.5); list-style: none; }
+.frs-records > summary::-webkit-details-marker { display: none; }
+.frs-records > summary::before { content: "▸ "; }
+.frs-records[open] > summary::before { content: "▾ "; }
+.frs-records[open] > summary { margin-bottom: 14px; }
+.frs-hof .hof-sp { display: none; }
+@media (max-width: 640px) {
+  .frs-hof th:nth-child(4), .frs-hof td:nth-child(4) { display: none; }
+  .frs-hof .hof-sp { display: block; font-size: .9em; opacity: .8; }
+  table.frs-hof { min-width: 0; }
+  .frs-hof td { white-space: normal; }
+}

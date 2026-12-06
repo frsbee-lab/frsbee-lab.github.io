@@ -41,7 +41,7 @@ winners_table_html <- function() {
   who <- function(i) if (nzchar(w$inat_url[i])) sprintf('<a href="%s">%s</a>', w$inat_url[i], esc(w$found_by[i])) else esc(w$found_by[i])
   rows <- vapply(seq_len(nrow(w)), function(i) sprintf("<tr><td>%d</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>",
     w$year[i], when(i), high(i), gdd(i), sp(w$species[i]), doing(i), who(i), esc(w$where[i])), "")
-  paste0('<div class="frs-table-wrap"><table class="frs-people frs-winners"><caption>TABLE 1. First bumble bees of the year. Day&rsquo;s high is the recorded maximum temperature in Fort Collins that day. GDD<sub>10</sub> is growing degree-days in °C (base 10&nbsp;°C) accumulated in Fort Collins from January 1 to the find date &mdash; a measure of how much spring warmth had built up.</caption>',
+  paste0('<div class="frs-table-wrap"><table class="frs-people frs-winners"><caption>TABLE 2. Full records. Day&rsquo;s high is the recorded maximum temperature in Fort Collins that day. GDD<sub>10</sub> is growing degree-days in °C (base 10&nbsp;°C) accumulated in Fort Collins from January 1 to the find date &mdash; a measure of how much spring warmth had built up.</caption>',
          '<thead><tr><th>Year</th><th>Date</th><th>Day&rsquo;s high</th><th>GDD<sub>10</sub></th><th>Species</th><th>Doing</th><th>Found by</th><th>Where</th></tr></thead><tbody>',
          paste(rows, collapse = ""), "</tbody></table></div>")
 }
@@ -64,6 +64,19 @@ winner_info <- function(w, i, wx) {
          if (length(h) && !is.na(h[1])) sprintf("Day&rsquo;s high: %.0f °C (%.0f °F)", h[1], h[1] * 9 / 5 + 32) else "",
          if (length(g) && !is.na(g[1])) sprintf(" &middot; GDD<sub>10</sub>: %.0f", g[1]) else "")
 }
+
+# Slim "Hall of Fame" list shown under the figure (details live in the figure and the full records)
+hall_of_fame_html <- function() {
+  w <- read_winners()
+  who <- function(i) if (nzchar(w$inat_url[i])) sprintf('<a href="%s">%s</a>', w$inat_url[i], esc(w$found_by[i])) else esc(w$found_by[i])
+  rows <- vapply(seq_len(nrow(w)), function(i) sprintf("<tr><td>%d</td><td>%s</td><td>%s%s<span class=\"hof-sp\"><i>Bombus %s</i></span></td><td><i>Bombus %s</i></td></tr>",
+    w$year[i], fmt_date(w$date[i]), who(i), if (w$area[i] == "campus") " <small>(campus)</small>" else "", esc(w$species[i]), esc(w$species[i])), "")
+  paste0('<div class="frs-table-wrap"><table class="frs-people frs-winners frs-hof"><caption>TABLE 1. Hall of Fame: first bumble bees of the year.</caption>',
+         '<thead><tr><th>Year</th><th>Date</th><th>Found by</th><th>Species</th></tr></thead><tbody>', paste(rows, collapse = ""), "</tbody></table></div>")
+}
+
+# Full table, collapsed until clicked
+full_records_html <- function() paste0('<details class="frs-records"><summary>Full records (weather, behavior, location) </summary>', winners_table_html(), '</details>')
 
 contest_figure_html <- function() {
   w <- read_winners(); inat <- read_inat(); flw <- read_inat("data/inat-spring-flower.csv"); wx <- read_wx()
