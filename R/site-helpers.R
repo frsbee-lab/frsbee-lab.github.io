@@ -8,13 +8,13 @@ esc <- function(x) {
 }
 
 read_pubs <- function() {
-  p <- read.csv("data/publications.csv", stringsAsFactors = FALSE, encoding = "UTF-8")
+  p <- read.csv("data/publications/publications.csv", stringsAsFactors = FALSE, encoding = "UTF-8")
   p[order(-p$year), ]
 }
 
 # ---- Reference formatting, old-journal style -------------------------------
 # "John M. Mola" -> first author "MOLA, J. M."; later authors "J. M. MOLA".
-# Lab members listed in data/lab-authors.csv are shown in bold.
+# Lab members listed in data/publications/lab-authors.csv are shown in bold.
 particles <- c("van", "von", "der", "den", "de", "da", "du", "del", "la", "le", "st.")
 initials <- function(given) {
   parts <- strsplit(trimws(given), "[ -]+")[[1]]
@@ -33,7 +33,7 @@ name_key <- function(n) {
   paste(tolower(s$family), tolower(substr(s$given, 1, 1)))
 }
 lab_keys <- function() {
-  f <- "data/lab-authors.csv"
+  f <- "data/publications/lab-authors.csv"
   if (!file.exists(f)) return(character())
   l <- read.csv(f, stringsAsFactors = FALSE)
   vapply(l$name, name_key, "")
@@ -69,11 +69,11 @@ refs_html <- function(n = Inf, max_authors = 3, emphasize_lab = TRUE) {
 }
 
 # ---- Topic tags --------------------------------------------------------------
-# Hand-set tags in data/paper-topics.csv win; any newer paper is tagged by the
-# keyword patterns in data/topics.csv (matched against title + OpenAlex keywords).
-topic_table <- function() read.csv("data/topics.csv", stringsAsFactors = FALSE)
+# Hand-set tags in data/publications/paper-topics.csv win; any newer paper is tagged by the
+# keyword patterns in data/publications/topics.csv (matched against title + OpenAlex keywords).
+topic_table <- function() read.csv("data/publications/topics.csv", stringsAsFactors = FALSE)
 paper_tags <- function(pubs, topics) {
-  manual <- read.csv("data/paper-topics.csv", stringsAsFactors = FALSE)
+  manual <- read.csv("data/publications/paper-topics.csv", stringsAsFactors = FALSE)
   lapply(seq_len(nrow(pubs)), function(i) {
     m <- manual$tags[tolower(manual$doi) == tolower(pubs$doi[i])]
     if (length(m) && nzchar(m[1])) return(strsplit(m[1], ";")[[1]])
@@ -154,7 +154,7 @@ ordination_html <- function() {
 }
 
 # ---- Research page: one section per theme -----------------------------------
-# Words come from data/research-themes.yml; papers are sorted into themes automatically
+# Words come from data/pages/research-themes.yml; papers are sorted into themes automatically
 # with the same grouping used for the Fig. 2 & 3 colors/shapes.
 theme_marker <- function(g) {
   s <- group_style[[g]]
@@ -162,7 +162,7 @@ theme_marker <- function(g) {
           if (s$fill) s$col else "transparent", s$stroke, s$radius, s$rot)
 }
 research_themes_md <- function(n_papers = 5, max_authors = 3) {
-  themes <- yaml::read_yaml("data/research-themes.yml")
+  themes <- yaml::read_yaml("data/pages/research-themes.yml")
   pubs <- read_pubs(); tags <- paper_tags(pubs, topic_table())
   grp <- vapply(tags, function(t) if (length(t)) paper_group(t) else NA_character_, "")
   bold <- lab_keys()

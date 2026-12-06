@@ -27,26 +27,38 @@ Each person file has a `group:` (pi, staff, grad, undergrad, or collaborator) th
 
 | What | Where |
 |---|---|
-| "Currently" note (newest at the top; older ones go to the archive page) | `data/currently.yml` |
+| "Currently" note (newest at the top; older ones go to the archive page) | `data/pages/currently.yml` |
 | Fig. 1 photo and caption, recruiting stamp | `_variables.yml` |
 | Abstract, key words, themes intro, contact info | `index.qmd` |
 | Join / Outreach / First Bumble Bee Contest pages | `join.qmd`, `outreach.qmd`, `first-bumble-bee-contest.qmd` |
-| Research page: theme headings and text (papers and figures fill in automatically) | `data/research-themes.yml` |
+| Research page: theme headings and text (papers and figures fill in automatically) | `data/pages/research-themes.yml` |
 | "Page not found" (404) specimen label | `404.qmd` |
 | Personnel page sections, alumni list, lab photos | `people/index.qmd` |
 | Colors, fonts, layout | `theme/textbook.scss` |
 
+
+### What's in `data/`
+
+| Folder | What's in it | Who edits it |
+|---|---|---|
+| `data/pages/` | Text for the site: `currently.yml` (homepage "Currently" notes), `research-themes.yml` (Research page sections) | You |
+| `data/contest/` | `contest-winners.csv` (you add a row each spring); weather and iNaturalist files are written automatically | You + automatic |
+| `data/publications/` | `publications.csv` (automatic from OpenAlex); `paper-topics.csv`, `topics.csv`, `lab-authors.csv` (you) | You + automatic |
+| `data/downloads/` | PDFs people can download (one-pager, slides). Link to them as `/data/downloads/filename.pdf` | You |
+
+Raw contest datasheets with exact locations should never go in this repo (Git is set to ignore them).
+
 ## Publications and the themes figures
 
-- On the full publications page, up to 10 authors are listed per paper, and anyone named in `data/lab-authors.csv` is shown in **bold**. Add lab members (current and former) there, one per row, as they appear on papers (e.g. `Jane A. Doe`).
+- On the full publications page, up to 10 authors are listed per paper, and anyone named in `data/publications/lab-authors.csv` is shown in **bold**. Add lab members (current and former) there, one per row, as they appear on papers (e.g. `Jane A. Doe`).
 
-- `data/publications.csv` is refreshed from OpenAlex on every build (and every Monday) by `R/update-publications.R`. Literature Cited and `publications.qmd` read from it.
-- Figs. 2 and 3 group papers by topic. Tags for existing papers are set by hand in `data/paper-topics.csv`; new papers are tagged automatically using the keyword patterns in `data/topics.csv`. To fix a paper's tags, add or edit its row in `paper-topics.csv`.
+- `data/publications/publications.csv` is refreshed from OpenAlex on every build (and every Monday) by `R/update-publications.R`. Literature Cited and `publications.qmd` read from it.
+- Figs. 2 and 3 group papers by topic. Tags for existing papers are set by hand in `data/publications/paper-topics.csv`; new papers are tagged automatically using the keyword patterns in `data/publications/topics.csv`. To fix a paper's tags, add or edit its row in `paper-topics.csv`.
 
 ## First Bumble Bee Contest
 
-- Winners live in `data/contest-winners.csv` (one row per winner; `area` is `county` or `campus`; time, flower, behavior and an iNaturalist link are optional; the day's high temperature is filled in automatically by `R/update-weather.R`). Don't add exact coordinates — this repo is public. Add a row each spring and the winners table and Fig. 1 on the contest page update on the next build.
-- The gray ticks in Fig. 1 are research-grade, wild *Bombus* observations posted to iNaturalist from Larimer County each spring (Jan–Apr), and the lavender dots are Easter daisy (*Townsendia hookeri*) sightings over the same window — change `flower_name` in `R/update-inat.R` to try another plant. `R/update-inat.R` refreshes them on every build (and every Monday) into `data/inat-spring-bombus.csv`. Run it in RStudio to refresh your local copy.
+- Winners live in `data/contest/contest-winners.csv` (one row per winner; `area` is `county` or `campus`; time, flower, behavior and an iNaturalist link are optional; the day's high temperature is filled in automatically by `R/update-weather.R`). Don't add exact coordinates — this repo is public. Add a row each spring and the winners table and Fig. 1 on the contest page update on the next build.
+- The gray ticks in Fig. 1 are research-grade, wild *Bombus* observations posted to iNaturalist from Larimer County each spring (Jan–Apr), and the lavender dots are Easter daisy (*Townsendia hookeri*) sightings over the same window — change `flower_name` in `R/update-inat.R` to try another plant. `R/update-inat.R` refreshes them on every build (and every Monday) into `data/contest/inat-spring-bombus.csv`. Run it in RStudio to refresh your local copy.
 
 ## Preview locally (optional)
 

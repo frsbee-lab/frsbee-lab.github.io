@@ -5,6 +5,7 @@ project:
   resources:
     - images/
     - theme/*.png
+    - data/downloads/
 
 website:
   title: "FRSBEE Lab"

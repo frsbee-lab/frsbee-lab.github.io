@@ -24,7 +24,7 @@ cat(full_records_html())
 cat(contest_figure_html())
 ```
 
-<!-- To add a new year: add a row to data/contest-winners.csv. The tables and Fig. 1 update on the next build. -->
+<!-- To add a new year: add a row to data/contest/contest-winners.csv. The tables and Fig. 1 update on the next build. -->
 
 
 

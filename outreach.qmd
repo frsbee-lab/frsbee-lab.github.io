@@ -35,8 +35,8 @@ If you're interested in having John or any lab members speak with or work with y
 
 ## Recorded Webinars and Talks
 
--   [2023 Denver Bumble Bee ID Workshop Slides](https://molalab.org/wp-content/uploads/2023/05/workshop_DenBB_2023-05-03.pdf "workshop_DenBB_2023-05-03") by John M. Mola
--   [Native Bee Watch Bumble Bee Webinar Slides](https://molalab.org/wp-content/uploads/2024/07/native-bee-watch-bumblebee-slides.pdf "native-bee-watch-bumblebee-slides") ([Youtube Video of the Webinar](https://www.youtube.com/watch?v=-958rVoXSCo)) by John M. Mola
+-   [2023 Denver Bumble Bee ID Workshop Slides](/data/downloads/workshop_DenBB_2023-05-03.pdf "workshop_DenBB_2023-05-03") by John M. Mola
+-   [Native Bee Watch Bumble Bee Webinar Slides](/data/downloads/native-bee-watch-bumblebee-slides.pdf "native-bee-watch-bumblebee-slides") ([Youtube Video of the Webinar](https://www.youtube.com/watch?v=-958rVoXSCo)) by John M. Mola
 -   [Bringing Forest Ecology to Bumble Bee Conservation.](https://learn.eforester.org/p/FPWS_SEP24#tab-product_tab_overview) A presentation to the Society of American Foresters by John M. Mola.
 
 ## Links to Media Coverage

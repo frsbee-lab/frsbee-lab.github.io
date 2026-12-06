@@ -1,4 +1,4 @@
-# Refresh data/contest-weather.csv for each contest winner's date, using historical weather
+# Refresh data/contest/contest-weather.csv for each contest winner's date, using historical weather
 # for Fort Collins (Open-Meteo archive; no key needed):
 #   high_c  - that day's maximum temperature (°C)
 #   gdd10c  - growing degree-days, base 10 °C, accumulated from Jan 1 to that date:
@@ -7,11 +7,11 @@
 # If the weather service can't be reached, the existing CSV is left untouched.
 
 library(jsonlite)
-out_file <- "data/contest-weather.csv"
+out_file <- "data/contest/contest-weather.csv"
 lat <- 40.585; lon <- -105.084             # Fort Collins (CSU campus)
 base_c <- 10
 
-w <- read.csv("data/contest-winners.csv", stringsAsFactors = FALSE)
+w <- read.csv("data/contest/contest-winners.csv", stringsAsFactors = FALSE)
 dates <- sort(unique(as.Date(w$date)))
 dates <- dates[dates < Sys.Date() - 5]     # the archive lags real time by a few days
 if (!length(dates)) quit(save = "no", status = 0)

@@ -1,4 +1,4 @@
-# Refresh data/publications.csv from OpenAlex.
+# Refresh data/publications/publications.csv from OpenAlex.
 # Runs automatically on every site build (see .github/workflows/publish.yml).
 # If OpenAlex can't be reached, the existing CSV is left untouched.
 
@@ -6,7 +6,7 @@ library(jsonlite)
 
 author_id <- "A5087242838"   # John M. Mola on OpenAlex (ORCID 0000-0002-5394-9071)
 mailto    <- "john.mola@colostate.edu"
-out_file  <- "data/publications.csv"
+out_file  <- "data/publications/publications.csv"
 
 # Records to leave off the publication list (datasets, theses, appendices).
 skip_types   <- c("dataset", "dissertation", "other", "paratext", "peer-review", "erratum")

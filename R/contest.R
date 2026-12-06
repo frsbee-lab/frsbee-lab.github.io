@@ -1,18 +1,18 @@
 # Winners table and Fig. 1 for the First Bumble Bee Contest page.
-# Data: data/contest-winners.csv (add one row each spring) and
-#       data/inat-spring-bombus.csv (filled automatically by R/update-inat.R).
+# Data: data/contest/contest-winners.csv (add one row each spring) and
+#       data/contest/inat-spring-bombus.csv (filled automatically by R/update-inat.R).
 
 source("R/site-helpers.R")   # for esc()
 species_col <- c(huntii = "#D9A23B", pensylvanicus = "#A6402B", occidentalis = "#2F6F73",
                  bifarius = "#6F7A35", fervidus = "#D2692A", nevadensis = "#8A5A12", other = "#9A927E")
 INK <- "#222019"; PAPER <- "#F4EAD5"
 read_winners <- function() {
-  w <- read.csv("data/contest-winners.csv", stringsAsFactors = FALSE)
+  w <- read.csv("data/contest/contest-winners.csv", stringsAsFactors = FALSE)
   w[is.na(w)] <- ""
   w$date <- as.Date(w$date); w[order(-w$year, w$date), ]
 }
 FLOWER <- "#8E6FB8"   # flower dots (lavender)
-read_inat <- function(f = "data/inat-spring-bombus.csv") {
+read_inat <- function(f = "data/contest/inat-spring-bombus.csv") {
   if (!file.exists(f)) return(NULL)
   i <- read.csv(f, stringsAsFactors = FALSE)
   if (!nrow(i)) return(NULL)
@@ -29,7 +29,7 @@ winners_table_html <- function() {
     if (nzchar(f)) paste0(esc(b), " on ", if (grepl("^[A-Z]", f)) paste0("<i>", esc(f), "</i>") else esc(f)) else esc(b)
   }
   when <- function(i) fmt_date(w$date[i])
-  wx <- if (file.exists("data/contest-weather.csv")) read.csv("data/contest-weather.csv") else data.frame(date = character(), high_c = numeric())
+  wx <- if (file.exists("data/contest/contest-weather.csv")) read.csv("data/contest/contest-weather.csv") else data.frame(date = character(), high_c = numeric())
   high <- function(i) {
     h <- wx$high_c[as.Date(wx$date) == w$date[i]]
     if (length(h) && !is.na(h[1])) sprintf("%.0f °C <small>(%.0f °F)</small>", h[1], h[1] * 9 / 5 + 32) else "—"
@@ -47,7 +47,7 @@ winners_table_html <- function() {
 }
 
 attr_esc <- function(x) gsub('"', "&quot;", esc(x), fixed = TRUE)
-read_wx <- function() if (file.exists("data/contest-weather.csv")) read.csv("data/contest-weather.csv") else data.frame(date = character(), high_c = numeric())
+read_wx <- function() if (file.exists("data/contest/contest-weather.csv")) read.csv("data/contest/contest-weather.csv") else data.frame(date = character(), high_c = numeric())
 
 # Details shown when a contest winner is clicked/tapped
 winner_info <- function(w, i, wx) {
@@ -79,8 +79,8 @@ hall_of_fame_html <- function() {
 full_records_html <- function() paste0('<details class="frs-records"><summary>Full records (weather, behavior, location) </summary>', winners_table_html(), '</details>')
 
 contest_figure_html <- function() {
-  w <- read_winners(); inat <- read_inat(); flw <- read_inat("data/inat-spring-flower.csv"); wx <- read_wx()
-  place_id <- if (file.exists("data/inat-place-id.txt")) readLines("data/inat-place-id.txt", n = 1) else ""
+  w <- read_winners(); inat <- read_inat(); flw <- read_inat("data/contest/inat-spring-flower.csv"); wx <- read_wx()
+  place_id <- if (file.exists("data/contest/inat-place-id.txt")) readLines("data/contest/inat-place-id.txt", n = 1) else ""
   inat_link <- function(taxon, d) sprintf("https://www.inaturalist.org/observations?taxon_id=%s%s&d1=%s&d2=%s&quality_grade=research&captive=false",
                                           taxon, if (nzchar(place_id)) paste0("&place_id=", place_id) else "", d, d)
   # Plot only (the key is HTML below it, so text stays readable on phones)

@@ -1,6 +1,6 @@
 # Short bits of homepage text that change often. Edit them here.
 
-# The "Currently" note now lives in data/currently.yml (it keeps an archive of past notes).
+# The "Currently" note now lives in data/pages/currently.yml (it keeps an archive of past notes).
 
 # Set to true to show the "Received applications for grad students" stamp on the homepage.
 recruiting: false

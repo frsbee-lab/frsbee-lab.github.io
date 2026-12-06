@@ -1,4 +1,4 @@
-# Refresh data/inat-spring-bombus.csv: every research-grade, wild bumble bee (Bombus)
+# Refresh data/contest/inat-spring-bombus.csv: every research-grade, wild bumble bee (Bombus)
 # observation on iNaturalist in Larimer County, Colorado, from Jan 1 to Apr 30 of each
 # contest year (just the dates). Drawn as gray ticks in Fig. 1 on the contest page.
 # Runs automatically on every site build (see .github/workflows/publish.yml).
@@ -6,7 +6,7 @@
 # If iNaturalist can't be reached, the existing CSV is left untouched.
 
 library(jsonlite)
-out_file   <- "data/inat-spring-bombus.csv"
+out_file   <- "data/contest/inat-spring-bombus.csv"
 first_year <- 2023                      # first year of the contest
 bombus_id  <- 52775                     # iNaturalist taxon id for genus Bombus
 api <- "https://api.inaturalist.org/v1"
@@ -15,7 +15,7 @@ api <- "https://api.inaturalist.org/v1"
 get <- function(url) tryCatch(fromJSON(url, simplifyVector = FALSE), error = function(e) NULL)
 
 # Find Larimer County's iNaturalist place id by name (cached in the CSV's folder after first run)
-place_file <- "data/inat-place-id.txt"
+place_file <- "data/contest/inat-place-id.txt"
 place_id <- if (file.exists(place_file)) as.integer(readLines(place_file, n = 1)) else NA
 if (is.na(place_id)) {
   res <- get(paste0(api, "/places/autocomplete?q=Larimer%20County"))
@@ -56,7 +56,7 @@ message("Wrote ", nrow(bees), " spring iNaturalist Bombus observations to ", out
 
 # An early-spring flower for comparison. Change `flower_name` to try a different plant.
 flower_name <- "Townsendia hookeri"         # Easter daisy; two contest winners were foraging on it
-flower_file <- "data/inat-spring-flower.csv"
+flower_file <- "data/contest/inat-spring-flower.csv"
 tx <- get(paste0(api, "/taxa?q=", utils::URLencode(flower_name), "&per_page=5"))
 flower_id <- NA
 if (!is.null(tx) && length(tx$results)) {

@@ -1,6 +1,6 @@
 ---
 title: "Research Themes & Scope"
-# Theme headings and text live in data/research-themes.yml.
+# Theme headings and text live in data/pages/research-themes.yml.
 # Figures and the paper lists under each theme update automatically from OpenAlex.
 ---
 
