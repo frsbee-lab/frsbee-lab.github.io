@@ -19,9 +19,9 @@ source("R/contest.R")
 
 ```{r}
 #| output: asis
-cat(contest_figure_html())
 cat(hall_of_fame_html())
 cat(full_records_html())
+cat(contest_figure_html())
 ```
 
 <!-- To add a new year: add a row to data/contest-winners.csv. The tables and Fig. 1 update on the next build. -->
