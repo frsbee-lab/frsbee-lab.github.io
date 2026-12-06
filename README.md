@@ -1,9 +1,9 @@
 # FRSBEE Lab website
 
 Source for the Forest & Rangeland Stewardship Bee Ecology & Entomology (FRSBEE) Lab website, built with [Quarto](https://quarto.org).
-Every change saved to `main` rebuilds the site automatically (takes ~3–5 minutes) and publishes it to **https://frsbee-lab.github.io**.
+Every change saved to `main` rebuilds the site automatically (takes ~3–5 minutes) and publishes it to **https://frsbeelab.org**.
 
-> This is a test site. It's hidden from search engines until launch (see `theme/head.html`). molalab.org is still the live site.
+> Live at https://frsbeelab.org (molalab.org and frsbeelab.com redirect here).
 
 You can do everything below in the browser on GitHub — no installs needed. Open a file, click the ✏️ pencil to edit, then **Commit changes**.
 

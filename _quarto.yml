@@ -10,7 +10,7 @@ project:
 website:
   title: "FRSBEE Lab"
   description: "Forest & Rangeland Stewardship Bee Ecology & Entomology Lab, Colorado State University"
-  site-url: "https://frsbee-lab.github.io"
+  site-url: "https://frsbeelab.org"
   favicon: theme/favicon.png
 
 format:
