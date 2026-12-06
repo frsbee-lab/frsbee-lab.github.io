@@ -27,3 +27,25 @@
 })();</script>
 <script>document.querySelectorAll('.frs-year').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
 <script>if (location.pathname === '/' || location.pathname === '/index.html') document.querySelectorAll('.frs-home').forEach(function (e) { e.style.display = 'none'; });</script>
+<script>(function () {
+  // Sticky menu: appears when you scroll back up, hides when you scroll down or reach the top
+  var nav = document.querySelector('.frs-header-inner nav'), head = document.querySelector('.frs-header-inner');
+  if (!nav || !head) return;
+  var bar = document.createElement('div'); bar.className = 'frs-sticky'; bar.setAttribute('aria-hidden', 'true');
+  var inner = document.createElement('div'); inner.className = 'frs-sticky-inner';
+  var copy = nav.cloneNode(true); copy.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; });
+  var h = copy.querySelector('.frs-home');
+  if (h) { h.style.display = ''; if (location.pathname === '/' || location.pathname === '/index.html') { h.textContent = '↑ Top'; h.href = '#'; h.onclick = function () { window.scrollTo({ top: 0, behavior: 'smooth' }); return false; }; } }
+  inner.appendChild(copy); bar.appendChild(inner); document.body.appendChild(bar);
+  var last = window.scrollY, ticking = false;
+  function update() {
+    var y = window.scrollY, past = head.getBoundingClientRect().bottom < 0;
+    var show = past && y < last - 2 ? true : (!past || y > last + 2 ? false : null);
+    if (show !== null) {
+      bar.classList.toggle('on', show); bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+      copy.querySelectorAll('a').forEach(function (a) { a.tabIndex = show ? 0 : -1; });
+    }
+    last = y; ticking = false;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { requestAnimationFrame(update); ticking = true; } }, { passive: true });
+})();</script>

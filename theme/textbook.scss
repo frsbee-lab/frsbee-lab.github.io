@@ -213,3 +213,48 @@ table.frs-winners td:nth-child(2), table.frs-winners td:nth-child(1) { white-spa
 .frs-label p { margin: 0; font-size: 14px; }
 .frs-label .l1, .frs-label .l2, .frs-label .l3 { display: block; }
 .frs-label { max-width: 420px; }
+
+/* Contest figure: readable on phones, click for details */
+.frs-contest-fig { max-width: 760px; }
+.frs-cf-scroll svg { display: block; }
+/* On phones the whole plot shrinks, so enlarge its text (sizes are in plot units) and drop the
+   rotated axis title (the caption says what the axis is) */
+@media (max-width: 640px) {
+  .frs-cf-scroll svg text { font-size: 23px; }
+  .frs-cf-scroll svg .cf-ytitle { display: none; }
+}
+.frs-cf-key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 12px 0 0; font-size: 15px; }
+.frs-cf-key span { display: inline-flex; align-items: center; gap: 8px; }
+.frs-cf-info { margin: 14px 0 12px; padding: 12px 16px; min-height: 52px; border: 1px dashed rgba(34,32,25,.45); font-size: 15px; line-height: 1.55; background: #FBF6EA; }
+.frs-cf-info.on { border-style: solid; box-shadow: 3px 3px 0 rgba(34,32,25,.15); }
+.frs-cf-hint { font-style: italic; opacity: .7; }
+.cf-pt { cursor: pointer; outline: none; }
+.cf-pt:hover > :not([fill="transparent"]), .cf-pt:focus-visible > :not([fill="transparent"]), .cf-pt.on > :not([fill="transparent"]) { filter: drop-shadow(0 0 2px #222019); }
+.cf-win.on circle:not([fill="transparent"]), .cf-win.on rect { stroke-width: 3; }
+
+/* Contest: Hall of Fame + collapsible full records */
+.frs-records { margin: 6px 0 36px; }
+.frs-records > summary { cursor: pointer; display: inline-block; font-size: 15px; letter-spacing: .04em; border-bottom: 1px dashed rgba(34,32,25,.5); list-style: none; }
+.frs-records > summary::-webkit-details-marker { display: none; }
+.frs-records > summary::before { content: "▸ "; }
+.frs-records[open] > summary::before { content: "▾ "; }
+.frs-records[open] > summary { margin-bottom: 14px; }
+.frs-hof .hof-sp { display: none; }
+@media (max-width: 640px) {
+  .frs-hof th:nth-child(4), .frs-hof td:nth-child(4) { display: none; }
+  .frs-hof .hof-sp { display: block; font-size: .9em; opacity: .8; }
+  table.frs-hof { min-width: 0; }
+  .frs-hof td { white-space: normal; }
+}
+
+/* Sticky menu (appears when scrolling back up) */
+.frs-sticky { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: $paper;
+  border-top: 6px solid transparent; border-image: linear-gradient(90deg, $mustard 0 20%, $orange 20% 40%, $rust 40% 60%, $olive 60% 80%, $teal 80% 100%) 1;
+  box-shadow: 0 2px 0 $ink, 0 6px 14px rgba(34,32,25,.12);
+  transform: translateY(-110%); transition: transform .22s ease; }
+.frs-sticky.on { transform: translateY(0); }
+.frs-sticky-inner { max-width: 1120px; margin: 0 auto; padding: 10px 48px; font-size: 15px; }
+.frs-sticky nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+@media (max-width: 640px) { .frs-sticky-inner { padding: 9px 16px; font-size: 12px; } .frs-sticky nav { gap: 6px 10px; } }
+@media (prefers-reduced-motion: reduce) { .frs-sticky { transition: none; } }
+@media (max-width: 380px) { .frs-sticky-inner { font-size: 11.5px; } .frs-sticky nav { gap: 6px 8px; } }
