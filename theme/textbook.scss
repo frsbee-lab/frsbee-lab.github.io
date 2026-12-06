@@ -213,3 +213,21 @@ table.frs-winners td:nth-child(2), table.frs-winners td:nth-child(1) { white-spa
 .frs-label p { margin: 0; font-size: 14px; }
 .frs-label .l1, .frs-label .l2, .frs-label .l3 { display: block; }
 .frs-label { max-width: 420px; }
+
+/* Contest figure: readable on phones, click for details */
+.frs-contest-fig { max-width: 760px; }
+.frs-cf-scroll svg { display: block; }
+/* On phones the whole plot shrinks, so enlarge its text (sizes are in plot units) and drop the
+   rotated axis title (the caption says what the axis is) */
+@media (max-width: 640px) {
+  .frs-cf-scroll svg text { font-size: 23px; }
+  .frs-cf-scroll svg .cf-ytitle { display: none; }
+}
+.frs-cf-key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 12px 0 0; font-size: 15px; }
+.frs-cf-key span { display: inline-flex; align-items: center; gap: 8px; }
+.frs-cf-info { margin: 14px 0 12px; padding: 12px 16px; min-height: 52px; border: 1px dashed rgba(34,32,25,.45); font-size: 15px; line-height: 1.55; background: #FBF6EA; }
+.frs-cf-info.on { border-style: solid; box-shadow: 3px 3px 0 rgba(34,32,25,.15); }
+.frs-cf-hint { font-style: italic; opacity: .7; }
+.cf-pt { cursor: pointer; outline: none; }
+.cf-pt:hover > :not([fill="transparent"]), .cf-pt:focus-visible > :not([fill="transparent"]), .cf-pt.on > :not([fill="transparent"]) { filter: drop-shadow(0 0 2px #222019); }
+.cf-win.on circle:not([fill="transparent"]), .cf-win.on rect { stroke-width: 3; }

@@ -46,12 +46,34 @@ winners_table_html <- function() {
          paste(rows, collapse = ""), "</tbody></table></div>")
 }
 
+attr_esc <- function(x) gsub('"', "&quot;", esc(x), fixed = TRUE)
+read_wx <- function() if (file.exists("data/contest-weather.csv")) read.csv("data/contest-weather.csv") else data.frame(date = character(), high_c = numeric())
+
+# Details shown when a contest winner is clicked/tapped
+winner_info <- function(w, i, wx) {
+  d <- w$date[i]
+  h <- wx$high_c[as.Date(wx$date) == d]
+  g <- if ("gdd10c" %in% names(wx)) wx$gdd10c[as.Date(wx$date) == d] else numeric()
+  fl <- w$flower[i]
+  doing <- if (nzchar(fl)) paste0(esc(w$behavior[i]), " on ", if (grepl("^[A-Z]", fl)) paste0("<i>", esc(fl), "</i>") else esc(fl)) else esc(w$behavior[i])
+  who <- if (nzchar(w$inat_url[i])) sprintf('<a href="%s">%s</a> (iNaturalist ↗)', w$inat_url[i], esc(w$found_by[i])) else esc(w$found_by[i])
+  paste0("<b>", w$year[i], " winner &middot; ", fmt_date(d), if (nzchar(w$time[i])) paste0(", ", esc(w$time[i])) else "", "</b><br>",
+         "<i>Bombus ", esc(w$species[i]), "</i>", if (nzchar(doing)) paste0(" &mdash; ", doing) else "", "<br>",
+         "Found by: ", who, "<br>",
+         if (nzchar(w$where[i])) paste0("Where: ", esc(w$where[i]), "<br>") else "",
+         if (length(h) && !is.na(h[1])) sprintf("Day&rsquo;s high: %.0f °C (%.0f °F)", h[1], h[1] * 9 / 5 + 32) else "",
+         if (length(g) && !is.na(g[1])) sprintf(" &middot; GDD<sub>10</sub>: %.0f", g[1]) else "")
+}
+
 contest_figure_html <- function() {
-  w <- read_winners(); inat <- read_inat(); flw <- read_inat("data/inat-spring-flower.csv")
-  W <- 820; H <- 430; L <- 92; R <- 232; T <- 30; B <- 62
+  w <- read_winners(); inat <- read_inat(); flw <- read_inat("data/inat-spring-flower.csv"); wx <- read_wx()
+  place_id <- if (file.exists("data/inat-place-id.txt")) readLines("data/inat-place-id.txt", n = 1) else ""
+  inat_link <- function(taxon, d) sprintf("https://www.inaturalist.org/observations?taxon_id=%s%s&d1=%s&d2=%s&quality_grade=research&captive=false",
+                                          taxon, if (nzchar(place_id)) paste0("&place_id=", place_id) else "", d, d)
+  # Plot only (the key is HTML below it, so text stays readable on phones)
+  W <- 640; H <- 430; L <- 112; R <- 16; T <- 22; B <- 52; FS <- 16
   years <- seq(min(c(w$year, inat$year)), max(c(w$year, inat$year)))
-  # days since Mar 1; axis spans the data, rounded out to half-months
-  dsm <- function(d) as.numeric(d - as.Date(paste0(format(d, "%Y"), "-03-01")))
+  dsm <- function(d) as.numeric(d - as.Date(paste0(format(d, "%Y"), "-03-01")))   # days since Mar 1
   wd <- dsm(w$date)   # axis: Feb 15 to May 1, widened if a winner falls outside it
   y0 <- min(-14, floor(min(wd) / 15) * 15); y1 <- max(61, ceiling(max(wd) / 15) * 15)
   X <- function(yr) L + (yr - min(years) + 0.5) * (W - L - R) / length(years)
@@ -59,75 +81,67 @@ contest_figure_html <- function() {
   ref <- as.Date("2001-03-01")
   tick_d <- as.Date(c(outer(c("-01", "-15"), sprintf("2001-%02d", 1:7), function(d, m) paste0(m, d))))
   ticks <- as.numeric(tick_d - ref); ticks <- sort(ticks[ticks >= y0 & ticks <= y1])
-  s <- c(sprintf('<svg viewBox="0 0 %d %d" width="100%%" role="img" aria-label="Date of the first bumble bee each year" font-family="Courier Prime, Courier New, monospace" style="max-width:%dpx;display:block">', W, H, W))
+  s <- sprintf('<svg viewBox="0 0 %d %d" width="100%%" role="img" aria-label="Date of the first bumble bee each year" font-family="Courier Prime, Courier New, monospace">', W, H)
   for (v in ticks) {
     s <- c(s, sprintf('<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" stroke="#D9CFB8"/>', L, W - R, Y(v), Y(v)),
-           sprintf('<text x="%d" y="%.1f" font-size="13" text-anchor="end" fill="%s">%s</text>', L - 10, Y(v) + 4, INK, fmt_date(ref + v)))
+           sprintf('<text x="%d" y="%.1f" font-size="%d" text-anchor="end" fill="%s">%s</text>', L - 10, Y(v) + 5, FS, INK, fmt_date(ref + v)))
   }
   s <- c(s, sprintf('<line x1="%d" x2="%d" y1="%d" y2="%d" stroke="%s" stroke-width="2"/><line x1="%d" x2="%d" y1="%d" y2="%d" stroke="%s" stroke-width="2"/>',
                     L, L, T, H - B, INK, L, W - R, H - B, H - B, INK))
-  for (yr in years) s <- c(s, sprintf('<text x="%.1f" y="%d" font-size="14" text-anchor="middle" fill="%s">%d</text>', X(yr), H - B + 22, INK, yr))
-  s <- c(s, sprintf('<text x="22" y="%.1f" font-size="13" text-anchor="middle" fill="%s" transform="rotate(-90 22 %.1f)">Date first bumble bee found</text>', (T + H - B) / 2, INK, (T + H - B) / 2))
-  # iNaturalist spring observations: one small gray tick per sighting, stacked to the left of each year
-  if (!is.null(inat)) {
-    inat$v <- dsm(inat$date)
-    inat <- inat[inat$v >= y0 & inat$v <= y1, ]
-    for (yr in unique(inat$year)) {
-      vv <- sort(inat$v[inat$year == yr])
-      for (v in unique(vv)) {
-        n <- sum(vv == v)
-        for (k in seq_len(min(n, 8))) {
-          x1 <- X(yr) - 16 - (k - 1) * 6
-          s <- c(s, sprintf('<line x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f" stroke="#8F8670" stroke-width="2"/>', x1 - 4, x1, Y(v), Y(v)))
-        }
+  for (yr in years) s <- c(s, sprintf('<text x="%.1f" y="%d" font-size="%d" text-anchor="middle" fill="%s">%d</text>', X(yr), H - B + 26, FS, INK, yr))
+  s <- c(s, sprintf('<text class="cf-ytitle" x="20" y="%.1f" font-size="%d" text-anchor="middle" fill="%s" transform="rotate(-90 20 %.1f)">Date first bumble bee found</text>', (T + H - B) / 2, FS - 1, INK, (T + H - B) / 2))
+  # Sightings: one mark per observation, stacked left (bees) or right (Easter daisy) of each year.
+  # Each date gets an invisible tap target that shows the count and links to those observations.
+  marks <- function(df, side, taxon, label, draw) {
+    if (is.null(df)) return(character())
+    df$v <- dsm(df$date); df <- df[df$v >= y0 & df$v <= y1, ]
+    out <- character()
+    for (yr in unique(df$year)) {
+      dd <- df[df$year == yr, ]
+      for (v in sort(unique(dd$v))) {
+        n <- sum(dd$v == v); d <- dd$date[dd$v == v][1]
+        xs <- X(yr) + side * (16 + (seq_len(min(n, 8)) - 1) * 6)
+        info <- sprintf('<b>%s &middot; %s</b><br>%d %s on iNaturalist (Larimer County)<br><a href="%s">See %s ↗</a>',
+                        fmt_date(d), yr, n, if (n == 1) label[1] else label[2], inat_link(taxon, d), if (n == 1) "it" else "them")
+        x0 <- min(xs) - 6; x1 <- max(xs) + 6
+        out <- c(out, sprintf('<g class="cf-pt" tabindex="0" data-info="%s">%s<rect x="%.1f" y="%.1f" width="%.1f" height="10" fill="transparent"/></g>',
+                              attr_esc(info), paste(vapply(xs, function(x) draw(x, Y(v)), ""), collapse = ""), x0, Y(v) - 5, x1 - x0))
       }
     }
+    out
   }
-  # Pasqueflower sightings: small lavender dots stacked to the right of each year
-  if (!is.null(flw)) {
-    flw$v <- dsm(flw$date)
-    flw <- flw[flw$v >= y0 & flw$v <= y1, ]
-    for (yr in unique(flw$year)) {
-      vv <- sort(flw$v[flw$year == yr])
-      for (v in unique(vv)) {
-        n <- sum(vv == v)
-        for (k in seq_len(min(n, 8))) {
-          cx <- X(yr) + 16 + (k - 1) * 6
-          s <- c(s, sprintf('<circle cx="%.1f" cy="%.1f" r="2.4" fill="%s"/>', cx, Y(v), FLOWER))
-        }
-      }
-    }
-  }
+  s <- c(s, marks(inat, -1, 52775, c("bumble bee sighting", "bumble bee sightings"),
+                  function(x, y) sprintf('<line x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f" stroke="#8F8670" stroke-width="2"/>', x - 4, x, y, y)))
+  s <- c(s, marks(flw, 1, "Townsendia%20hookeri", c("Easter daisy sighting", "Easter daisy sightings"),
+                  function(x, y) sprintf('<circle cx="%.1f" cy="%.1f" r="2.6" fill="%s"/>', x, y, FLOWER)))
+  # Contest winners
   for (i in seq_len(nrow(w))) {
     x <- X(w$year[i]); y <- Y(dsm(w$date[i]))
     col <- if (w$species[i] %in% names(species_col)) species_col[[w$species[i]]] else species_col[["other"]]
-    tip <- sprintf("<title>%s: B. %s, found by %s%s</title>", fmt_date(w$date[i]), esc(w$species[i]), esc(w$found_by[i]),
-                   if (nzchar(w$flower[i])) paste0(" on ", esc(w$flower[i])) else "")
-    shape <- if (w$area[i] == "campus") sprintf('<rect x="%.1f" y="%.1f" width="15" height="15" fill="%s" stroke="%s" stroke-width="1.5"/>', x - 7.5, y - 7.5, col, INK)
-             else sprintf('<circle cx="%.1f" cy="%.1f" r="8" fill="%s" stroke="%s" stroke-width="1.5"/>', x, y, col, INK)
-    s <- c(s, paste0("<g>", tip, shape, "</g>"))
+    shape <- if (w$area[i] == "campus") sprintf('<rect x="%.1f" y="%.1f" width="16" height="16" fill="%s" stroke="%s" stroke-width="1.5"/>', x - 8, y - 8, col, INK)
+             else sprintf('<circle cx="%.1f" cy="%.1f" r="8.5" fill="%s" stroke="%s" stroke-width="1.5"/>', x, y, col, INK)
+    s <- c(s, sprintf('<g class="cf-pt cf-win" tabindex="0" data-info="%s"><circle cx="%.1f" cy="%.1f" r="16" fill="transparent"/>%s</g>',
+                      attr_esc(winner_info(w, i, wx)), x, y, shape))
   }
-  # key
-  kx <- W - R + 24; ky <- T + 10
-  used <- unique(w$species)
-  s <- c(s, sprintf('<text x="%d" y="%d" font-size="13" font-weight="700" fill="%s">KEY</text>', kx, ky, INK))
-  yy <- ky + 2
-  for (sp in used) { yy <- yy + 22
-    s <- c(s, sprintf('<circle cx="%d" cy="%d" r="7" fill="%s" stroke="%s" stroke-width="1.5"/><text x="%d" y="%d" font-size="13" font-style="italic" fill="%s">B. %s</text>',
-                      kx + 7, yy - 4, if (sp %in% names(species_col)) species_col[[sp]] else species_col[["other"]], INK, kx + 22, yy, INK, sp)) }
-  yy <- yy + 32
-  s <- c(s, sprintf('<circle cx="%d" cy="%d" r="7" fill="#B9B09A" stroke="%s" stroke-width="1.5"/><text x="%d" y="%d" font-size="13" fill="%s">Contest, Larimer Co.</text>', kx + 7, yy - 4, INK, kx + 22, yy, INK))
-  yy <- yy + 22
-  s <- c(s, sprintf('<rect x="%d" y="%d" width="14" height="14" fill="#B9B09A" stroke="%s" stroke-width="1.5"/><text x="%d" y="%d" font-size="13" fill="%s">Contest, CSU campus</text>', kx, yy - 11, INK, kx + 22, yy, INK))
-  if (!is.null(inat)) { yy <- yy + 22
-    s <- c(s, sprintf('<line x1="%d" x2="%d" y1="%d" y2="%d" stroke="#8F8670" stroke-width="2"/><line x1="%d" x2="%d" y1="%d" y2="%d" stroke="#8F8670" stroke-width="2"/><text x="%d" y="%d" font-size="13" fill="%s">Bumble bee sightings</text>', kx, kx + 4, yy - 4, yy - 4, kx + 8, kx + 12, yy - 4, yy - 4, kx + 22, yy, INK)) }
-  if (!is.null(flw)) { yy <- yy + 22
-    s <- c(s, sprintf('<circle cx="%d" cy="%d" r="2.6" fill="%s"/><circle cx="%d" cy="%d" r="2.6" fill="%s"/><text x="%d" y="%d" font-size="13" fill="%s">Easter daisy sightings</text>', kx + 3, yy - 4, FLOWER, kx + 10, yy - 4, FLOWER, kx + 22, yy, INK)) }
   s <- c(s, "</svg>")
-  cap <- paste0("FIG. 1. Date of the first bumble bee found each year. Colored points are contest winners (color = species; circles = Larimer County, squares = CSU campus; hover for the finder and date). ",
-                if (!is.null(inat)) "Gray ticks (left of each year) are bumble bee sightings posted to iNaturalist from Larimer County that spring, one per observation. " else "",
-                if (!is.null(flw)) "Lavender dots (right) are Easter daisy (<i>Townsendia hookeri</i>) sightings — two contest winners were found foraging on it. " else "",
+  # HTML key
+  sw <- function(inner) sprintf('<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">%s</svg>', inner)
+  key <- c(vapply(unique(w$species), function(sp) sprintf('<span>%s <i>B. %s</i></span>',
+             sw(sprintf('<circle cx="9" cy="9" r="7" fill="%s" stroke="%s" stroke-width="1.5"/>', if (sp %in% names(species_col)) species_col[[sp]] else species_col[["other"]], INK)), esc(sp)), ""),
+           sprintf('<span>%s Contest, Larimer Co.</span>', sw(sprintf('<circle cx="9" cy="9" r="7" fill="#B9B09A" stroke="%s" stroke-width="1.5"/>', INK))),
+           sprintf('<span>%s Contest, CSU campus</span>', sw(sprintf('<rect x="2" y="2" width="14" height="14" fill="#B9B09A" stroke="%s" stroke-width="1.5"/>', INK))),
+           if (!is.null(inat)) sprintf('<span>%s Bumble bee sightings</span>', sw('<line x1="2" x2="6" y1="9" y2="9" stroke="#8F8670" stroke-width="2"/><line x1="9" x2="13" y1="9" y2="9" stroke="#8F8670" stroke-width="2"/>')),
+           if (!is.null(flw)) sprintf('<span>%s Easter daisy sightings</span>', sw(sprintf('<circle cx="5" cy="9" r="2.6" fill="%s"/><circle cx="12" cy="9" r="2.6" fill="%s"/>', FLOWER, FLOWER))))
+  cap <- paste0("FIG. 1. Date of the first bumble bee found each year (later dates are higher). Colored points are contest winners. ",
+                if (!is.null(inat)) "Gray ticks (left of each year) are bumble bee sightings posted to iNaturalist from Larimer County that spring. " else "",
+                if (!is.null(flw)) "Lavender dots (right) are Easter daisy (<i>Townsendia hookeri</i>) sightings &mdash; two contest winners were found foraging on it. " else "",
                 if (!is.null(inat) || !is.null(flw)) "Sightings update automatically. " else "",
-                "Later dates are higher.")
-  paste0('<figure class="frs-contest-fig">', paste(s, collapse = "\n"), "<figcaption>", cap, "</figcaption></figure>")
+                "Tap or click any point for details.")
+  js <- '<script>(function(){document.querySelectorAll(".frs-contest-fig").forEach(function(f){var box=f.querySelector(".frs-cf-info"),def=box.innerHTML,cur=null;
+function show(g){if(cur)cur.classList.remove("on");if(cur===g){cur=null;box.innerHTML=def;box.classList.remove("on");return;}cur=g;g.classList.add("on");box.innerHTML=g.getAttribute("data-info");box.classList.add("on");}
+f.querySelectorAll(".cf-pt").forEach(function(g){g.addEventListener("click",function(){show(g)});g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();show(g)}});});});})();</script>'
+  paste0('<figure class="frs-contest-fig"><div class="frs-cf-scroll">', paste(s, collapse = "\n"), '</div>',
+         '<div class="frs-cf-key">', paste(key[nzchar(key)], collapse = ""), '</div>',
+         '<div class="frs-cf-info" aria-live="polite"><span class="frs-cf-hint">Tap or click a point for details.</span></div>',
+         "<figcaption>", cap, "</figcaption></figure>", js)
 }
