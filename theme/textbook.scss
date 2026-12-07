@@ -260,3 +260,24 @@ table.frs-winners td:nth-child(2), table.frs-winners td:nth-child(1) { white-spa
 @media (max-width: 380px) { .frs-sticky-inner { font-size: 11.5px; } .frs-sticky nav { gap: 6px 8px; } }
 .frs-cf-info .cf-note { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(34,32,25,.4); font-style: italic; }
 .frs-cf-info .cf-note b { font-style: normal; }
+
+/* News posts: consistent photo sizes.
+   Single photos sit in a same-size "plate" (nothing cropped, so poster screenshots stay readable);
+   photos in a grid (layout-ncol) are cropped to the same height so each row lines up. */
+body.frs-post main p > img,
+body.frs-post main figure:not(.quarto-layout-cell figure) img {
+  display: block; width: 100%; max-width: 760px; height: 440px; margin: 18px 0;
+  object-fit: contain; background: #EADFC6; padding: 10px; border: 1px solid rgba(34,32,25,.35);
+  box-sizing: border-box;
+}
+body.frs-post main .quarto-layout-panel { margin: 18px 0; max-width: 760px; }
+body.frs-post main .quarto-layout-row { gap: 10px; }
+body.frs-post main .quarto-layout-cell { padding: 0 !important; }
+body.frs-post main .quarto-layout-cell img, body.frs-post main .quarto-layout-cell p > img {
+  width: 100%; height: 240px; max-width: none; margin: 0; padding: 0; background: none;
+  object-fit: cover; border: 1px solid rgba(34,32,25,.35);
+}
+@media (max-width: 640px) {
+  body.frs-post main p > img, body.frs-post main figure:not(.quarto-layout-cell figure) img { height: 280px; }
+  body.frs-post main .quarto-layout-cell img, body.frs-post main .quarto-layout-cell p > img { height: 150px; }
+}
