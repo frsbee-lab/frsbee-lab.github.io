@@ -1,4 +1,5 @@
 ---
+image: theme/og-card.png   # link-preview picture
 pagetitle: "FRSBEE Lab · Colorado State University"
 listing:
   - id: latest-news

@@ -33,6 +33,7 @@ Each person file has a `group:` (pi, staff, grad, undergrad, or collaborator) th
 | Join / Outreach / First Bumble Bee Contest pages | `join.qmd`, `outreach.qmd`, `first-bumble-bee-contest.qmd` |
 | Research page: theme headings and text (papers and figures fill in automatically) | `data/pages/research-themes.yml` |
 | "Page not found" (404) specimen label | `404.qmd` |
+| Link-preview card (what shows when the site is pasted into Slack, iMessage, etc.) | wording at the top of `R/make-og-card.R`; redraws itself |
 | Personnel page sections, alumni list, lab photos | `people/index.qmd` |
 | Colors, fonts, layout | `theme/textbook.scss` |
 

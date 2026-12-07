@@ -1,7 +1,9 @@
 project:
   type: website
   output-dir: _site
-  pre-render: R/resize-images.R
+  pre-render:
+    - R/resize-images.R
+    - R/make-og-card.R
   resources:
     - images/
     - theme/*.png
@@ -12,6 +14,11 @@ website:
   description: "Forest & Rangeland Stewardship Bee Ecology & Entomology Lab, Colorado State University"
   site-url: "https://frsbeelab.org"
   favicon: theme/favicon.png
+  # Link previews (Slack, iMessage, email, social media). Pages with their own `image:` use that instead.
+  image: theme/og-card.png
+  open-graph: true
+  twitter-card:
+    card-style: summary_large_image
 
 format:
   html:
