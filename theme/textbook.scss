@@ -263,7 +263,7 @@ table.frs-winners td:nth-child(2), table.frs-winners td:nth-child(1) { white-spa
 
 /* News posts: consistent photo sizes.
    Single photos sit in a same-size "plate" (nothing cropped, so poster screenshots stay readable);
-   photos in a grid (layout-ncol) are cropped to the same height so each row lines up. */
+   photos in a grid (layout-ncol) get same-size plates too, so rows line up without cropping. */
 body.frs-post main p > img,
 body.frs-post main figure:not(.quarto-layout-cell figure) img {
   display: block; width: 100%; max-width: 760px; height: 440px; margin: 18px 0;
@@ -274,10 +274,9 @@ body.frs-post main .quarto-layout-panel { margin: 18px 0; max-width: 760px; }
 body.frs-post main .quarto-layout-row { gap: 10px; }
 body.frs-post main .quarto-layout-cell { padding: 0 !important; }
 body.frs-post main .quarto-layout-cell img, body.frs-post main .quarto-layout-cell p > img {
-  width: 100%; height: 240px; max-width: none; margin: 0; padding: 0; background: none;
-  object-fit: cover; border: 1px solid rgba(34,32,25,.35);
+  width: 100%; height: auto; aspect-ratio: 4 / 3; max-width: none; margin: 0; padding: 6px; background: #EADFC6;
+  object-fit: contain; border: 1px solid rgba(34,32,25,.35); box-sizing: border-box;
 }
 @media (max-width: 640px) {
   body.frs-post main p > img, body.frs-post main figure:not(.quarto-layout-cell figure) img { height: 280px; }
-  body.frs-post main .quarto-layout-cell img, body.frs-post main .quarto-layout-cell p > img { height: 150px; }
 }
