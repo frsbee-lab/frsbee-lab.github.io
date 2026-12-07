@@ -4,7 +4,7 @@
 #    Files starting with an underscore (like this one) are ignored by the site.
 # 2. Put a square-ish photo in images/people/ named the same way, e.g. jane-doe.jpg
 # 3. Fill in the lines below and write a short bio under the dashes.
-title: "Jane Doe"
+title: "Jane M. Doe"
 role: "Ph.D. student"          # Ph.D. student, M.S. student, Postdoc, Technician, Undergraduate...
 study-areas: "Topic one; topic two; topic three"
 image: ../images/people/jane-doe.jpg
