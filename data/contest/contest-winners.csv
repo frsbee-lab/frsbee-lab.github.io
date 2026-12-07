@@ -1,8 +1,8 @@
-year,date,time,species,found_by,where,area,flower,behavior,inat_url
-2026,2026-03-13,11:31 AM,huntii,Anonymous 8-year-old,Larimer County,county,daffodil,foraging,
-2026,2026-03-23,3:00 PM,occidentalis,Nathan Comai,"Sherwood Forest, CSU campus",campus,,nest searching,
-2025,2025-03-24,,huntii,Izzy Rodelius,"Near Warren Lake, Fort Collins",county,,crawling,
-2025,2025-04-09,8:49 AM,occidentalis,Megan Fenner,"Aggie Village, CSU campus",campus,Ribes aureum,foraging,
-2024,2024-03-09,3:00 PM,pensylvanicus,Rylee McMillan,"Andrews Peak Drive, Fort Collins",county,,crawling,
-2024,2024-03-21,2:04 PM,huntii,Anders Hastings,"Near Dixon Reservoir, Fort Collins",county,Townsendia hookeri,foraging,https://www.inaturalist.org/observations/203415365
-2023,2023-04-09,11:58 AM,huntii,Janet Hardin,"Pineridge Natural Area, Fort Collins",county,Townsendia hookeri,foraging,
+year,date,time,species,found_by,where,area,flower,behavior,inat_url,John's notes
+2026,3/13/26,11:31 AM,huntii,Anonymous 8-year-old,Larimer County,county,daffodil,foraging,,"Earlier foraging record so far. INCREDIBLY dry and we noticed lots flowering long before any bumble bees were found. It was so warm/dry, I expected to see bumble bees even earlier. "
+2026,3/23/26,3:00 PM,occidentalis,Nathan Comai,"Sherwood Forest, CSU campus",campus,,nest searching,,Two years in a row occidentalis is the first species seen on campus!
+2025,3/24/25,,huntii,Izzy Rodelius,"Near Warren Lake, Fort Collins",county,,crawling,,
+2025,4/9/25,8:49 AM,occidentalis,Megan Fenner,"Aggie Village, CSU campus",campus,Ribes aureum,foraging,,First year we started tracking on-campus observations
+2024,3/9/24,3:00 PM,pensylvanicus,Rylee McMillan,"Andrews Peak Drive, Fort Collins",county,,crawling,,Rylee found this so early in the year that we decided to keep it secret until the next bee was found by Anders. The queen was just sort of crawling around on a sidewalk and Rylee said it was very lethargic. I wonder if it had just been unearthed by someone overturning compost or something. 
+2024,3/21/24,2:04 PM,huntii,Anders Hastings,"Near Dixon Reservoir, Fort Collins",county,Townsendia hookeri,foraging,https://www.inaturalist.org/observations/203415365,Townsendia strikes again!
+2023,4/9/23,11:58 AM,huntii,Janet Hardin,"Pineridge Natural Area, Fort Collins",county,Townsendia hookeri,foraging,,
