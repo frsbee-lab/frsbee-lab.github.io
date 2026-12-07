@@ -11,8 +11,16 @@ out_file <- "data/contest/contest-weather.csv"
 lat <- 40.585; lon <- -105.084             # Fort Collins (CSU campus)
 base_c <- 10
 
+# Dates may be typed as 2026-03-13, 3/13/2026 or 3/13/26 (Excel likes to change them)
+parse_contest_date <- function(x) {
+  x <- trimws(as.character(x))
+  d <- as.Date(x, "%Y-%m-%d")
+  i <- is.na(d) & grepl("^\\d{1,2}/\\d{1,2}/\\d{4}$", x); d[i] <- as.Date(x[i], "%m/%d/%Y")
+  i <- is.na(d) & grepl("^\\d{1,2}/\\d{1,2}/\\d{2}$", x);  d[i] <- as.Date(x[i], "%m/%d/%y")
+  d
+}
 w <- read.csv("data/contest/contest-winners.csv", stringsAsFactors = FALSE)
-dates <- sort(unique(as.Date(w$date)))
+dates <- sort(unique(parse_contest_date(w$date)))
 dates <- dates[dates < Sys.Date() - 5]     # the archive lags real time by a few days
 if (!length(dates)) quit(save = "no", status = 0)
 

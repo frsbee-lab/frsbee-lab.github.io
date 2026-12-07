@@ -6,13 +6,21 @@ source("R/site-helpers.R")   # for esc()
 species_col <- c(huntii = "#D9A23B", pensylvanicus = "#A6402B", occidentalis = "#2F6F73",
                  bifarius = "#6F7A35", fervidus = "#D2692A", nevadensis = "#8A5A12", other = "#9A927E")
 INK <- "#222019"; PAPER <- "#F4EAD5"
+# Dates may be typed as 2026-03-13, 3/13/2026 or 3/13/26 (Excel likes to change them)
+parse_contest_date <- function(x) {
+  x <- trimws(as.character(x))
+  d <- as.Date(x, "%Y-%m-%d")
+  i <- is.na(d) & grepl("^\\d{1,2}/\\d{1,2}/\\d{4}$", x); d[i] <- as.Date(x[i], "%m/%d/%Y")
+  i <- is.na(d) & grepl("^\\d{1,2}/\\d{1,2}/\\d{2}$", x);  d[i] <- as.Date(x[i], "%m/%d/%y")
+  d
+}
 read_winners <- function() {
   w <- read.csv("data/contest/contest-winners.csv", stringsAsFactors = FALSE, check.names = FALSE)
   w[is.na(w)] <- ""
   # Optional notes column: any column whose name contains "note" (e.g. "John's notes")
   nc <- grep("note", names(w), ignore.case = TRUE, value = TRUE)
   w$notes <- if (length(nc)) as.character(w[[nc[1]]]) else ""
-  w$date <- as.Date(w$date); w[order(-w$year, w$date), ]
+  w$date <- parse_contest_date(w$date); w[order(-w$year, w$date), ]
 }
 FLOWER <- "#8E6FB8"   # flower dots (lavender)
 read_inat <- function(f = "data/contest/inat-spring-bombus.csv") {

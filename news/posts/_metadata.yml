@@ -1,0 +1,2 @@
+# Settings shared by every news post
+body-classes: frs-post   # gives posts consistent photo sizes (see theme/textbook.scss)
