@@ -7,6 +7,7 @@ project:
   resources:
     - images/
     - theme/*.png
+    - theme/konami.js
     - data/downloads/
 
 website:

@@ -280,3 +280,12 @@ body.frs-post main .quarto-layout-cell img, body.frs-post main .quarto-layout-ce
 @media (max-width: 640px) {
   body.frs-post main p > img, body.frs-post main figure:not(.quarto-layout-cell figure) img { height: 280px; }
 }
+
+/* Easter egg: Konami-code bee swarm (theme/konami.js) */
+.frs-bee { position: fixed; left: 0; top: 0; z-index: 3000; pointer-events: none; }
+.frs-bee .w { transform-box: fill-box; transform-origin: 50% 100%; animation: frs-flap .09s ease-in-out infinite alternate; }
+@keyframes frs-flap { to { transform: scaleY(.35); } }
+.frs-konami-note { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 3001;
+  background: #FBF6EA; color: #222019; border: 2px solid #222019; box-shadow: 4px 4px 0 rgba(34,32,25,.25);
+  padding: 10px 18px; font-size: 15px; letter-spacing: .04em; transition: opacity .6s; }
+.frs-konami-note.out { opacity: 0; }
