@@ -35,7 +35,7 @@
   function swarm() {
     if (busy) return; busy = true;
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    note("BUZZ. +30 lives (queens only).");
+    note("bzz bzz +30 lives");
     if (reduce) { busy = false; return; }
     var W = window.innerWidth, H = window.innerHeight, n = W < 600 ? 12 : 22, done = 0;
     for (var i = 0; i < n; i++) (function (i) {
