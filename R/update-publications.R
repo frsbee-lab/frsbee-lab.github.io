@@ -12,10 +12,16 @@ out_file  <- "data/publications/publications.csv"
 skip_types   <- c("dataset", "dissertation", "other", "paratext", "peer-review", "erratum")
 skip_sources <- c("Digital Collections of Colorado", "Figshare", "DRYAD", "Zenodo")
 
+# Papers without a DOI are normally skipped (most no-DOI records are theses, datasets, etc.).
+# To include one, add its OpenAlex ID (the W... number from its openalex.org address) to
+# data/publications/no-doi-papers.csv, with the journal name to show. It links to its web page instead.
+no_doi <- if (file.exists("data/publications/no-doi-papers.csv"))
+  read.csv("data/publications/no-doi-papers.csv", stringsAsFactors = FALSE) else data.frame(openalex_id = character(), journal = character())
+
 url <- paste0(
   "https://api.openalex.org/works?filter=author.id:", author_id,
   "&per-page=200&sort=publication_date:desc",
-  "&select=title,publication_year,doi,type,primary_location,authorships,keywords",
+  "&select=id,title,publication_year,doi,type,primary_location,authorships,keywords",
   "&mailto=", mailto
 )
 
@@ -29,12 +35,21 @@ if (is.null(res) || length(res$results) == 0) {
 
 rows <- lapply(res$results, function(w) {
   src <- w$primary_location$source$display_name %||% NA_character_
+  oa_id <- sub(".*/", "", w$id %||% "")
+  link <- w$doi %||% NA_character_
+  listed <- oa_id %in% no_doi$openalex_id
+  if (is.na(link) && listed) {
+    link <- w$primary_location$landing_page_url %||% paste0("https://openalex.org/", oa_id)
+    j <- no_doi$journal[no_doi$openalex_id == oa_id][1]
+    if (!is.na(j) && nzchar(j)) src <- j
+  }
   data.frame(
     year     = w$publication_year %||% NA_integer_,
     title    = gsub("<[^>]+>", "", w$title %||% ""),
     journal  = src,
-    doi      = w$doi %||% NA_character_,
+    doi      = link,   # DOI address, or the paper's web page for listed no-DOI papers
     type     = w$type %||% NA_character_,
+    listed   = listed,
     authors  = paste(vapply(w$authorships, function(a) a$author$display_name %||% "", ""), collapse = "; "),
     keywords = paste(vapply(w$keywords, function(k) k$display_name %||% "", ""), collapse = "; "),
     stringsAsFactors = FALSE
@@ -42,9 +57,9 @@ rows <- lapply(res$results, function(w) {
 })
 pubs <- do.call(rbind, rows)
 
-keep <- !(pubs$type %in% skip_types) &
+keep <- (pubs$listed | (!(pubs$type %in% skip_types) &
   !is.na(pubs$journal) &
-  !vapply(pubs$journal, function(j) any(startsWith(j, skip_sources)), TRUE) &
+  !vapply(pubs$journal, function(j) any(startsWith(j, skip_sources)), TRUE))) &
   !is.na(pubs$doi) & nzchar(pubs$title)
 pubs <- pubs[keep, ]
 pubs <- pubs[!duplicated(tolower(pubs$title)), ]

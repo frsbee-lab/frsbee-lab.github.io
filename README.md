@@ -44,7 +44,7 @@ Each person file has a `group:` (pi, staff, grad, undergrad, or collaborator) th
 |---|---|---|
 | `data/pages/` | Text for the site: `currently.yml` (homepage "Currently" notes), `research-themes.yml` (Research page sections) | You |
 | `data/contest/` | `contest-winners.csv` (you add a row each spring); weather and iNaturalist files are written automatically | You + automatic |
-| `data/publications/` | `publications.csv` (automatic from OpenAlex); `paper-topics.csv`, `topics.csv`, `lab-authors.csv` (you) | You + automatic |
+| `data/publications/` | `publications.csv` (automatic from OpenAlex); `paper-topics.csv`, `topics.csv`, `lab-authors.csv`, `no-doi-papers.csv` (you; lets a paper without a DOI onto the list) | You + automatic |
 | `data/downloads/` | PDFs people can download (one-pager, slides). Link to them as `/data/downloads/filename.pdf` | You |
 
 Raw contest datasheets with exact locations should never go in this repo (Git is set to ignore them).
