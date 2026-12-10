@@ -58,7 +58,7 @@ fmt_authors <- function(authors, max_authors = 3, bold = character()) {
 ref_html <- function(p, max_authors = 3, bold = character()) {
   title <- sub("([^.?!])$", "\\1.", esc(p$title))
   paste0("<p>", fmt_authors(p$authors, max_authors, bold), " ", p$year, ". ", title, " <i>", esc(p$journal), "</i>. ",
-         "<a href=\"", p$doi, "\">doi ↗</a></p>")
+         "<a href=\"", p$doi, "\">", if (grepl("doi.org", p$doi, fixed = TRUE)) "doi" else "link", " ↗</a></p>")
 }
 # n = how many papers; max_authors = list this many authors before "ET AL." (3 = first author + ET AL.)
 refs_html <- function(n = Inf, max_authors = 3, emphasize_lab = TRUE) {

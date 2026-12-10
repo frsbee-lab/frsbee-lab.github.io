@@ -1,0 +1,12 @@
+---
+title: "Plates: Colorado bumble bees (draft)"
+search: false
+# PILOT: not linked from the menu and hidden from search engines (see robots.txt).
+---
+
+Draft species profiles for the lab to review. Not yet linked from the rest of the site.
+
+- [*Bombus huntii*](huntii/), Hunt Bumble Bee
+- [*Bombus occidentalis*](occidentalis/), Western Bumble Bee
+- [*Bombus kirbiellus*](kirbiellus/), High Country Bumble Bee
+- [*Bombus insularis*](insularis/), Indiscriminate Cuckoo Bumble Bee
