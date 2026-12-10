@@ -1,0 +1,905 @@
+species,county_fips,county,events,records,first_year,last_year
+Bombus appositus,08001,Adams,3,3,2021,2023
+Bombus appositus,08003,Alamosa,7,8,1974,2021
+Bombus appositus,08005,Arapahoe,5,5,2003,2022
+Bombus appositus,08007,Archuleta,1,1,1984,1984
+Bombus appositus,08013,Boulder,327,912,1905,2026
+Bombus appositus,08014,Broomfield,3,3,2020,2023
+Bombus appositus,08015,Chaffee,12,13,1949,2025
+Bombus appositus,08019,Clear Creek,30,69,1915,2023
+Bombus appositus,08021,Conejos,3,3,1970,2019
+Bombus appositus,08023,Costilla,3,3,1907,1907
+Bombus appositus,08027,Custer,6,9,1973,2024
+Bombus appositus,08029,Delta,7,19,1938,2024
+Bombus appositus,08031,Denver,12,14,1914,2024
+Bombus appositus,08035,Douglas,17,19,1952,2026
+Bombus appositus,08037,Eagle,18,23,1993,2026
+Bombus appositus,08039,Elbert,1,1,1980,1980
+Bombus appositus,08041,El Paso,59,142,1901,2026
+Bombus appositus,08043,Fremont,15,52,1941,2021
+Bombus appositus,08045,Garfield,21,42,1920,2026
+Bombus appositus,08047,Gilpin,62,135,1911,2026
+Bombus appositus,08049,Grand,22,28,1911,2025
+Bombus appositus,08051,Gunnison,219,455,1909,2026
+Bombus appositus,08053,Hinsdale,13,17,1907,2025
+Bombus appositus,08055,Huerfano,17,38,1920,2022
+Bombus appositus,08057,Jackson,16,24,1920,2026
+Bombus appositus,08059,Jefferson,92,150,1901,2026
+Bombus appositus,08065,Lake,2,3,2023,2024
+Bombus appositus,08067,La Plata,9,12,1948,2025
+Bombus appositus,08069,Larimer,172,235,1892,2026
+Bombus appositus,08071,Las Animas,8,16,1921,2025
+Bombus appositus,08077,Mesa,11,16,1964,2024
+Bombus appositus,08079,Mineral,14,314,1914,2026
+Bombus appositus,08081,Moffat,2,3,1979,2021
+Bombus appositus,08083,Montezuma,9,11,1919,2025
+Bombus appositus,08085,Montrose,12,16,1960,2026
+Bombus appositus,08091,Ouray,10,26,1928,2026
+Bombus appositus,08093,Park,30,80,1890,2026
+Bombus appositus,08097,Pitkin,20,43,1919,2025
+Bombus appositus,08103,Rio Blanco,15,22,1979,2025
+Bombus appositus,08105,Rio Grande,18,22,1925,2026
+Bombus appositus,08107,Routt,41,128,1948,2026
+Bombus appositus,08109,Saguache,29,31,1899,2026
+Bombus appositus,08111,San Juan,6,10,1903,2025
+Bombus appositus,08113,San Miguel,14,15,1994,2026
+Bombus appositus,08117,Summit,14,15,2009,2025
+Bombus appositus,08119,Teller,51,85,1905,2025
+Bombus appositus,08123,Weld,2,2,1999,2018
+Bombus auricomus,08013,Boulder,7,8,1961,2018
+Bombus auricomus,08017,Cheyenne,1,4,2011,2011
+Bombus auricomus,08019,Clear Creek,1,1,1961,1961
+Bombus auricomus,08031,Denver,1,1,2015,2015
+Bombus auricomus,08055,Huerfano,2,2,1925,1980
+Bombus auricomus,08059,Jefferson,1,1,2018,2018
+Bombus auricomus,08069,Larimer,3,3,1901,2020
+Bombus auricomus,08075,Logan,4,4,2012,2014
+Bombus auricomus,08105,Rio Grande,3,4,1925,1925
+Bombus auricomus,08125,Yuma,5,7,1919,2014
+Bombus bifarius,08001,Adams,1,2,2024,2024
+Bombus bifarius,08003,Alamosa,7,50,1918,2018
+Bombus bifarius,08005,Arapahoe,3,3,1933,2023
+Bombus bifarius,08007,Archuleta,11,17,1919,2025
+Bombus bifarius,08009,Baca,1,1,2016,2016
+Bombus bifarius,08013,Boulder,363,2040,1899,2026
+Bombus bifarius,08015,Chaffee,17,59,1949,2024
+Bombus bifarius,08019,Clear Creek,74,184,1915,2026
+Bombus bifarius,08021,Conejos,18,24,1961,2023
+Bombus bifarius,08023,Costilla,6,16,1907,1977
+Bombus bifarius,08027,Custer,7,17,1963,1973
+Bombus bifarius,08029,Delta,15,25,1926,2026
+Bombus bifarius,08031,Denver,8,10,1915,2024
+Bombus bifarius,08033,Dolores,7,66,1976,2023
+Bombus bifarius,08035,Douglas,12,46,1934,2025
+Bombus bifarius,08037,Eagle,45,85,1919,2025
+Bombus bifarius,08039,Elbert,2,2,1922,1922
+Bombus bifarius,08041,El Paso,57,145,1905,2025
+Bombus bifarius,08043,Fremont,11,41,1957,2024
+Bombus bifarius,08045,Garfield,29,158,1920,2025
+Bombus bifarius,08047,Gilpin,75,260,1910,2025
+Bombus bifarius,08049,Grand,55,128,1908,2024
+Bombus bifarius,08051,Gunnison,221,1003,1929,2026
+Bombus bifarius,08053,Hinsdale,30,45,1907,2026
+Bombus bifarius,08055,Huerfano,8,38,1932,2025
+Bombus bifarius,08057,Jackson,68,277,1932,2024
+Bombus bifarius,08059,Jefferson,49,84,1901,2026
+Bombus bifarius,08065,Lake,28,94,1896,2025
+Bombus bifarius,08067,La Plata,22,56,1919,2026
+Bombus bifarius,08069,Larimer,215,527,1892,2026
+Bombus bifarius,08071,Las Animas,13,31,1919,2024
+Bombus bifarius,08077,Mesa,31,85,1938,2024
+Bombus bifarius,08079,Mineral,41,692,1914,2026
+Bombus bifarius,08081,Moffat,7,13,1979,2024
+Bombus bifarius,08083,Montezuma,10,27,1961,2024
+Bombus bifarius,08085,Montrose,15,118,1960,2023
+Bombus bifarius,08091,Ouray,15,115,1919,2024
+Bombus bifarius,08093,Park,32,119,1902,2025
+Bombus bifarius,08097,Pitkin,37,88,1919,2026
+Bombus bifarius,08101,Pueblo,3,5,1900,2022
+Bombus bifarius,08103,Rio Blanco,22,39,1947,2025
+Bombus bifarius,08105,Rio Grande,13,16,1925,2024
+Bombus bifarius,08107,Routt,61,277,1964,2026
+Bombus bifarius,08109,Saguache,30,60,1928,2024
+Bombus bifarius,08111,San Juan,13,31,1969,2024
+Bombus bifarius,08113,San Miguel,18,36,1919,2024
+Bombus bifarius,08117,Summit,56,92,1964,2025
+Bombus bifarius,08119,Teller,60,158,1900,2025
+Bombus bifarius,08123,Weld,6,6,1890,1979
+Bombus bimaculatus,08001,Adams,1,1,2025,2025
+Bombus bimaculatus,08013,Boulder,18,18,2023,2026
+Bombus bimaculatus,08035,Douglas,1,1,2024,2024
+Bombus bimaculatus,08059,Jefferson,1,1,2026,2026
+Bombus bimaculatus,08069,Larimer,70,88,2024,2026
+Bombus bimaculatus,08119,Teller,1,1,2023,2023
+Bombus bimaculatus,08123,Weld,3,4,2025,2025
+Bombus centralis,08001,Adams,2,2,1957,1978
+Bombus centralis,08003,Alamosa,7,26,1918,2026
+Bombus centralis,08005,Arapahoe,6,6,2015,2024
+Bombus centralis,08007,Archuleta,7,12,1919,2023
+Bombus centralis,08013,Boulder,343,702,1899,2026
+Bombus centralis,08014,Broomfield,2,16,1994,1994
+Bombus centralis,08015,Chaffee,6,25,1962,2025
+Bombus centralis,08019,Clear Creek,15,39,1915,2024
+Bombus centralis,08021,Conejos,5,5,1900,2015
+Bombus centralis,08023,Costilla,4,4,1907,2022
+Bombus centralis,08027,Custer,11,22,1964,2021
+Bombus centralis,08029,Delta,3,15,1962,2024
+Bombus centralis,08031,Denver,1,1,2025,2025
+Bombus centralis,08035,Douglas,24,46,1964,2025
+Bombus centralis,08037,Eagle,5,5,2016,2025
+Bombus centralis,08039,Elbert,2,3,1911,1980
+Bombus centralis,08041,El Paso,69,146,1877,2025
+Bombus centralis,08043,Fremont,15,175,1957,2009
+Bombus centralis,08045,Garfield,26,78,1919,2024
+Bombus centralis,08047,Gilpin,37,75,1910,2023
+Bombus centralis,08049,Grand,1,5,2022,2022
+Bombus centralis,08051,Gunnison,27,45,1950,2023
+Bombus centralis,08053,Hinsdale,3,7,1907,2024
+Bombus centralis,08055,Huerfano,14,22,1939,2020
+Bombus centralis,08057,Jackson,4,7,1962,1986
+Bombus centralis,08059,Jefferson,72,90,1915,2026
+Bombus centralis,08065,Lake,2,2,1923,2024
+Bombus centralis,08067,La Plata,11,22,1919,2023
+Bombus centralis,08069,Larimer,152,277,1892,2026
+Bombus centralis,08071,Las Animas,4,25,1921,2020
+Bombus centralis,08077,Mesa,11,26,1937,2016
+Bombus centralis,08079,Mineral,10,80,1914,2026
+Bombus centralis,08081,Moffat,3,3,1984,2023
+Bombus centralis,08083,Montezuma,12,20,1938,2024
+Bombus centralis,08085,Montrose,6,10,1962,2025
+Bombus centralis,08091,Ouray,11,39,1919,2023
+Bombus centralis,08093,Park,25,88,1914,2025
+Bombus centralis,08097,Pitkin,9,15,1967,2024
+Bombus centralis,08101,Pueblo,2,2,2021,2023
+Bombus centralis,08103,Rio Blanco,10,14,2018,2023
+Bombus centralis,08105,Rio Grande,7,7,1925,2023
+Bombus centralis,08107,Routt,23,42,1965,2024
+Bombus centralis,08109,Saguache,9,15,1970,2022
+Bombus centralis,08111,San Juan,2,4,2023,2024
+Bombus centralis,08113,San Miguel,10,15,1907,2026
+Bombus centralis,08117,Summit,16,20,2008,2025
+Bombus centralis,08119,Teller,18,20,1905,2024
+Bombus fervidus,08001,Adams,80,91,2009,2026
+Bombus fervidus,08003,Alamosa,10,11,1919,2024
+Bombus fervidus,08005,Arapahoe,151,168,1947,2026
+Bombus fervidus,08007,Archuleta,4,4,1939,2024
+Bombus fervidus,08011,Bent,1,1,1977,1977
+Bombus fervidus,08013,Boulder,442,977,1898,2026
+Bombus fervidus,08014,Broomfield,56,59,2017,2026
+Bombus fervidus,08015,Chaffee,5,6,1898,2025
+Bombus fervidus,08019,Clear Creek,6,17,1898,1922
+Bombus fervidus,08021,Conejos,9,16,1962,2023
+Bombus fervidus,08023,Costilla,4,5,1885,1994
+Bombus fervidus,08027,Custer,2,2,2024,2025
+Bombus fervidus,08029,Delta,16,51,1938,2024
+Bombus fervidus,08031,Denver,494,784,1898,2026
+Bombus fervidus,08033,Dolores,1,1,1976,1976
+Bombus fervidus,08035,Douglas,69,76,1902,2026
+Bombus fervidus,08037,Eagle,9,14,1959,2024
+Bombus fervidus,08039,Elbert,13,28,1922,2025
+Bombus fervidus,08041,El Paso,115,149,1896,2026
+Bombus fervidus,08043,Fremont,9,10,1964,2025
+Bombus fervidus,08045,Garfield,30,120,1919,2025
+Bombus fervidus,08047,Gilpin,30,169,1910,2026
+Bombus fervidus,08049,Grand,12,26,1908,2022
+Bombus fervidus,08051,Gunnison,33,112,1955,2024
+Bombus fervidus,08053,Hinsdale,3,4,1907,2024
+Bombus fervidus,08055,Huerfano,26,44,1918,2024
+Bombus fervidus,08057,Jackson,15,41,1920,2024
+Bombus fervidus,08059,Jefferson,325,581,1898,2026
+Bombus fervidus,08063,Kit Carson,2,2,1947,2011
+Bombus fervidus,08067,La Plata,19,26,1919,2026
+Bombus fervidus,08069,Larimer,147,252,1901,2026
+Bombus fervidus,08071,Las Animas,9,24,1899,2021
+Bombus fervidus,08073,Lincoln,3,4,1959,2025
+Bombus fervidus,08075,Logan,8,13,2012,2014
+Bombus fervidus,08077,Mesa,54,179,1932,2026
+Bombus fervidus,08079,Mineral,2,8,1914,1914
+Bombus fervidus,08081,Moffat,6,8,1984,2024
+Bombus fervidus,08083,Montezuma,19,32,1919,2025
+Bombus fervidus,08085,Montrose,19,28,1975,2026
+Bombus fervidus,08087,Morgan,1,1,1941,1941
+Bombus fervidus,08089,Otero,5,22,1930,2024
+Bombus fervidus,08091,Ouray,7,17,1919,2024
+Bombus fervidus,08093,Park,10,21,1907,2026
+Bombus fervidus,08097,Pitkin,9,21,1934,2024
+Bombus fervidus,08101,Pueblo,11,14,1920,2024
+Bombus fervidus,08103,Rio Blanco,15,21,1919,2024
+Bombus fervidus,08105,Rio Grande,4,5,1925,2025
+Bombus fervidus,08107,Routt,29,53,1928,2025
+Bombus fervidus,08109,Saguache,33,36,1918,2025
+Bombus fervidus,08111,San Juan,1,2,,
+Bombus fervidus,08113,San Miguel,6,6,1994,2025
+Bombus fervidus,08117,Summit,6,13,1966,2026
+Bombus fervidus,08119,Teller,5,10,2016,2023
+Bombus fervidus,08121,Washington,2,2,2011,2014
+Bombus fervidus,08123,Weld,27,35,1931,2026
+Bombus fervidus,08125,Yuma,2,18,1919,1919
+Bombus flavidus,08007,Archuleta,1,2,1984,1984
+Bombus flavidus,08013,Boulder,18,34,1899,2023
+Bombus flavidus,08015,Chaffee,1,1,2010,2010
+Bombus flavidus,08019,Clear Creek,8,11,1961,2023
+Bombus flavidus,08021,Conejos,2,10,1967,1967
+Bombus flavidus,08029,Delta,3,7,1971,2026
+Bombus flavidus,08033,Dolores,1,1,2025,2025
+Bombus flavidus,08037,Eagle,2,2,2024,2025
+Bombus flavidus,08045,Garfield,2,2,2024,2024
+Bombus flavidus,08047,Gilpin,4,4,1917,1960
+Bombus flavidus,08049,Grand,8,11,1964,2026
+Bombus flavidus,08051,Gunnison,24,64,1961,2025
+Bombus flavidus,08053,Hinsdale,1,1,2024,2024
+Bombus flavidus,08055,Huerfano,2,2,1971,1971
+Bombus flavidus,08057,Jackson,5,16,1923,2002
+Bombus flavidus,08065,Lake,1,1,2024,2024
+Bombus flavidus,08067,La Plata,2,2,1977,2024
+Bombus flavidus,08069,Larimer,16,23,1926,2026
+Bombus flavidus,08077,Mesa,3,5,1971,2024
+Bombus flavidus,08079,Mineral,3,4,2024,2024
+Bombus flavidus,08081,Moffat,1,1,2024,2024
+Bombus flavidus,08085,Montrose,3,4,1960,1960
+Bombus flavidus,08091,Ouray,2,2,1996,1996
+Bombus flavidus,08097,Pitkin,2,2,2020,2024
+Bombus flavidus,08103,Rio Blanco,1,1,2011,2011
+Bombus flavidus,08105,Rio Grande,3,3,2026,2026
+Bombus flavidus,08107,Routt,8,31,1965,2025
+Bombus flavidus,08109,Saguache,1,1,2020,2020
+Bombus flavidus,08111,San Juan,3,4,2025,2025
+Bombus flavidus,08113,San Miguel,2,3,2011,2026
+Bombus flavidus,08117,Summit,4,4,2021,2025
+Bombus flavidus,08119,Teller,1,2,1901,1901
+Bombus flavifrons,08003,Alamosa,7,16,1918,2022
+Bombus flavifrons,08007,Archuleta,1,40,1964,1964
+Bombus flavifrons,08013,Boulder,153,306,1906,2024
+Bombus flavifrons,08015,Chaffee,10,17,1983,2024
+Bombus flavifrons,08019,Clear Creek,108,561,1909,2024
+Bombus flavifrons,08021,Conejos,9,34,1961,2019
+Bombus flavifrons,08023,Costilla,3,5,1877,2022
+Bombus flavifrons,08027,Custer,3,15,1964,2024
+Bombus flavifrons,08029,Delta,15,43,1938,2024
+Bombus flavifrons,08033,Dolores,1,1,1968,1968
+Bombus flavifrons,08035,Douglas,2,3,2019,2019
+Bombus flavifrons,08037,Eagle,21,42,1919,2025
+Bombus flavifrons,08039,Elbert,1,1,1980,1980
+Bombus flavifrons,08041,El Paso,24,44,1876,2021
+Bombus flavifrons,08043,Fremont,4,6,1970,2008
+Bombus flavifrons,08045,Garfield,19,44,1920,2024
+Bombus flavifrons,08047,Gilpin,42,104,1915,2023
+Bombus flavifrons,08049,Grand,32,70,1920,2025
+Bombus flavifrons,08051,Gunnison,174,694,1916,2024
+Bombus flavifrons,08053,Hinsdale,26,57,1907,2024
+Bombus flavifrons,08055,Huerfano,7,19,1925,2006
+Bombus flavifrons,08057,Jackson,23,60,1923,2024
+Bombus flavifrons,08059,Jefferson,10,11,1917,2023
+Bombus flavifrons,08065,Lake,14,87,1902,2024
+Bombus flavifrons,08067,La Plata,9,9,1903,2024
+Bombus flavifrons,08069,Larimer,103,211,1900,2026
+Bombus flavifrons,08071,Las Animas,9,23,1918,2016
+Bombus flavifrons,08077,Mesa,20,38,1938,2024
+Bombus flavifrons,08079,Mineral,21,156,1914,2025
+Bombus flavifrons,08081,Moffat,4,5,1979,2021
+Bombus flavifrons,08083,Montezuma,4,5,1961,1976
+Bombus flavifrons,08085,Montrose,5,14,1960,2019
+Bombus flavifrons,08091,Ouray,7,19,1919,2021
+Bombus flavifrons,08093,Park,51,100,1914,2024
+Bombus flavifrons,08097,Pitkin,20,72,1919,2026
+Bombus flavifrons,08101,Pueblo,1,1,1977,1977
+Bombus flavifrons,08103,Rio Blanco,20,27,2011,2024
+Bombus flavifrons,08105,Rio Grande,12,13,2020,2023
+Bombus flavifrons,08107,Routt,22,111,1965,2024
+Bombus flavifrons,08109,Saguache,13,15,1899,2023
+Bombus flavifrons,08111,San Juan,13,27,1962,2026
+Bombus flavifrons,08113,San Miguel,12,19,1900,2023
+Bombus flavifrons,08117,Summit,41,63,1922,2025
+Bombus flavifrons,08119,Teller,21,57,1943,2025
+Bombus fraternus,08001,Adams,26,27,1996,2026
+Bombus fraternus,08005,Arapahoe,16,17,1947,2026
+Bombus fraternus,08009,Baca,7,16,1977,1997
+Bombus fraternus,08011,Bent,3,3,1974,1995
+Bombus fraternus,08013,Boulder,60,68,1914,2026
+Bombus fraternus,08014,Broomfield,6,6,2023,2026
+Bombus fraternus,08019,Clear Creek,2,2,,
+Bombus fraternus,08031,Denver,17,19,1962,2026
+Bombus fraternus,08035,Douglas,5,5,1917,2024
+Bombus fraternus,08039,Elbert,8,11,1922,2025
+Bombus fraternus,08041,El Paso,17,18,1932,2026
+Bombus fraternus,08049,Grand,1,2,2020,2020
+Bombus fraternus,08055,Huerfano,5,10,1918,1970
+Bombus fraternus,08059,Jefferson,24,29,1917,2026
+Bombus fraternus,08061,Kiowa,2,2,2010,2018
+Bombus fraternus,08063,Kit Carson,5,6,1933,2025
+Bombus fraternus,08069,Larimer,84,90,1903,2026
+Bombus fraternus,08073,Lincoln,2,2,2022,2025
+Bombus fraternus,08075,Logan,5,5,1997,2026
+Bombus fraternus,08089,Otero,7,9,1920,2014
+Bombus fraternus,08093,Park,1,1,1900,1900
+Bombus fraternus,08095,Phillips,1,1,2014,2014
+Bombus fraternus,08099,Prowers,2,2,1919,1919
+Bombus fraternus,08101,Pueblo,2,3,2019,2019
+Bombus fraternus,08115,Sedgwick,1,1,2025,2025
+Bombus fraternus,08121,Washington,1,1,2001,2001
+Bombus fraternus,08123,Weld,14,17,1974,2026
+Bombus fraternus,08125,Yuma,3,23,1964,2018
+Bombus frigidus,08013,Boulder,26,42,1919,2022
+Bombus frigidus,08015,Chaffee,2,2,2024,2024
+Bombus frigidus,08019,Clear Creek,34,78,1940,2024
+Bombus frigidus,08033,Dolores,1,1,2025,2025
+Bombus frigidus,08035,Douglas,2,2,1991,2012
+Bombus frigidus,08037,Eagle,2,2,2024,2025
+Bombus frigidus,08047,Gilpin,3,4,1917,1917
+Bombus frigidus,08049,Grand,2,4,2022,2026
+Bombus frigidus,08051,Gunnison,46,141,1964,2026
+Bombus frigidus,08053,Hinsdale,4,6,1972,2024
+Bombus frigidus,08055,Huerfano,4,7,2020,2020
+Bombus frigidus,08057,Jackson,2,2,2001,2001
+Bombus frigidus,08065,Lake,10,25,1902,2024
+Bombus frigidus,08069,Larimer,16,30,1919,2025
+Bombus frigidus,08079,Mineral,2,2,2022,2023
+Bombus frigidus,08093,Park,10,10,1916,2023
+Bombus frigidus,08097,Pitkin,8,11,1961,2026
+Bombus frigidus,08105,Rio Grande,1,1,1925,1925
+Bombus frigidus,08107,Routt,1,1,2025,2025
+Bombus frigidus,08111,San Juan,2,2,2024,2024
+Bombus frigidus,08117,Summit,18,28,1964,2026
+Bombus griseocollis,08001,Adams,64,66,1978,2026
+Bombus griseocollis,08003,Alamosa,14,14,2012,2025
+Bombus griseocollis,08005,Arapahoe,134,139,1947,2026
+Bombus griseocollis,08009,Baca,2,2,1978,2000
+Bombus griseocollis,08011,Bent,1,1,2017,2017
+Bombus griseocollis,08013,Boulder,451,741,1906,2026
+Bombus griseocollis,08014,Broomfield,32,34,2017,2026
+Bombus griseocollis,08015,Chaffee,1,2,2025,2025
+Bombus griseocollis,08017,Cheyenne,1,1,2011,2011
+Bombus griseocollis,08019,Clear Creek,6,7,1910,1979
+Bombus griseocollis,08029,Delta,48,56,1938,2026
+Bombus griseocollis,08031,Denver,366,491,1878,2026
+Bombus griseocollis,08035,Douglas,83,93,1964,2026
+Bombus griseocollis,08039,Elbert,6,6,2020,2025
+Bombus griseocollis,08041,El Paso,113,118,1974,2026
+Bombus griseocollis,08043,Fremont,6,6,2007,2025
+Bombus griseocollis,08045,Garfield,18,19,2011,2026
+Bombus griseocollis,08047,Gilpin,1,9,1970,1970
+Bombus griseocollis,08055,Huerfano,5,5,2020,2026
+Bombus griseocollis,08057,Jackson,2,2,2015,2022
+Bombus griseocollis,08059,Jefferson,253,278,1916,2026
+Bombus griseocollis,08061,Kiowa,2,2,2019,2023
+Bombus griseocollis,08063,Kit Carson,7,7,2011,2025
+Bombus griseocollis,08067,La Plata,5,5,2020,2024
+Bombus griseocollis,08069,Larimer,410,570,1935,2026
+Bombus griseocollis,08071,Las Animas,5,5,2010,2025
+Bombus griseocollis,08073,Lincoln,2,2,2010,2025
+Bombus griseocollis,08075,Logan,41,73,2012,2021
+Bombus griseocollis,08077,Mesa,49,103,1971,2026
+Bombus griseocollis,08081,Moffat,13,14,1949,2025
+Bombus griseocollis,08083,Montezuma,10,10,2016,2026
+Bombus griseocollis,08085,Montrose,11,11,2017,2026
+Bombus griseocollis,08087,Morgan,10,12,1994,2025
+Bombus griseocollis,08089,Otero,4,4,1930,2024
+Bombus griseocollis,08091,Ouray,2,2,2014,2025
+Bombus griseocollis,08093,Park,1,1,2023,2023
+Bombus griseocollis,08095,Phillips,10,15,2013,2022
+Bombus griseocollis,08097,Pitkin,1,1,2019,2019
+Bombus griseocollis,08099,Prowers,1,1,1952,1952
+Bombus griseocollis,08101,Pueblo,7,7,1929,2026
+Bombus griseocollis,08103,Rio Blanco,3,6,2006,2026
+Bombus griseocollis,08107,Routt,1,1,2018,2018
+Bombus griseocollis,08109,Saguache,13,13,2000,2026
+Bombus griseocollis,08113,San Miguel,1,1,2023,2023
+Bombus griseocollis,08115,Sedgwick,1,1,2024,2024
+Bombus griseocollis,08117,Summit,2,2,2021,2022
+Bombus griseocollis,08121,Washington,5,5,2011,2014
+Bombus griseocollis,08123,Weld,94,147,1930,2026
+Bombus griseocollis,08125,Yuma,4,5,1978,2016
+Bombus huntii,08001,Adams,82,88,1897,2026
+Bombus huntii,08003,Alamosa,33,37,1977,2025
+Bombus huntii,08005,Arapahoe,183,204,1987,2026
+Bombus huntii,08007,Archuleta,28,39,1957,2025
+Bombus huntii,08009,Baca,1,1,2026,2026
+Bombus huntii,08013,Boulder,848,1360,1905,2026
+Bombus huntii,08014,Broomfield,59,62,2017,2026
+Bombus huntii,08015,Chaffee,46,78,1896,2025
+Bombus huntii,08017,Cheyenne,1,4,2022,2022
+Bombus huntii,08019,Clear Creek,11,12,1898,2025
+Bombus huntii,08021,Conejos,11,21,1900,2025
+Bombus huntii,08023,Costilla,7,12,1883,2021
+Bombus huntii,08027,Custer,4,5,2012,2025
+Bombus huntii,08029,Delta,16,37,1938,2025
+Bombus huntii,08031,Denver,403,535,1910,2026
+Bombus huntii,08033,Dolores,3,3,1992,2025
+Bombus huntii,08035,Douglas,120,136,1932,2025
+Bombus huntii,08037,Eagle,35,53,1935,2026
+Bombus huntii,08039,Elbert,29,66,1922,2025
+Bombus huntii,08041,El Paso,471,552,1896,2026
+Bombus huntii,08043,Fremont,43,104,1941,2026
+Bombus huntii,08045,Garfield,58,190,1904,2025
+Bombus huntii,08047,Gilpin,9,21,1910,2019
+Bombus huntii,08049,Grand,35,83,1922,2024
+Bombus huntii,08051,Gunnison,35,98,1899,2026
+Bombus huntii,08053,Hinsdale,4,7,2009,2026
+Bombus huntii,08055,Huerfano,53,184,1918,2025
+Bombus huntii,08057,Jackson,26,44,1920,2024
+Bombus huntii,08059,Jefferson,516,671,1899,2026
+Bombus huntii,08065,Lake,5,7,1902,2024
+Bombus huntii,08067,La Plata,69,79,1898,2026
+Bombus huntii,08069,Larimer,890,1476,1899,2026
+Bombus huntii,08071,Las Animas,11,17,1921,2025
+Bombus huntii,08075,Logan,2,4,1979,1997
+Bombus huntii,08077,Mesa,69,154,1933,2025
+Bombus huntii,08079,Mineral,15,29,1914,2026
+Bombus huntii,08081,Moffat,48,81,1904,2024
+Bombus huntii,08083,Montezuma,66,119,1919,2025
+Bombus huntii,08085,Montrose,49,80,1961,2024
+Bombus huntii,08087,Morgan,4,4,2015,2018
+Bombus huntii,08089,Otero,2,3,1930,1930
+Bombus huntii,08091,Ouray,12,24,1919,2025
+Bombus huntii,08093,Park,32,55,1914,2025
+Bombus huntii,08097,Pitkin,9,10,1982,2026
+Bombus huntii,08101,Pueblo,25,25,1977,2025
+Bombus huntii,08103,Rio Blanco,39,52,1947,2026
+Bombus huntii,08105,Rio Grande,34,38,1919,2026
+Bombus huntii,08107,Routt,10,16,1907,2025
+Bombus huntii,08109,Saguache,70,113,1949,2026
+Bombus huntii,08111,San Juan,2,2,1880,1880
+Bombus huntii,08113,San Miguel,5,5,2016,2024
+Bombus huntii,08117,Summit,7,7,1902,2022
+Bombus huntii,08119,Teller,39,46,1907,2026
+Bombus huntii,08123,Weld,108,153,1970,2026
+Bombus huntii,08125,Yuma,2,2,1919,1919
+Bombus insularis,08001,Adams,2,2,2019,2026
+Bombus insularis,08005,Arapahoe,4,5,1987,2023
+Bombus insularis,08007,Archuleta,5,8,1964,2025
+Bombus insularis,08013,Boulder,158,323,1901,2026
+Bombus insularis,08014,Broomfield,2,2,2024,2024
+Bombus insularis,08015,Chaffee,4,5,1914,2023
+Bombus insularis,08019,Clear Creek,13,20,1964,2024
+Bombus insularis,08021,Conejos,6,7,1962,2020
+Bombus insularis,08023,Costilla,1,1,1932,1932
+Bombus insularis,08027,Custer,6,7,1964,2020
+Bombus insularis,08029,Delta,1,1,2023,2023
+Bombus insularis,08031,Denver,1,1,2026,2026
+Bombus insularis,08035,Douglas,5,5,1952,2026
+Bombus insularis,08037,Eagle,18,20,1932,2026
+Bombus insularis,08039,Elbert,7,8,1975,1984
+Bombus insularis,08041,El Paso,20,22,1914,2026
+Bombus insularis,08043,Fremont,7,8,1939,2025
+Bombus insularis,08045,Garfield,11,15,1967,2025
+Bombus insularis,08047,Gilpin,33,78,1910,2025
+Bombus insularis,08049,Grand,23,40,1922,2025
+Bombus insularis,08051,Gunnison,134,394,1929,2026
+Bombus insularis,08053,Hinsdale,6,7,2020,2026
+Bombus insularis,08055,Huerfano,4,5,1918,2026
+Bombus insularis,08057,Jackson,22,40,1941,2026
+Bombus insularis,08059,Jefferson,23,28,1901,2026
+Bombus insularis,08065,Lake,2,2,2019,2024
+Bombus insularis,08067,La Plata,6,10,1976,2025
+Bombus insularis,08069,Larimer,81,91,1900,2026
+Bombus insularis,08071,Las Animas,2,2,2016,2025
+Bombus insularis,08077,Mesa,9,11,1963,2026
+Bombus insularis,08079,Mineral,7,66,1914,2025
+Bombus insularis,08081,Moffat,2,2,1979,2024
+Bombus insularis,08083,Montezuma,1,1,1999,1999
+Bombus insularis,08085,Montrose,2,2,1960,1960
+Bombus insularis,08091,Ouray,14,28,1963,2026
+Bombus insularis,08093,Park,21,23,1910,2026
+Bombus insularis,08097,Pitkin,16,34,1967,2026
+Bombus insularis,08103,Rio Blanco,6,7,1909,2026
+Bombus insularis,08105,Rio Grande,1,1,2025,2025
+Bombus insularis,08107,Routt,40,178,1907,2026
+Bombus insularis,08109,Saguache,6,8,1963,2020
+Bombus insularis,08111,San Juan,4,4,1969,2025
+Bombus insularis,08113,San Miguel,9,11,1902,2025
+Bombus insularis,08117,Summit,19,33,2008,2025
+Bombus insularis,08119,Teller,16,24,1908,2025
+Bombus kirbiellus,08007,Archuleta,1,1,2019,2019
+Bombus kirbiellus,08013,Boulder,55,187,1899,2026
+Bombus kirbiellus,08015,Chaffee,14,22,2012,2025
+Bombus kirbiellus,08019,Clear Creek,175,3568,1914,2026
+Bombus kirbiellus,08021,Conejos,1,1,2025,2025
+Bombus kirbiellus,08027,Custer,1,1,1946,1946
+Bombus kirbiellus,08029,Delta,2,9,1971,2023
+Bombus kirbiellus,08033,Dolores,1,1,2022,2022
+Bombus kirbiellus,08035,Douglas,1,1,,
+Bombus kirbiellus,08037,Eagle,12,13,1971,2025
+Bombus kirbiellus,08045,Garfield,6,15,1965,2017
+Bombus kirbiellus,08047,Gilpin,21,54,1911,2026
+Bombus kirbiellus,08049,Grand,13,34,1916,2026
+Bombus kirbiellus,08051,Gunnison,68,446,1965,2025
+Bombus kirbiellus,08053,Hinsdale,17,19,1972,2025
+Bombus kirbiellus,08057,Jackson,1,4,2000,2000
+Bombus kirbiellus,08065,Lake,19,21,1972,2025
+Bombus kirbiellus,08067,La Plata,1,1,2002,2002
+Bombus kirbiellus,08069,Larimer,44,114,1916,2026
+Bombus kirbiellus,08077,Mesa,4,17,1971,2021
+Bombus kirbiellus,08079,Mineral,10,15,1914,2024
+Bombus kirbiellus,08083,Montezuma,1,1,2024,2024
+Bombus kirbiellus,08091,Ouray,4,4,2002,2024
+Bombus kirbiellus,08093,Park,22,62,1916,2025
+Bombus kirbiellus,08097,Pitkin,20,53,1961,2025
+Bombus kirbiellus,08105,Rio Grande,4,4,2020,2026
+Bombus kirbiellus,08107,Routt,2,8,1965,1965
+Bombus kirbiellus,08109,Saguache,4,15,2023,2025
+Bombus kirbiellus,08111,San Juan,15,21,2023,2025
+Bombus kirbiellus,08113,San Miguel,6,30,1900,2023
+Bombus kirbiellus,08117,Summit,34,53,1922,2026
+Bombus kirbiellus,08119,Teller,1,2,2000,2000
+Bombus melanopygus,08003,Alamosa,1,2,1921,1921
+Bombus melanopygus,08013,Boulder,39,47,1867,2025
+Bombus melanopygus,08015,Chaffee,4,4,1956,2021
+Bombus melanopygus,08019,Clear Creek,59,194,1939,2025
+Bombus melanopygus,08021,Conejos,5,8,1961,2018
+Bombus melanopygus,08029,Delta,6,11,1970,2025
+Bombus melanopygus,08037,Eagle,2,3,2024,2024
+Bombus melanopygus,08041,El Paso,16,72,1924,2024
+Bombus melanopygus,08043,Fremont,1,1,2007,2007
+Bombus melanopygus,08045,Garfield,2,2,1981,2025
+Bombus melanopygus,08047,Gilpin,14,35,1915,2006
+Bombus melanopygus,08049,Grand,19,59,1967,2025
+Bombus melanopygus,08051,Gunnison,14,21,1961,2024
+Bombus melanopygus,08053,Hinsdale,2,2,1984,1993
+Bombus melanopygus,08057,Jackson,7,14,1932,2023
+Bombus melanopygus,08059,Jefferson,2,2,2024,2025
+Bombus melanopygus,08065,Lake,3,3,1902,2024
+Bombus melanopygus,08067,La Plata,1,1,1903,1903
+Bombus melanopygus,08069,Larimer,41,65,1906,2025
+Bombus melanopygus,08071,Las Animas,1,1,1992,1992
+Bombus melanopygus,08077,Mesa,3,3,2015,2024
+Bombus melanopygus,08079,Mineral,5,42,1914,2022
+Bombus melanopygus,08083,Montezuma,1,1,2024,2024
+Bombus melanopygus,08093,Park,16,29,1914,2024
+Bombus melanopygus,08097,Pitkin,5,8,1919,2024
+Bombus melanopygus,08101,Pueblo,1,1,1977,1977
+Bombus melanopygus,08105,Rio Grande,1,1,2020,2020
+Bombus melanopygus,08107,Routt,6,12,1965,2024
+Bombus melanopygus,08109,Saguache,2,4,1899,1902
+Bombus melanopygus,08111,San Juan,4,5,2024,2025
+Bombus melanopygus,08113,San Miguel,2,4,1902,2025
+Bombus melanopygus,08117,Summit,18,20,1964,2025
+Bombus melanopygus,08119,Teller,4,5,1902,2025
+Bombus mixtus,08005,Arapahoe,1,1,1987,1987
+Bombus mixtus,08007,Archuleta,1,9,1964,1964
+Bombus mixtus,08013,Boulder,77,155,1899,2024
+Bombus mixtus,08015,Chaffee,4,4,1952,2022
+Bombus mixtus,08019,Clear Creek,60,179,1937,2024
+Bombus mixtus,08021,Conejos,7,19,1961,2025
+Bombus mixtus,08027,Custer,3,3,1973,2022
+Bombus mixtus,08029,Delta,4,36,1971,2024
+Bombus mixtus,08033,Dolores,1,1,2025,2025
+Bombus mixtus,08035,Douglas,2,3,1991,1991
+Bombus mixtus,08037,Eagle,10,17,2017,2024
+Bombus mixtus,08041,El Paso,2,8,2017,2017
+Bombus mixtus,08045,Garfield,11,18,1916,2024
+Bombus mixtus,08047,Gilpin,16,28,1917,2025
+Bombus mixtus,08049,Grand,29,159,1955,2025
+Bombus mixtus,08051,Gunnison,65,250,1957,2026
+Bombus mixtus,08053,Hinsdale,6,6,1984,2025
+Bombus mixtus,08057,Jackson,16,17,1931,2026
+Bombus mixtus,08065,Lake,16,24,1920,2025
+Bombus mixtus,08067,La Plata,4,4,1948,2024
+Bombus mixtus,08069,Larimer,49,129,1890,2026
+Bombus mixtus,08071,Las Animas,3,12,1979,2025
+Bombus mixtus,08077,Mesa,7,17,1932,2022
+Bombus mixtus,08079,Mineral,6,8,1914,2025
+Bombus mixtus,08081,Moffat,3,3,1896,1991
+Bombus mixtus,08085,Montrose,5,111,1960,2025
+Bombus mixtus,08091,Ouray,5,8,1919,2025
+Bombus mixtus,08093,Park,13,15,1914,2021
+Bombus mixtus,08097,Pitkin,14,75,1919,2024
+Bombus mixtus,08103,Rio Blanco,2,2,2018,2022
+Bombus mixtus,08105,Rio Grande,5,6,2021,2021
+Bombus mixtus,08107,Routt,8,15,1965,2025
+Bombus mixtus,08109,Saguache,4,4,1975,2022
+Bombus mixtus,08111,San Juan,2,8,1962,2024
+Bombus mixtus,08113,San Miguel,4,8,1898,1994
+Bombus mixtus,08117,Summit,31,33,2008,2025
+Bombus mixtus,08119,Teller,1,1,1902,1902
+Bombus morrisoni,08001,Adams,4,5,1937,2022
+Bombus morrisoni,08003,Alamosa,13,19,1976,2024
+Bombus morrisoni,08005,Arapahoe,2,3,2023,2024
+Bombus morrisoni,08007,Archuleta,6,12,1964,2026
+Bombus morrisoni,08009,Baca,6,6,1957,2025
+Bombus morrisoni,08011,Bent,5,5,1933,2025
+Bombus morrisoni,08013,Boulder,103,278,1906,2025
+Bombus morrisoni,08014,Broomfield,2,2,1992,1992
+Bombus morrisoni,08015,Chaffee,7,7,1896,2025
+Bombus morrisoni,08019,Clear Creek,1,1,1910,1910
+Bombus morrisoni,08021,Conejos,2,3,1999,2016
+Bombus morrisoni,08023,Costilla,5,5,1912,2024
+Bombus morrisoni,08025,Crowley,2,2,1933,1974
+Bombus morrisoni,08027,Custer,1,1,2023,2023
+Bombus morrisoni,08029,Delta,19,84,1901,2024
+Bombus morrisoni,08031,Denver,14,17,1902,2025
+Bombus morrisoni,08035,Douglas,6,7,1964,2023
+Bombus morrisoni,08039,Elbert,1,3,1963,1963
+Bombus morrisoni,08041,El Paso,35,40,1909,2026
+Bombus morrisoni,08043,Fremont,19,60,1952,2026
+Bombus morrisoni,08045,Garfield,4,14,1920,1982
+Bombus morrisoni,08047,Gilpin,4,7,1967,1987
+Bombus morrisoni,08049,Grand,1,1,1913,1913
+Bombus morrisoni,08051,Gunnison,2,3,1969,1988
+Bombus morrisoni,08055,Huerfano,38,326,1918,2025
+Bombus morrisoni,08059,Jefferson,29,35,1902,2026
+Bombus morrisoni,08067,La Plata,17,20,1900,2024
+Bombus morrisoni,08069,Larimer,51,78,1899,2024
+Bombus morrisoni,08071,Las Animas,15,25,1921,2023
+Bombus morrisoni,08075,Logan,1,1,,
+Bombus morrisoni,08077,Mesa,67,116,1920,2026
+Bombus morrisoni,08079,Mineral,2,2,1914,1914
+Bombus morrisoni,08081,Moffat,24,41,1938,2026
+Bombus morrisoni,08083,Montezuma,43,77,1919,2025
+Bombus morrisoni,08085,Montrose,12,34,1963,2017
+Bombus morrisoni,08087,Morgan,2,2,1966,1966
+Bombus morrisoni,08089,Otero,11,13,1883,2025
+Bombus morrisoni,08091,Ouray,3,6,1961,2018
+Bombus morrisoni,08093,Park,1,1,1917,1917
+Bombus morrisoni,08097,Pitkin,1,1,1971,1971
+Bombus morrisoni,08099,Prowers,1,2,1952,1952
+Bombus morrisoni,08101,Pueblo,15,17,1929,2025
+Bombus morrisoni,08103,Rio Blanco,2,2,1964,1989
+Bombus morrisoni,08105,Rio Grande,2,3,1925,1925
+Bombus morrisoni,08107,Routt,2,2,1965,1970
+Bombus morrisoni,08109,Saguache,28,35,1918,2026
+Bombus morrisoni,08113,San Miguel,1,1,2024,2024
+Bombus morrisoni,08119,Teller,2,2,1907,1907
+Bombus morrisoni,08123,Weld,3,3,1939,1979
+Bombus nevadensis,08001,Adams,17,21,1915,2026
+Bombus nevadensis,08003,Alamosa,10,14,1992,2025
+Bombus nevadensis,08005,Arapahoe,41,43,1987,2026
+Bombus nevadensis,08007,Archuleta,3,11,1964,1984
+Bombus nevadensis,08011,Bent,2,2,1977,2025
+Bombus nevadensis,08013,Boulder,477,1651,1906,2026
+Bombus nevadensis,08014,Broomfield,17,18,2017,2026
+Bombus nevadensis,08015,Chaffee,12,15,1977,2025
+Bombus nevadensis,08019,Clear Creek,17,23,1922,2025
+Bombus nevadensis,08021,Conejos,7,8,1900,2024
+Bombus nevadensis,08023,Costilla,4,4,1889,2016
+Bombus nevadensis,08027,Custer,1,1,2024,2024
+Bombus nevadensis,08031,Denver,61,73,1901,2026
+Bombus nevadensis,08033,Dolores,4,4,2007,2023
+Bombus nevadensis,08035,Douglas,94,119,1970,2026
+Bombus nevadensis,08037,Eagle,29,34,2011,2026
+Bombus nevadensis,08039,Elbert,12,12,1922,2025
+Bombus nevadensis,08041,El Paso,111,119,1937,2026
+Bombus nevadensis,08043,Fremont,12,33,1949,2025
+Bombus nevadensis,08045,Garfield,25,32,1885,2026
+Bombus nevadensis,08047,Gilpin,11,26,1901,2021
+Bombus nevadensis,08049,Grand,16,19,1929,2026
+Bombus nevadensis,08051,Gunnison,107,155,1955,2026
+Bombus nevadensis,08055,Huerfano,25,37,1971,2025
+Bombus nevadensis,08057,Jackson,10,12,1978,2024
+Bombus nevadensis,08059,Jefferson,320,483,1909,2026
+Bombus nevadensis,08061,Kiowa,1,1,2009,2009
+Bombus nevadensis,08067,La Plata,13,20,1919,2023
+Bombus nevadensis,08069,Larimer,405,539,1892,2026
+Bombus nevadensis,08071,Las Animas,12,14,1933,2025
+Bombus nevadensis,08073,Lincoln,1,1,1941,1941
+Bombus nevadensis,08075,Logan,7,8,2012,2013
+Bombus nevadensis,08077,Mesa,26,30,1925,2025
+Bombus nevadensis,08079,Mineral,4,14,1914,2024
+Bombus nevadensis,08081,Moffat,8,12,1935,2022
+Bombus nevadensis,08083,Montezuma,10,13,1998,2025
+Bombus nevadensis,08085,Montrose,10,17,1962,2026
+Bombus nevadensis,08087,Morgan,1,1,2018,2018
+Bombus nevadensis,08089,Otero,2,2,2025,2025
+Bombus nevadensis,08091,Ouray,6,7,1957,2021
+Bombus nevadensis,08093,Park,20,21,1903,2026
+Bombus nevadensis,08097,Pitkin,11,22,1971,2026
+Bombus nevadensis,08099,Prowers,1,1,2010,2010
+Bombus nevadensis,08101,Pueblo,4,7,1977,2024
+Bombus nevadensis,08103,Rio Blanco,18,23,1996,2026
+Bombus nevadensis,08105,Rio Grande,5,5,1932,2025
+Bombus nevadensis,08107,Routt,32,38,1915,2026
+Bombus nevadensis,08109,Saguache,37,45,1969,2026
+Bombus nevadensis,08111,San Juan,1,4,1969,1969
+Bombus nevadensis,08113,San Miguel,6,6,2010,2026
+Bombus nevadensis,08117,Summit,32,34,2018,2026
+Bombus nevadensis,08119,Teller,26,41,1907,2025
+Bombus nevadensis,08121,Washington,1,1,1994,1994
+Bombus nevadensis,08123,Weld,42,44,1968,2026
+Bombus occidentalis,08001,Adams,1,1,1978,1978
+Bombus occidentalis,08003,Alamosa,1,1,1976,1976
+Bombus occidentalis,08005,Arapahoe,11,11,2018,2026
+Bombus occidentalis,08007,Archuleta,6,12,1939,2026
+Bombus occidentalis,08011,Bent,1,1,1929,1929
+Bombus occidentalis,08013,Boulder,243,883,1899,2026
+Bombus occidentalis,08014,Broomfield,6,14,1900,2024
+Bombus occidentalis,08015,Chaffee,5,36,1928,2025
+Bombus occidentalis,08019,Clear Creek,56,104,1900,2023
+Bombus occidentalis,08021,Conejos,2,2,2000,2015
+Bombus occidentalis,08023,Costilla,7,9,1877,2007
+Bombus occidentalis,08027,Custer,1,2,1980,1980
+Bombus occidentalis,08029,Delta,5,13,1926,2024
+Bombus occidentalis,08031,Denver,19,22,1900,2026
+Bombus occidentalis,08033,Dolores,2,2,1976,1976
+Bombus occidentalis,08035,Douglas,13,20,1919,2025
+Bombus occidentalis,08037,Eagle,19,27,1917,2026
+Bombus occidentalis,08041,El Paso,30,48,1902,2026
+Bombus occidentalis,08043,Fremont,4,6,1964,1970
+Bombus occidentalis,08045,Garfield,29,177,1905,2025
+Bombus occidentalis,08047,Gilpin,40,185,1914,2026
+Bombus occidentalis,08049,Grand,34,61,1911,2026
+Bombus occidentalis,08051,Gunnison,157,639,1939,2026
+Bombus occidentalis,08053,Hinsdale,4,7,1907,2026
+Bombus occidentalis,08055,Huerfano,8,27,1877,2007
+Bombus occidentalis,08057,Jackson,40,165,1923,2022
+Bombus occidentalis,08059,Jefferson,63,114,1898,2026
+Bombus occidentalis,08065,Lake,17,57,1919,2025
+Bombus occidentalis,08067,La Plata,10,17,1941,2024
+Bombus occidentalis,08069,Larimer,189,310,1898,2026
+Bombus occidentalis,08071,Las Animas,5,11,1933,1992
+Bombus occidentalis,08077,Mesa,10,33,1922,2002
+Bombus occidentalis,08079,Mineral,16,146,1914,2026
+Bombus occidentalis,08081,Moffat,7,45,1947,2024
+Bombus occidentalis,08083,Montezuma,13,20,1927,1999
+Bombus occidentalis,08085,Montrose,5,38,1960,1979
+Bombus occidentalis,08091,Ouray,7,7,1928,2024
+Bombus occidentalis,08093,Park,17,26,1917,2025
+Bombus occidentalis,08097,Pitkin,24,44,1919,2026
+Bombus occidentalis,08103,Rio Blanco,6,13,1979,2026
+Bombus occidentalis,08105,Rio Grande,19,25,1919,2024
+Bombus occidentalis,08107,Routt,19,100,1915,2024
+Bombus occidentalis,08109,Saguache,8,35,1963,2007
+Bombus occidentalis,08111,San Juan,4,11,1969,2025
+Bombus occidentalis,08113,San Miguel,11,20,1994,2026
+Bombus occidentalis,08117,Summit,30,35,1919,2026
+Bombus occidentalis,08119,Teller,4,5,1902,2020
+Bombus pensylvanicus,08001,Adams,138,182,2010,2026
+Bombus pensylvanicus,08003,Alamosa,1,4,,
+Bombus pensylvanicus,08005,Arapahoe,52,76,1918,2026
+Bombus pensylvanicus,08009,Baca,21,46,1947,2025
+Bombus pensylvanicus,08011,Bent,10,15,1975,2026
+Bombus pensylvanicus,08013,Boulder,466,692,1902,2026
+Bombus pensylvanicus,08014,Broomfield,22,22,2013,2026
+Bombus pensylvanicus,08017,Cheyenne,8,16,2011,2025
+Bombus pensylvanicus,08019,Clear Creek,3,5,1992,1992
+Bombus pensylvanicus,08021,Conejos,1,1,2024,2024
+Bombus pensylvanicus,08025,Crowley,7,8,1894,2022
+Bombus pensylvanicus,08029,Delta,3,3,1938,2024
+Bombus pensylvanicus,08031,Denver,108,148,1898,2026
+Bombus pensylvanicus,08035,Douglas,39,42,1952,2026
+Bombus pensylvanicus,08039,Elbert,17,31,1922,2025
+Bombus pensylvanicus,08041,El Paso,97,111,1921,2026
+Bombus pensylvanicus,08043,Fremont,12,14,1964,2025
+Bombus pensylvanicus,08045,Garfield,1,1,2016,2016
+Bombus pensylvanicus,08047,Gilpin,2,2,1915,1987
+Bombus pensylvanicus,08049,Grand,2,4,2022,2024
+Bombus pensylvanicus,08051,Gunnison,2,2,2022,2024
+Bombus pensylvanicus,08055,Huerfano,12,21,1918,2026
+Bombus pensylvanicus,08059,Jefferson,157,251,1910,2026
+Bombus pensylvanicus,08061,Kiowa,12,16,1977,2026
+Bombus pensylvanicus,08063,Kit Carson,99,183,1933,2025
+Bombus pensylvanicus,08067,La Plata,1,1,2000,2000
+Bombus pensylvanicus,08069,Larimer,412,574,1901,2026
+Bombus pensylvanicus,08071,Las Animas,11,15,1947,2026
+Bombus pensylvanicus,08073,Lincoln,7,9,1905,2025
+Bombus pensylvanicus,08075,Logan,140,534,1920,2026
+Bombus pensylvanicus,08077,Mesa,84,128,1999,2026
+Bombus pensylvanicus,08079,Mineral,1,1,2016,2016
+Bombus pensylvanicus,08083,Montezuma,1,1,2011,2011
+Bombus pensylvanicus,08085,Montrose,2,2,2021,2026
+Bombus pensylvanicus,08087,Morgan,12,17,1941,2025
+Bombus pensylvanicus,08089,Otero,37,51,1904,2026
+Bombus pensylvanicus,08093,Park,2,3,1920,1980
+Bombus pensylvanicus,08095,Phillips,34,184,1977,2014
+Bombus pensylvanicus,08099,Prowers,14,15,1898,2025
+Bombus pensylvanicus,08101,Pueblo,49,68,1942,2026
+Bombus pensylvanicus,08107,Routt,1,15,1970,1970
+Bombus pensylvanicus,08109,Saguache,6,7,1978,2025
+Bombus pensylvanicus,08115,Sedgwick,5,6,1920,2022
+Bombus pensylvanicus,08119,Teller,1,1,1993,1993
+Bombus pensylvanicus,08121,Washington,26,47,2011,2022
+Bombus pensylvanicus,08123,Weld,147,253,1930,2026
+Bombus pensylvanicus,08125,Yuma,27,97,1919,2024
+Bombus rufocinctus,08003,Alamosa,5,11,1918,2025
+Bombus rufocinctus,08005,Arapahoe,2,6,2015,2023
+Bombus rufocinctus,08007,Archuleta,5,8,1939,1992
+Bombus rufocinctus,08013,Boulder,283,587,1902,2026
+Bombus rufocinctus,08015,Chaffee,10,14,1949,2025
+Bombus rufocinctus,08019,Clear Creek,17,25,1905,2019
+Bombus rufocinctus,08021,Conejos,2,3,1966,2023
+Bombus rufocinctus,08027,Custer,15,44,1963,1975
+Bombus rufocinctus,08029,Delta,1,1,1938,1938
+Bombus rufocinctus,08031,Denver,4,4,1914,2024
+Bombus rufocinctus,08033,Dolores,1,1,1976,1976
+Bombus rufocinctus,08035,Douglas,17,45,1962,2025
+Bombus rufocinctus,08037,Eagle,21,30,1932,2025
+Bombus rufocinctus,08039,Elbert,13,23,1974,1982
+Bombus rufocinctus,08041,El Paso,42,49,1909,2026
+Bombus rufocinctus,08043,Fremont,2,5,1957,2007
+Bombus rufocinctus,08045,Garfield,14,42,1920,2025
+Bombus rufocinctus,08047,Gilpin,23,61,1915,2026
+Bombus rufocinctus,08049,Grand,26,46,1911,2025
+Bombus rufocinctus,08051,Gunnison,111,563,1924,2026
+Bombus rufocinctus,08053,Hinsdale,6,8,1907,2020
+Bombus rufocinctus,08055,Huerfano,14,25,1918,2025
+Bombus rufocinctus,08057,Jackson,11,19,1899,2022
+Bombus rufocinctus,08059,Jefferson,52,91,1898,2026
+Bombus rufocinctus,08065,Lake,6,7,1903,2024
+Bombus rufocinctus,08067,La Plata,7,8,1948,2025
+Bombus rufocinctus,08069,Larimer,207,450,1899,2025
+Bombus rufocinctus,08071,Las Animas,9,28,1892,2022
+Bombus rufocinctus,08075,Logan,2,2,2014,2014
+Bombus rufocinctus,08077,Mesa,14,23,1937,2025
+Bombus rufocinctus,08079,Mineral,6,22,1914,2022
+Bombus rufocinctus,08081,Moffat,6,8,1940,2024
+Bombus rufocinctus,08083,Montezuma,4,9,1968,2022
+Bombus rufocinctus,08085,Montrose,4,12,1975,2017
+Bombus rufocinctus,08091,Ouray,8,19,1928,2025
+Bombus rufocinctus,08093,Park,12,14,1914,2025
+Bombus rufocinctus,08097,Pitkin,14,33,1919,2023
+Bombus rufocinctus,08099,Prowers,1,1,1909,1909
+Bombus rufocinctus,08101,Pueblo,1,1,2024,2024
+Bombus rufocinctus,08103,Rio Blanco,8,16,1979,2025
+Bombus rufocinctus,08105,Rio Grande,6,7,1925,2025
+Bombus rufocinctus,08107,Routt,28,152,1918,2024
+Bombus rufocinctus,08109,Saguache,16,23,1929,2024
+Bombus rufocinctus,08111,San Juan,3,8,1969,2024
+Bombus rufocinctus,08113,San Miguel,8,8,2021,2026
+Bombus rufocinctus,08117,Summit,5,6,1973,2023
+Bombus rufocinctus,08119,Teller,36,96,1877,2025
+Bombus rufocinctus,08123,Weld,4,4,1991,2020
+Bombus suckleyi,08005,Arapahoe,1,3,1987,1987
+Bombus suckleyi,08007,Archuleta,2,2,1964,1992
+Bombus suckleyi,08013,Boulder,13,19,1901,1998
+Bombus suckleyi,08015,Chaffee,1,2,2009,2009
+Bombus suckleyi,08019,Clear Creek,1,1,1942,1942
+Bombus suckleyi,08021,Conejos,3,4,1967,1967
+Bombus suckleyi,08029,Delta,1,1,2006,2006
+Bombus suckleyi,08037,Eagle,2,2,1950,1982
+Bombus suckleyi,08041,El Paso,1,1,1943,1943
+Bombus suckleyi,08043,Fremont,1,1,1971,1971
+Bombus suckleyi,08045,Garfield,2,5,1967,1998
+Bombus suckleyi,08047,Gilpin,10,12,1915,1967
+Bombus suckleyi,08049,Grand,2,4,1964,1976
+Bombus suckleyi,08051,Gunnison,35,90,1929,2006
+Bombus suckleyi,08055,Huerfano,1,1,1971,1971
+Bombus suckleyi,08057,Jackson,8,16,1920,2000
+Bombus suckleyi,08067,La Plata,6,18,1919,1987
+Bombus suckleyi,08069,Larimer,2,4,1933,1952
+Bombus suckleyi,08071,Las Animas,2,3,1979,1992
+Bombus suckleyi,08077,Mesa,9,17,1938,1988
+Bombus suckleyi,08079,Mineral,3,66,1914,1914
+Bombus suckleyi,08081,Moffat,1,4,1979,1979
+Bombus suckleyi,08085,Montrose,1,1,1979,1979
+Bombus suckleyi,08093,Park,4,4,1913,1976
+Bombus suckleyi,08097,Pitkin,3,5,1967,1977
+Bombus suckleyi,08105,Rio Grande,1,1,1925,1925
+Bombus suckleyi,08107,Routt,13,26,1933,1979
+Bombus suckleyi,08109,Saguache,1,4,1970,1970
+Bombus suckleyi,08113,San Miguel,3,5,1902,1919
+Bombus suckleyi,08117,Summit,1,1,2000,2000
+Bombus suckleyi,08119,Teller,1,1,1902,1902
+Bombus sylvicola,08013,Boulder,115,553,1899,2026
+Bombus sylvicola,08015,Chaffee,21,34,1898,2026
+Bombus sylvicola,08019,Clear Creek,176,3262,1927,2024
+Bombus sylvicola,08021,Conejos,6,56,1961,1967
+Bombus sylvicola,08027,Custer,3,3,1963,2025
+Bombus sylvicola,08029,Delta,5,15,1962,2024
+Bombus sylvicola,08035,Douglas,1,1,2008,2008
+Bombus sylvicola,08037,Eagle,11,23,1919,2023
+Bombus sylvicola,08041,El Paso,3,4,1904,2024
+Bombus sylvicola,08045,Garfield,5,7,1981,2024
+Bombus sylvicola,08047,Gilpin,15,25,1917,2020
+Bombus sylvicola,08049,Grand,27,82,1916,2023
+Bombus sylvicola,08051,Gunnison,84,304,1950,2026
+Bombus sylvicola,08053,Hinsdale,18,41,1957,2026
+Bombus sylvicola,08057,Jackson,14,29,1920,2022
+Bombus sylvicola,08059,Jefferson,8,10,1907,2023
+Bombus sylvicola,08065,Lake,34,141,1903,2025
+Bombus sylvicola,08067,La Plata,4,4,1898,2023
+Bombus sylvicola,08069,Larimer,63,104,1892,2026
+Bombus sylvicola,08071,Las Animas,1,1,1979,1979
+Bombus sylvicola,08077,Mesa,13,32,1932,2024
+Bombus sylvicola,08079,Mineral,6,6,1914,2023
+Bombus sylvicola,08081,Moffat,2,5,1979,2014
+Bombus sylvicola,08083,Montezuma,2,2,1976,1976
+Bombus sylvicola,08091,Ouray,5,5,2002,2024
+Bombus sylvicola,08093,Park,30,66,1903,2025
+Bombus sylvicola,08097,Pitkin,15,62,1919,2024
+Bombus sylvicola,08101,Pueblo,1,1,1977,1977
+Bombus sylvicola,08105,Rio Grande,3,3,1925,2021
+Bombus sylvicola,08107,Routt,3,9,1965,2025
+Bombus sylvicola,08109,Saguache,4,6,1908,2021
+Bombus sylvicola,08111,San Juan,11,13,1962,2024
+Bombus sylvicola,08113,San Miguel,3,17,1900,1994
+Bombus sylvicola,08117,Summit,39,52,1922,2025
+Bombus sylvicola,08119,Teller,3,4,1982,1982
+Bombus variabilis,08041,El Paso,2,2,1902,1980
