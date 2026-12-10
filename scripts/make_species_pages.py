@@ -1,0 +1,282 @@
+#!/usr/bin/env python3
+"""Species profile pilot ("Plates"): builds the figures and starter pages under bombus/.
+
+Run from the repo root:   python3 scripts/make_species_pages.py
+(Python 3 standard library only.)
+
+Reads  data/species/pilot-profiles.json  (species data)  and  data/species/co-counties.json (outlines).
+Writes, for each species (e.g. bombus/huntii/):
+  _fig-range.md, _fig-flight.md, _fig-zones.md   figures - REWRITTEN every run, don't hand-edit
+  index.qmd                                       the page - written ONLY IF IT DOESN'T EXIST,
+                                                  so your hand edits are never overwritten
+To regenerate a page from scratch, delete its index.qmd and run this again.
+"""
+import json, math, os, random, datetime
+
+INK = "#222019"; SEP = "#3A2F24"; MUST = "#D9A23B"; RUST = "#A6402B"; OLV = "#6F7A35"; TEAL = "#2F6F73"
+DATA = json.load(open("data/species/pilot-profiles.json"))
+GEO = json.load(open("data/species/co-counties.json"))
+X0, X1, Y0, Y1 = -109.06, -102.04, 36.99, 41.01
+
+def fmt(n): return f"{int(round(n)):,}"
+def doy(d): return (datetime.date(2001, 1, 1) + datetime.timedelta(days=int(d) - 1)).strftime("%b %-d")
+def esc(s): return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+def pip(x, y, r):
+    ins = False
+    for i in range(len(r)):
+        (x1, y1), (x2, y2) = r[i], r[(i + 1) % len(r)]
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1 + 1e-12) + x1:
+            ins = not ins
+    return ins
+
+# Approximate crest lines of Colorado's main ranges (lon, lat), for decorative hachures
+RANGES = {
+    "Front Range":      [(-105.80, 40.98), (-105.70, 40.50), (-105.62, 40.05), (-105.66, 39.65), (-105.40, 39.35), (-105.10, 38.84)],
+    "Park Range":       [(-106.75, 40.98), (-106.68, 40.55), (-106.55, 40.25)],
+    "Never Summer":     [(-105.92, 40.55), (-105.86, 40.30)],
+    "Gore Range":       [(-106.40, 40.00), (-106.20, 39.62)],
+    "Flat Tops":        [(-107.35, 40.06), (-107.05, 39.88)],
+    "Mosquito Range":   [(-106.12, 39.40), (-106.02, 38.95)],
+    "Sawatch Range":    [(-106.50, 39.45), (-106.38, 38.95), (-106.25, 38.45)],
+    "Elk Mts.":         [(-107.30, 39.20), (-106.88, 38.98)],
+    "West Elk Mts.":    [(-107.45, 38.78), (-107.05, 38.70)],
+    "Grand Mesa":       [(-108.22, 39.06), (-107.82, 39.02)],
+    "San Juan Mts.":    [(-108.15, 37.70), (-107.75, 37.95), (-107.35, 37.92), (-107.00, 37.72), (-106.70, 37.45)],
+    "La Garita Mts.":   [(-106.95, 38.05), (-106.65, 37.90)],
+    "Sangre de Cristo": [(-105.95, 38.45), (-105.62, 37.95), (-105.45, 37.50), (-105.22, 37.00)],
+    "Wet Mts.":         [(-105.20, 38.30), (-105.00, 37.90)],
+}
+LABELS = {"Front Range": (-105.35, 40.55, -75), "San Juan Mts.": (-107.55, 37.62, 0),
+          "Sawatch Range": (-106.72, 38.80, -78), "Sangre de Cristo": (-105.20, 37.62, -62)}
+
+def range_map(sp, seed=1):
+    cs = DATA["county_events"][sp]; tot = DATA["rich"]["all"]
+    W, H, pad = 460, 340, 26
+    X = lambda lo: pad + (lo - X0) / (X1 - X0) * (W - 2 * pad)
+    Y = lambda la: pad + (Y1 - la) / (Y1 - Y0) * (H - 2 * pad)
+    # Weight counties by how common the species is among ALL bumble bee collecting events there,
+    # so heavily sampled Boulder/Denver don't dominate every map; then smooth into a general range.
+    frac = {f: (v[0] + 0.5) / (tot[f][1] + 8) for f, v in cs.items() if f in tot}
+    fmax = max(frac.values())
+    random.seed(seed); pts = []
+    for fid, rings in GEO.items():
+        if fid not in frac: continue
+        w = 6 * math.sqrt(frac[fid] / fmax) + 0.4
+        r = max(rings, key=len); xs = [p[0] for p in r]; ys = [p[1] for p in r]
+        k = tries = 0
+        while k < int(5 * w) and tries < 2000:
+            tries += 1
+            px, py = random.uniform(min(xs), max(xs)), random.uniform(min(ys), max(ys))
+            if pip(px, py, r): pts.append((px, py)); k += 1
+    nx, ny, bw = 120, 70, 0.26
+    grid = [[0.0] * nx for _ in range(ny)]
+    for j in range(ny):
+        la = Y1 - (j + .5) / ny * (Y1 - Y0)
+        for i in range(nx):
+            lo = X0 + (i + .5) / nx * (X1 - X0); s = 0
+            for px, py in pts:
+                dx = (lo - px) * math.cos(math.radians(39)); dy = la - py; d2 = dx * dx + dy * dy
+                if d2 < 9 * bw * bw: s += math.exp(-d2 / (2 * bw * bw))
+            grid[j][i] = s
+    mx = max(max(r) for r in grid) or 1
+    o = [f'<svg viewBox="0 0 {W} {H}" class="sp-map" role="img" aria-label="General range of {esc(sp)} in Colorado">']
+    for la in [37, 38, 39, 40, 41]:
+        o.append(f'<line x1="{pad}" x2="{W-pad}" y1="{Y(la):.1f}" y2="{Y(la):.1f}" stroke="{SEP}" stroke-width=".4" stroke-dasharray="1 3"/>'
+                 f'<text x="{pad-4}" y="{Y(la)+3:.1f}" text-anchor="end" class="ax">{la}°</text>')
+    for lo in range(-109, -102):
+        o.append(f'<line y1="{pad}" y2="{H-pad}" x1="{X(lo):.1f}" x2="{X(lo):.1f}" stroke="{SEP}" stroke-width=".4" stroke-dasharray="1 3"/>'
+                 f'<text y="{H-pad+12}" x="{X(lo):.1f}" text-anchor="middle" class="ax">{-lo}°</text>')
+    # mountain hachures: short strokes on both sides of each crest, fading outward
+    random.seed(99)
+    for name, line in RANGES.items():
+        P = [(X(a), Y(b)) for a, b in line]
+        for (ax, ay), (bx, by) in zip(P, P[1:]):
+            L = math.hypot(bx - ax, by - ay); ux, uy = (bx - ax) / L, (by - ay) / L; nxv, nyv = -uy, ux
+            t = 0
+            while t < L:
+                cx, cy = ax + ux * t, ay + uy * t
+                for side in (1, -1):
+                    ln = random.uniform(4, 9)
+                    o.append(f'<path d="M{cx+side*nxv*1.2:.1f},{cy+side*nyv*1.2:.1f} l{side*nxv*ln+ux*1.2:.1f},{side*nyv*ln+uy*1.2:.1f}" '
+                             f'stroke="{SEP}" stroke-width="1" opacity=".5"/>')
+                t += random.uniform(2.2, 3.4)
+    # stipple
+    random.seed(seed + 7)
+    for j in range(ny):
+        for i in range(nx):
+            d = grid[j][i] / mx
+            if d < 0.10: continue
+            p = min(1, 1.25 * d ** 0.85)
+            for _ in range(2):
+                if random.random() < p * 0.55:
+                    lo = X0 + (i + random.random()) / nx * (X1 - X0); la = Y1 - (j + random.random()) / ny * (Y1 - Y0)
+                    o.append(f'<circle cx="{X(lo):.1f}" cy="{Y(la):.1f}" r="{0.9+0.7*d:.2f}" fill="{RUST}"/>')
+    for name, (lo, la, rot) in LABELS.items():
+        o.append(f'<text transform="translate({X(lo):.1f} {Y(la):.1f}) rotate({rot})" class="rng" paint-order="stroke" stroke="#F4EAD5" stroke-width="2.5" text-anchor="middle">{name.upper()}</text>')
+    cd = [(-106.86, 41.0), (-106.7, 40.6), (-106.6, 40.38), (-106.2, 40.45), (-105.85, 40.45), (-105.75, 40.2), (-105.78, 39.8),
+          (-105.9, 39.6), (-106.06, 39.36), (-106.2, 39.0), (-106.33, 38.5), (-106.6, 38.15), (-106.9, 37.9), (-107.1, 37.75),
+          (-106.8, 37.48), (-106.6, 37.2), (-106.48, 37.0)]
+    o.append('<polyline points="' + " ".join(f"{X(a):.1f},{Y(b):.1f}" for a, b in cd) +
+             f'" fill="none" stroke="{SEP}" stroke-width="1.2" stroke-dasharray="6 3 1.5 3"/>')
+    for name, lo, la, anc, dx in [("Fort Collins", -105.08, 40.585, "start", 6), ("Denver", -104.99, 39.74, "start", 6),
+                                  ("Colo. Springs", -104.82, 38.83, "start", 6), ("Pueblo", -104.61, 38.25, "start", 6),
+                                  ("Grand Junction", -108.55, 39.06, "start", 6), ("Durango", -107.88, 37.27, "start", 6),
+                                  ("Steamboat Spr.", -106.83, 40.48, "end", -6), ("Gunnison", -106.93, 38.55, "end", -6),
+                                  ("Alamosa", -105.87, 37.47, "start", 6), ("Lamar", -102.62, 38.09, "end", -6)]:
+        o.append(f'<circle cx="{X(lo):.1f}" cy="{Y(la):.1f}" r="2.6" fill="#FBF6EA" stroke="{SEP}" stroke-width="1.2"/>'
+                 f'<text x="{X(lo)+dx:.1f}" y="{Y(la)+3.5:.1f}" text-anchor="{anc}" class="town" paint-order="stroke" stroke="#F4EAD5" stroke-width="3">{name}</text>')
+    o.append(f'<rect x="{X(X0):.1f}" y="{Y(Y1):.1f}" width="{X(X1)-X(X0):.1f}" height="{Y(Y0)-Y(Y1):.1f}" fill="none" stroke="{SEP}" stroke-width="2.2"/>'
+             f'<rect x="{X(X0)-4:.1f}" y="{Y(Y1)-4:.1f}" width="{X(X1)-X(X0)+8:.1f}" height="{Y(Y0)-Y(Y1)+8:.1f}" fill="none" stroke="{SEP}" stroke-width=".7"/>')
+    ax, ay = W - pad - 22, pad + 30
+    o.append(f'<path d="M{ax},{ay-20} l6,20 l-6,-5 l-6,5 z" fill="{SEP}"/><text x="{ax}" y="{ay+12}" text-anchor="middle" class="lab">N</text>')
+    mi = lambda m: m / (69 * math.cos(math.radians(39))) / (X1 - X0) * (W - 2 * pad)
+    sx, sy = W - pad - 12 - mi(100), H - pad - 12
+    o.append(f'<path d="M{sx:.1f},{sy} h{mi(100):.1f}" stroke="{SEP}" stroke-width="1.5"/>'
+             f'<path d="M{sx:.1f},{sy-3} v6 M{sx+mi(50):.1f},{sy-3} v6 M{sx+mi(100):.1f},{sy-3} v6" stroke="{SEP}"/>'
+             f'<text x="{sx+mi(50):.1f}" y="{sy-6}" text-anchor="middle" class="ax">100 miles</text></svg>')
+    return "".join(o)
+
+def flight(p):
+    W, H, L, R, T, B, lo, hi = 460, 210, 18, 14, 24, 34, 75, 305
+    X = lambda d: L + (d - lo) / (hi - lo) * (W - L - R)
+    rows = [("queens", "queen", RUST), ("workers", "worker", MUST), ("males", "male", TEAL)]
+    if p["cuckoo"]: rows = [("females", "female", RUST), ("males", "male", TEAL)]
+    rows = [r for r in rows if p.get(f"flight_{r[1]}_p50")] or [("all records", "all", INK)]
+    base = H - B; o = [f'<svg viewBox="0 0 {W} {H}" class="sp-flight" role="img" aria-label="Seasonal activity by caste">']
+    for k, (lab, key, col) in enumerate(rows):
+        a, m, c = p[f"flight_{key}_p10"], p[f"flight_{key}_p50"], p[f"flight_{key}_p90"]
+        sl, sr = max((m - a) / 1.2816, 6), max((c - m) / 1.2816, 6)   # split normal through the 10/50/90% dates
+        hpk = (H - T - B) * (0.95 - 0.1 * k)
+        pts = [(X(d), base - hpk * math.exp(-0.5 * ((d - m) / (sl if d < m else sr)) ** 2)) for d in range(lo, hi + 1, 2)]
+        path = f"M{X(lo):.1f},{base} " + " ".join(f"L{x:.1f},{y:.1f}" for x, y in pts) + f" L{X(hi):.1f},{base} Z"
+        o.append(f'<path d="{path}" fill="{col}" fill-opacity=".38" stroke="{col}" stroke-width="2">'
+                 f'<title>{lab.capitalize()}: most records {doy(a)} – {doy(c)}, peak around {doy(m)}</title></path>'
+                 f'<text x="{X(m):.1f}" y="{base-hpk-7:.1f}" text-anchor="middle" class="lab it" fill="{col}">{lab}</text>')
+    o.append(f'<line x1="{L}" x2="{W-R}" y1="{base}" y2="{base}" stroke="{SEP}" stroke-width="1.5"/>')
+    for mname, d in [("Apr", 91), ("May", 121), ("Jun", 152), ("Jul", 182), ("Aug", 213), ("Sep", 244), ("Oct", 274)]:
+        o.append(f'<line x1="{X(d):.1f}" x2="{X(d):.1f}" y1="{base}" y2="{base+5}" stroke="{SEP}"/>'
+                 f'<text x="{X(d+15):.1f}" y="{base+19}" text-anchor="middle" class="ax">{mname}</text>')
+    return "".join(o) + "</svg>"
+
+def zones(p):
+    zs = [("plains", "Plains", MUST), ("foothills", "Foothills", OLV), ("montane", "Montane", TEAL), ("subalpine", "Subalpine", "#1E4A4D"), ("alpine", "Alpine", INK)]
+    bar = "".join(f'<span style="width:{p["pct_zone_"+k]}%;background:{c}" title="{lab}: {p["pct_zone_"+k]:.0f}% of locations"></span>' for k, lab, c in zs if p["pct_zone_" + k] > 0)
+    key = "".join(f'<span><i style="background:{c}"></i>{lab} {p["pct_zone_"+k]:.0f}%</span>' for k, lab, c in zs if p["pct_zone_" + k] >= 1)
+    return (f'<div class="sp-zbar">{bar}</div><div class="sp-key">{key}</div>'
+            f'<p class="sp-small">Median elevation {fmt(p["elev_median_m"])} m ({fmt(p["elev_median_m"]*3.281)} ft); '
+            f'middle 90% of locations {fmt(p["elev_p05_m"])}–{fmt(p["elev_p95_m"])} m.</p>')
+
+AUTH = {"Bombus huntii": "Greene, 1860", "Bombus occidentalis": "Greene, 1858", "Bombus kirbiellus": "Curtis, 1835", "Bombus insularis": "(Smith, 1861)"}
+
+def page(sp, p, slug):
+    t = p["trend"]; tr = t.get("trend", "")
+    if t.get("main_or") in (None, "NA") or tr == "too few events to model":
+        trend_md = f"Too few records to estimate a trend ({t.get('events_historical', 0)} collecting events before 2000, {t.get('events_recent', 0)} since 2015)."
+    else:
+        word, cls = {"consistent increase": ("INCREASING", "up"), "consistent decline": ("DECLINING", "down"), "unclear": ("NO CLEAR TREND", "flat")}[tr]
+        trend_md = (f"[{word}]{{.sp-stamp .{cls}}}\n\n"
+                    f"Share of Colorado bumble bee records: **{t['share_historical']*100:.0f}%** before 2000 → **{t['share_recent']*100:.0f}%** since 2015, "
+                    f"comparing like-for-like places and data sources (odds ratio {t['main_or']:.2f}, 95% CI {t['main_lo']:.2f}–{t['main_hi']:.2f}; "
+                    f"{t['n_agree']} of {t['n_checks']} checks agree).\n\n[Change in share of records, not population size.]{{.sp-small}}")
+    mm = " · ".join(x for x in [f'queen {p["queen_mm"]} mm' if p["queen_mm"] else "", f'worker {p["worker_mm"]} mm' if p["worker_mm"] else "",
+                                f'female {p["female_mm"]} mm' if p["female_mm"] else "", f'male {p["male_mm"]} mm' if p["male_mm"] else ""] if x)
+    nesting = p["nesting_wright"] or p["nesting"]
+    rows = [("Size", f'{p["size_class"]} ({mm})'), ("Tongue", p["tongue_length"]),
+            ("Nesting", "none of its own (lays eggs in other bumble bees' nests)" if p["cuckoo"] else nesting),
+            ("Males find mates by", p["mate_search"]), ("Habitat", p["habitat"]), ("Range", p["range_status"]),
+            ("Hosts" if p["cuckoo"] else "Cuckoo parasites", p["hosts"] if p["cuckoo"] else p["social_parasites"])]
+    traits = "\n".join(f"| {a} | {b} |" for a, b in rows if b and b != "unknown")
+    stamps = " ".join(x for x in [f'[{p["co_srank"]} Colorado]{{.sp-stamp}}' if p["co_srank"] else "",
+                                  f'[IUCN {p["iucn_code"]}]{{.sp-stamp}}' if p["iucn_code"] else "",
+                                  "[Cuckoo]{.sp-stamp}" if p["cuckoo"] else ""] if x)
+    flowers = ", ".join(f"*{g.strip()}*" for g in (p["food_plants"] or "").split(",") if g.strip())
+    ph = p["photo"]
+    return f'''---
+pagetitle: "{sp} · FRSBEE Lab"
+description: "{p["common_name"]}: Colorado range, flight season, and natural history (draft)."
+search: false
+image: ../../{ph["file"]}
+# PILOT species profile. Edit anything below freely; the figures come from the _fig-*.md files
+# (regenerated by scripts/make_species_pages.py, which never overwrites this page).
+---
+
+::: {{.sp}}
+[PLATE {p["rank"]}]{{.sp-plate}}
+
+[*{sp}* {AUTH.get(sp, "")}]{{.sp-name}}
+
+[{p["common_name"]} · subgenus *{p["subgenus"]}*]{{.sp-common}}
+
+{stamps}
+
+:::: {{.sp-top}}
+::::: {{.sp-photo}}
+![]({"../../" + ph["file"]}){{fig-alt="{sp}"}}
+
+[{esc(ph["attribution"]).replace("(c)", "©")} · [iNaturalist ↗]({ph["url"]})]{{.sp-credit}}
+:::::
+
+::::: {{.sp-label}}
+[COLORADO RECORDS]{{.sp-label-h}}
+
+```{{=html}}
+<div class="sp-stats"><div><b>{fmt(p["n_records"])}</b>records</div><div><b>{fmt(p["n_events"])}</b>collecting events</div><div><b>{p["n_counties"]}</b>of 64 counties</div><div><b>{p["first_year"]}–{p["last_year"]}</b>years</div></div>
+```
+
+[#{p["rank"]} of 24 Colorado species by records ({p["pct_of_records"]:.1f}% of all bumble bee records).]{{.sp-small}}
+
+| | |
+|---|---|
+{traits}
+: {{.sp-traits}}
+:::::
+::::
+
+### Notes
+
+*ID tips and lab notes coming soon.*
+
+:::: {{.sp-grid}}
+::::: {{}}
+### Fig. 1. General range in Colorado
+{{{{< include _fig-range.md >}}}}
+
+[Stippling shows the general range, densest where the species makes up more of the bumble bees recorded; smoothed from county records.]{{.sp-small}}
+:::::
+
+::::: {{}}
+### Fig. 2. When it flies
+{{{{< include _fig-flight.md >}}}}
+
+[Approximate seasonal activity, smoothed from Colorado records.]{{.sp-small}}
+
+### Fig. 3. Life zones
+{{{{< include _fig-zones.md >}}}}
+:::::
+::::
+
+### Trend
+
+{trend_md}
+
+### Flowers visited
+
+[{flowers}]{{.sp-flowers}}
+
+[Sources: Williams et al. (2014); Wright et al. (2017); NatureServe; Hatfield et al. (2015); records from BBNA, GBIF and iNaturalist.]{{.sp-src}}
+:::
+'''
+
+def main():
+    made = []
+    for sp, p in DATA["profiles"].items():
+        slug = sp.split()[1]; d = f"bombus/{slug}"; os.makedirs(d, exist_ok=True)
+        for name, body in [("_fig-range.md", range_map(sp)), ("_fig-flight.md", flight(p)), ("_fig-zones.md", zones(p))]:
+            open(f"{d}/{name}", "w").write("<!-- generated by scripts/make_species_pages.py; edits here are overwritten -->\n```{=html}\n" + body + "\n```\n")
+        if not os.path.exists(f"{d}/index.qmd"):
+            open(f"{d}/index.qmd", "w").write(page(sp, p, slug)); made.append(slug)
+    print("figures updated for", len(DATA["profiles"]), "species; new pages:", ", ".join(made) or "none")
+
+if __name__ == "__main__":
+    main()

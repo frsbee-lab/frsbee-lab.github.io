@@ -33,6 +33,7 @@ Each person file has a `group:` (pi, staff, grad, undergrad, or collaborator) th
 | Join / Outreach / First Bumble Bee Contest pages | `join.qmd`, `outreach.qmd`, `first-bumble-bee-contest.qmd` |
 | Research page: theme headings and text (papers and figures fill in automatically) | `data/pages/research-themes.yml` |
 | "Page not found" (404) specimen label | `404.qmd` |
+| Species profiles (pilot, hidden at /bombus/) | `bombus/<species>/index.qmd` — edit freely. Figures are in the `_fig-*.md` files next to it, made by `python3 scripts/make_species_pages.py` from `data/species/` (that script never overwrites an existing page) |
 | Link-preview card (what shows when the site is pasted into Slack, iMessage, etc.) | wording at the top of `R/make-og-card.R`; redraws itself |
 | Personnel page sections, alumni list, lab photos | `people/index.qmd` |
 | Colors, fonts, layout | `theme/textbook.scss` |

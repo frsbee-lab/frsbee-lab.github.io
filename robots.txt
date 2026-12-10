@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /bombus/
+
+Sitemap: https://frsbeelab.org/sitemap.xml

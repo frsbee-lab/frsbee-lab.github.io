@@ -289,3 +289,59 @@ body.frs-post main .quarto-layout-cell img, body.frs-post main .quarto-layout-ce
   background: #FBF6EA; color: #222019; border: 2px solid #222019; box-shadow: 4px 4px 0 rgba(34,32,25,.25);
   padding: 10px 18px; font-size: 15px; letter-spacing: .04em; transition: opacity .6s; }
 .frs-konami-note.out { opacity: 0; }
+
+/* Species profiles (pilot, bombus/) */
+
+.sp { max-width: 1000px; }
+.sp-plate { letter-spacing: .2em; font-size: 13px; margin: 0; }
+.sp-name { display: block; font-size: 40px; margin: 4px 0 0; line-height: 1.15; }
+.sp-common { font-size: 17px; margin: 2px 0 10px; }
+.sp-stamp { color: #222019; display: inline-block; border: 2px solid #222019; padding: 2px 10px; margin: 0 8px 6px 0; font-weight: 700; letter-spacing: .08em; font-size: 13px; transform: rotate(-1.5deg); }
+.sp-top { display: grid; grid-template-columns: 1.05fr 1fr; gap: 28px; margin: 14px 0 28px; }
+.sp-photo { margin: 0; background: #EADFC6; padding: 10px; border: 1px solid rgba(34,32,25,.35); }
+.sp-photo img { width: 100%; height: 360px; object-fit: contain; display: block; }
+.sp-photo figcaption { font-size: 12px; margin-top: 6px; }
+.sp-label { background: #FBF6EA; border: 1px solid #222019; box-shadow: 3px 3px 0 rgba(34,32,25,.15); padding: 14px 18px; }
+.sp-label-h { letter-spacing: .15em; font-size: 12px; margin: 0 0 8px; border-bottom: 1px dashed rgba(34,32,25,.5); padding-bottom: 6px; }
+.sp-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; text-align: center; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+.sp-stats b { display: block; font-size: 20px; letter-spacing: 0; }
+.sp-traits { width: 100%; font-size: 13.5px; margin-top: 10px; border-collapse: collapse; }
+.sp-traits th { text-align: left; font-weight: 700; padding: 4px 10px 4px 0; vertical-align: top; white-space: nowrap; width: 1%; }
+.sp-traits td { padding: 4px 0; border-bottom: 1px dotted rgba(34,32,25,.3); }
+.sp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 36px; }
+.sp h3 { font-size: 15px; letter-spacing: .04em; margin: 14px 0 8px; }
+.sp svg text.ax { font-size: 11px; fill: #222019; font-family: "Courier Prime", "Courier New", monospace; }
+.sp svg text.lab { font-size: 12px; fill: #222019; font-family: "Courier Prime", "Courier New", monospace; }
+.sp-map { width: 100%; }
+.sp-key { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; margin-top: 4px; }
+.sp-key i { display: inline-block; width: 12px; height: 12px; border: 1px solid #222019; margin-right: 5px; vertical-align: -2px; }
+.sp-zbar { display: flex; height: 22px; border: 1px solid #222019; }
+.sp-zbar span { display: block; height: 100%; }
+.sp-small { font-size: 12.5px; opacity: .85; margin: 6px 0; }
+.sp-flowers { font-size: 14px; line-height: 1.7; }
+.sp-src { font-size: 12px; border-top: 1px solid #222019; padding-top: 8px; margin-top: 24px; }
+@media (max-width: 760px) {
+  .sp-top, .sp-grid { grid-template-columns: 1fr; }
+  .sp-name { font-size: 30px; }
+}
+
+.sp-common { display: block; }
+.sp-plate { display: block; }
+.sp-label-h { display: block; }
+.sp-small { display: block; }
+.sp-flowers { display: block; }
+.sp-src { display: block; }
+.sp-stamp.up { color: #2F6F73; border-color: #2F6F73; }
+.sp-stamp.down { color: #A6402B; border-color: #A6402B; }
+.sp-stamp.flat { color: #8F8670; border-color: #8F8670; }
+.sp-photo p { margin: 6px 0 0; font-size: 12px; }
+.sp-photo img { margin: 0; }
+.sp-label table.sp-traits { margin: 10px 0 0; }
+.sp-label table.sp-traits thead { display: none; }
+.sp-traits td:first-child { font-weight: 700; white-space: nowrap; padding-right: 10px; width: 1%; vertical-align: top; }
+.sp svg { font-family: "Courier Prime","Courier New",monospace; }
+.sp svg text.town { font-size: 10.5px; font-style: italic; fill: #3A2F24; }
+.sp svg text.it { font-style: italic; font-size: 13px; }
+.sp svg text.rng { font-size: 8.5px; letter-spacing: .18em; fill: #3A2F24; opacity: .75; }
+.sp-flight { width: 100%; }
+.sp-credit { display: block; font-size: 12px; margin-top: 6px; }

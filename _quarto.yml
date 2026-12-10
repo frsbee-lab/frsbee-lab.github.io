@@ -8,6 +8,7 @@ project:
     - images/
     - theme/*.png
     - theme/konami.js
+    - robots.txt
     - data/downloads/
 
 website:
