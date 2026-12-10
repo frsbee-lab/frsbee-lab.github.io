@@ -159,13 +159,55 @@ def flight(p):
                  f'<text x="{X(d+15):.1f}" y="{base+19}" text-anchor="middle" class="ax">{mname}</text>')
     return "".join(o) + "</svg>"
 
+# Approximate Colorado life-zone boundaries (m) used to draw the mountain; the percentages come from the data
+ZONES = [("plains", "Plains", MUST, 1000, 1830), ("foothills", "Foothills", OLV, 1830, 2440),
+         ("montane", "Montane", TEAL, 2440, 2900), ("subalpine", "Subalpine", "#1E4A4D", 2900, 3500),
+         ("alpine", "Alpine", "#8F8670", 3500, 4500)]
+PROFILE = [(0, 1200), (.10, 1330), (.22, 1560), (.30, 1800), (.36, 2150), (.42, 2500), (.47, 2750), (.52, 3050), (.56, 3330),
+           (.60, 3650), (.63, 3930), (.655, 4300), (.68, 4120), (.70, 4180), (.735, 3880), (.78, 3550), (.84, 3200), (.92, 2900), (1, 2700)]
+
 def zones(p):
-    zs = [("plains", "Plains", MUST), ("foothills", "Foothills", OLV), ("montane", "Montane", TEAL), ("subalpine", "Subalpine", "#1E4A4D"), ("alpine", "Alpine", INK)]
-    bar = "".join(f'<span style="width:{p["pct_zone_"+k]}%;background:{c}" title="{lab}: {p["pct_zone_"+k]:.0f}% of locations"></span>' for k, lab, c in zs if p["pct_zone_" + k] > 0)
-    key = "".join(f'<span><i style="background:{c}"></i>{lab} {p["pct_zone_"+k]:.0f}%</span>' for k, lab, c in zs if p["pct_zone_" + k] >= 1)
-    return (f'<div class="sp-zbar">{bar}</div><div class="sp-key">{key}</div>'
-            f'<p class="sp-small">Median elevation {fmt(p["elev_median_m"])} m ({fmt(p["elev_median_m"]*3.281)} ft); '
-            f'middle 90% of locations {fmt(p["elev_p05_m"])}–{fmt(p["elev_p95_m"])} m.</p>')
+    """Life zones drawn as a mountain in profile: each band is shaded by the share of locations in it."""
+    W, H, L, R, T, B = 460, 250, 54, 120, 12, 20
+    E0, E1 = 1200, 4400
+    X = lambda f: L + f * (W - L - R); Y = lambda e: T + (E1 - e) / (E1 - E0) * (H - T - B)
+    mt = "M" + " L".join(f"{X(f):.1f},{Y(e):.1f}" for f, e in PROFILE) + f" L{X(1):.1f},{Y(E0):.1f} L{X(0):.1f},{Y(E0):.1f} Z"
+    pmax = max(p["pct_zone_" + k] for k, *_ in ZONES) or 1
+    o = [f'<svg viewBox="0 0 {W} {H}" class="sp-zones" role="img" aria-label="Share of locations in each life zone">',
+         f'<defs><clipPath id="mt"><path d="{mt}"/></clipPath></defs>']
+    for k, lab, col, lo, hi in ZONES:
+        pct = p["pct_zone_" + k]; op = 0.08 + 0.92 * (pct / pmax) ** 0.8
+        o.append(f'<rect x="{L}" y="{Y(min(hi, E1)):.1f}" width="{W-L-R}" height="{Y(max(lo, E0))-Y(min(hi, E1)):.1f}" fill="{col}" '
+                 f'fill-opacity="{op:.2f}" clip-path="url(#mt)"><title>{lab}: {pct:.0f}% of locations</title></rect>')
+        if lo > E0: o.append(f'<line x1="{L}" x2="{W-R}" y1="{Y(lo):.1f}" y2="{Y(lo):.1f}" stroke="{SEP}" stroke-width=".6" stroke-dasharray="2 3" clip-path="url(#mt)"/>')
+        ym = Y((max(lo, E0) + min(hi, E1)) / 2)
+        o.append(f'<text x="{W-R+10}" y="{ym+4:.1f}" class="lab">{lab} <tspan font-weight="700">{pct:.0f}%</tspan></text>'
+                 f'<line x1="{W-R+2}" x2="{W-R+7}" y1="{ym:.1f}" y2="{ym:.1f}" stroke="{SEP}"/>')
+    # a few trees between foothills and treeline
+    random.seed(5)
+    for f, e in PROFILE:
+        pass
+    for t in range(26):
+        f = random.uniform(.36, .92); ground = None
+        for (f1, e1), (f2, e2) in zip(PROFILE, PROFILE[1:]):
+            if f1 <= f <= f2: ground = e1 + (e2 - e1) * (f - f1) / (f2 - f1)
+        if ground is None or not (2100 < ground < 3450): continue
+        x, y = X(f), Y(ground); h = random.uniform(7, 11)
+        o.append(f'<path d="M{x:.1f},{y-h:.1f} l{-h*.32:.1f},{h:.1f} h{h*.64:.1f} z" fill="{OLV}" opacity=".75"/>')
+    o.append(f'<path d="{mt}" fill="none" stroke="{SEP}" stroke-width="1.8" stroke-linejoin="round"/>')
+    # elevation axis (m, with ft)
+    for e in [1500, 2000, 2500, 3000, 3500, 4000]:
+        o.append(f'<line x1="{L-4}" x2="{L}" y1="{Y(e):.1f}" y2="{Y(e):.1f}" stroke="{SEP}"/><text x="{L-7}" y="{Y(e)+3.5:.1f}" text-anchor="end" class="ax">{e:,} m</text>')
+    o.append(f'<line x1="{L}" x2="{L}" y1="{Y(E1):.1f}" y2="{Y(E0):.1f}" stroke="{SEP}"/>')
+    # where this species is found: bracket (middle 90%) + median
+    a, m, b = p["elev_p05_m"], p["elev_median_m"], p["elev_p95_m"]
+    xb = L + 10
+    o.append(f'<line x1="{xb}" x2="{xb}" y1="{Y(b):.1f}" y2="{Y(a):.1f}" stroke="{RUST}" stroke-width="5" stroke-linecap="round">'
+             f'<title>Middle 90% of locations: {fmt(a)}–{fmt(b)} m</title></line>'
+             f'<line x1="{xb}" x2="{X(.98):.1f}" y1="{Y(m):.1f}" y2="{Y(m):.1f}" stroke="{RUST}" stroke-width="1.4" stroke-dasharray="5 3"/>'
+             f'<circle cx="{xb}" cy="{Y(m):.1f}" r="4.5" fill="#FBF6EA" stroke="{RUST}" stroke-width="2"/>'
+             f'<text x="{xb+8}" y="{Y(m)-5:.1f}" class="lab it" fill="{RUST}" paint-order="stroke" stroke="#F4EAD5" stroke-width="3">median {fmt(m)} m ({fmt(m*3.281)} ft)</text>')
+    return "".join(o) + "</svg>"
 
 AUTH = {"Bombus huntii": "Greene, 1860", "Bombus occidentalis": "Greene, 1858", "Bombus kirbiellus": "Curtis, 1835", "Bombus insularis": "(Smith, 1861)"}
 
@@ -272,8 +314,9 @@ def main():
     made = []
     for sp, p in DATA["profiles"].items():
         slug = sp.split()[1]; d = f"bombus/{slug}"; os.makedirs(d, exist_ok=True)
-        for name, body in [("_fig-range.md", range_map(sp)), ("_fig-flight.md", flight(p)), ("_fig-zones.md", zones(p))]:
-            open(f"{d}/{name}", "w").write("<!-- generated by scripts/make_species_pages.py; edits here are overwritten -->\n```{=html}\n" + body + "\n```\n")
+        zcap = "\n\n[Darker bands hold more of the places this bee has been found; the red bar spans the middle 90% of locations. Zone boundaries are approximate.]{.sp-small}\n"
+        for name, body, cap in [("_fig-range.md", range_map(sp), ""), ("_fig-flight.md", flight(p), ""), ("_fig-zones.md", zones(p), zcap)]:
+            open(f"{d}/{name}", "w").write("<!-- generated by scripts/make_species_pages.py; edits here are overwritten -->\n```{=html}\n" + body + "\n```\n" + cap)
         if not os.path.exists(f"{d}/index.qmd"):
             open(f"{d}/index.qmd", "w").write(page(sp, p, slug)); made.append(slug)
     print("figures updated for", len(DATA["profiles"]), "species; new pages:", ", ".join(made) or "none")
