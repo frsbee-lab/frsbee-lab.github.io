@@ -69,11 +69,7 @@ image: ../../images/species/huntii.jpg
 
 ### Trend
 
-[INCREASING]{.sp-stamp .up}
-
-Share of Colorado bumble bee records: **12%** before 2000 → **23%** since 2015, comparing like-for-like places and data sources (odds ratio 2.34, 95% CI 1.84–2.98; 5 of 5 checks agree).
-
-[Change in share of records, not population size.]{.sp-small}
+*Trend analysis in progress.*
 
 ### Flowers visited
 

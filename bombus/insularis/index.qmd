@@ -68,11 +68,7 @@ image: ../../images/species/insularis.jpg
 
 ### Trend
 
-[DECLINING]{.sp-stamp .down}
-
-Share of Colorado bumble bee records: **3%** before 2000 → **2%** since 2015, comparing like-for-like places and data sources (odds ratio 0.56, 95% CI 0.41–0.77; 5 of 5 checks agree).
-
-[Change in share of records, not population size.]{.sp-small}
+*Trend analysis in progress.*
 
 ### Flowers visited
 

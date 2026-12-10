@@ -28,14 +28,12 @@ def load_data():
     """Read the files written by 08_website_export.R in the colorado-bumble-bees project."""
     sp_dir = "data/species"
     prof = {r["species"]: {k: _num(v) for k, v in r.items()} for r in csv.DictReader(open(f"{sp_dir}/08_species_profiles.csv"))}
-    # trend results: from the export if present, otherwise from the earlier dashboard extract
-    old = json.load(open(f"{sp_dir}/pilot-profiles.json"))["profiles"] if os.path.exists(f"{sp_dir}/pilot-profiles.json") else {}
     for sp, p in prof.items():
         if p.get("trend") is not None:
             p["trend"] = {k: p.get(k) for k in ["trend", "main_or", "main_lo", "main_hi", "n_agree", "n_checks",
                                                  "share_historical", "share_recent", "events_historical", "events_recent"]}
         else:
-            p["trend"] = old.get(sp, {}).get("trend", {"trend": "too few events to model"})
+            p["trend"] = None   # trend results not exported (provisional): pages say so
         p["photo"] = {"file": f"images/species/{p['photo_file']}", "attribution": p.get("photo_attribution") or "",
                       "url": p.get("photo_url") or ""} if p.get("photo_file") else None
         for k in ["queen_mm", "worker_mm", "female_mm", "male_mm"]:
@@ -272,8 +270,10 @@ def zones(p):
 AUTH = {"Bombus huntii": "Greene, 1860", "Bombus occidentalis": "Greene, 1858", "Bombus kirbiellus": "Curtis, 1835", "Bombus insularis": "(Smith, 1861)"}
 
 def page(sp, p, slug):
-    t = p["trend"]; tr = t.get("trend", "")
-    if t.get("main_or") in (None, "NA") or tr == "too few events to model":
+    t = p["trend"] or {}; tr = t.get("trend", "")
+    if not t:
+        trend_md = "*Trend analysis in progress.*"
+    elif t.get("main_or") in (None, "NA") or tr == "too few events to model":
         trend_md = f"Too few records to estimate a trend ({t.get('events_historical', 0)} collecting events before 2000, {t.get('events_recent', 0)} since 2015)."
     else:
         word, cls = {"consistent increase": ("INCREASING", "up"), "consistent decline": ("DECLINING", "down"), "unclear": ("NO CLEAR TREND", "flat")}[tr]
