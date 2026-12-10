@@ -52,7 +52,14 @@ def load_data():
     for f in json.load(open(f"{sp_dir}/08_counties.geojson"))["features"]:
         g = f["geometry"]; polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
         geo[f["properties"]["county_fips"]] = [ring for poly in polys for ring in poly[:1]]
-    return {"profiles": prof, "county_events": county, "rich": {"all": totals}, "flight": flight}, geo
+    # optional 10 km grid (sharper maps); falls back to county totals if absent
+    grid = gtot = None
+    if os.path.exists(f"{sp_dir}/08_grid10km_species.csv"):
+        grid = {}
+        for r in csv.DictReader(open(f"{sp_dir}/08_grid10km_species.csv")):
+            grid.setdefault(r["species"], {})[(r["cell_x"], r["cell_y"])] = (float(r["cell_lon"]), float(r["cell_lat"]), int(r["events"]))
+        gtot = {(r["cell_x"], r["cell_y"]): int(r["events"]) for r in csv.DictReader(open(f"{sp_dir}/08_grid10km_totals.csv"))}
+    return {"profiles": prof, "county_events": county, "rich": {"all": totals}, "flight": flight, "grid": grid, "grid_totals": gtot}, geo
 
 DATA, GEO = load_data()
 X0, X1, Y0, Y1 = -109.06, -102.04, 36.99, 41.01
@@ -90,33 +97,42 @@ LABELS = {"Front Range": (-105.35, 40.55, -75), "San Juan Mts.": (-107.55, 37.62
           "Sawatch Range": (-106.72, 38.80, -78), "Sangre de Cristo": (-105.20, 37.62, -62)}
 
 def range_map(sp, seed=1):
-    cs = DATA["county_events"][sp]; tot = DATA["rich"]["all"]
     W, H, pad = 460, 340, 26
     X = lambda lo: pad + (lo - X0) / (X1 - X0) * (W - 2 * pad)
     Y = lambda la: pad + (Y1 - la) / (Y1 - Y0) * (H - 2 * pad)
-    # Weight counties by how common the species is among ALL bumble bee collecting events there,
-    # so heavily sampled Boulder/Denver don't dominate every map; then smooth into a general range.
-    frac = {f: (v[0] + 0.5) / (tot[f][1] + 8) for f, v in cs.items() if f in tot}
-    fmax = max(frac.values())
-    random.seed(seed); pts = []
-    for fid, rings in GEO.items():
-        if fid not in frac: continue
-        w = 6 * math.sqrt(frac[fid] / fmax) + 0.4
-        r = max(rings, key=len); xs = [p[0] for p in r]; ys = [p[1] for p in r]
-        k = tries = 0
-        while k < int(5 * w) and tries < 2000:
-            tries += 1
-            px, py = random.uniform(min(xs), max(xs)), random.uniform(min(ys), max(ys))
-            if pip(px, py, r): pts.append((px, py)); k += 1
-    nx, ny, bw = 120, 70, 0.26
+    if DATA.get("grid") and sp in DATA["grid"]:
+        # 10 km cells: weight each occupied cell by the species' share of all bumble bee events there
+        cells = DATA["grid"][sp]; gt = DATA["grid_totals"]
+        share = {k: (e + 0.5) / (gt.get(k, e) + 5) for k, (_, _, e) in cells.items()}
+        smax = max(share.values())
+        pts = [(lo, la, math.sqrt(share[k] / smax)) for k, (lo, la, _) in cells.items()]
+        bw = 0.16
+    else:
+        # county totals: weight counties by how common the species is among ALL bumble bee
+        # collecting events there, then scatter weighted points inside each county
+        cs = DATA["county_events"][sp]; tot = DATA["rich"]["all"]
+        frac = {f: (v[0] + 0.5) / (tot[f][1] + 8) for f, v in cs.items() if f in tot}
+        fmax = max(frac.values())
+        random.seed(seed); pts = []
+        for fid, rings in GEO.items():
+            if fid not in frac: continue
+            w = 6 * math.sqrt(frac[fid] / fmax) + 0.4
+            r = max(rings, key=len); xs = [p[0] for p in r]; ys = [p[1] for p in r]
+            k = tries = 0
+            while k < int(5 * w) and tries < 2000:
+                tries += 1
+                px, py = random.uniform(min(xs), max(xs)), random.uniform(min(ys), max(ys))
+                if pip(px, py, r): pts.append((px, py, 1.0)); k += 1
+        bw = 0.26
+    nx, ny = 120, 70
     grid = [[0.0] * nx for _ in range(ny)]
     for j in range(ny):
         la = Y1 - (j + .5) / ny * (Y1 - Y0)
         for i in range(nx):
             lo = X0 + (i + .5) / nx * (X1 - X0); s = 0
-            for px, py in pts:
+            for px, py, w in pts:
                 dx = (lo - px) * math.cos(math.radians(39)); dy = la - py; d2 = dx * dx + dy * dy
-                if d2 < 9 * bw * bw: s += math.exp(-d2 / (2 * bw * bw))
+                if d2 < 9 * bw * bw: s += w * math.exp(-d2 / (2 * bw * bw))
             grid[j][i] = s
     mx = max(max(r) for r in grid) or 1
     o = [f'<svg viewBox="0 0 {W} {H}" class="sp-map" role="img" aria-label="General range of {esc(sp)} in Colorado">']
