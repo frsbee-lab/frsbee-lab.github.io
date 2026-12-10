@@ -54,7 +54,7 @@ image: ../../images/species/occidentalis.jpg
 ### Fig. 1. General range in Colorado
 {{< include _fig-range.md >}}
 
-[Hatching shows the general range, cross-hatched where the species makes up the largest share of bumble bees recorded; smoothed from county records.]{.sp-small}
+[Hatching shows the general range (smoothed from records in 10 km squares), cross-hatched where it makes up the largest share of bumble bees recorded. Left blank where too few bumble bees of any kind have been recorded.]{.sp-small}
 :::::
 
 ::::: {}
