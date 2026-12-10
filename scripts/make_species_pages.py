@@ -58,8 +58,10 @@ def load_data():
         grid = {}
         for r in csv.DictReader(open(f"{sp_dir}/08_grid10km_species.csv")):
             grid.setdefault(r["species"], {})[(r["cell_x"], r["cell_y"])] = (float(r["cell_lon"]), float(r["cell_lat"]), int(r["events"]))
-        gtot = {(r["cell_x"], r["cell_y"]): int(r["events"]) for r in csv.DictReader(open(f"{sp_dir}/08_grid10km_totals.csv"))}
-    return {"profiles": prof, "county_events": county, "rich": {"all": totals}, "flight": flight, "grid": grid, "grid_totals": gtot}, geo
+        gt_rows = list(csv.DictReader(open(f"{sp_dir}/08_grid10km_totals.csv")))
+        gtot = {(r["cell_x"], r["cell_y"]): int(r["events"]) for r in gt_rows}
+        gcells = {(r["cell_x"], r["cell_y"]): (float(r["cell_lon"]), float(r["cell_lat"])) for r in gt_rows}
+    return {"profiles": prof, "county_events": county, "rich": {"all": totals}, "flight": flight, "grid": grid, "grid_totals": gtot, "grid_cells": gcells if grid else None}, geo
 
 DATA, GEO = load_data()
 X0, X1, Y0, Y1 = -109.06, -102.04, 36.99, 41.01
@@ -107,6 +109,9 @@ def range_map(sp, seed=1):
         smax = max(share.values())
         pts = [(lo, la, math.sqrt(share[k] / smax)) for k, (lo, la, _) in cells.items()]
         bw = 0.16
+        # where sampled: share of nearby sampled cells where the species was found (outer range line)
+        allc = DATA["grid_cells"]
+        occ_pts = [(lo, la, 1.0 if k in cells else 0.0) for k, (lo, la) in allc.items()]
     else:
         # county totals: weight counties by how common the species is among ALL bumble bee
         # collecting events there, then scatter weighted points inside each county
@@ -124,6 +129,7 @@ def range_map(sp, seed=1):
                 px, py = random.uniform(min(xs), max(xs)), random.uniform(min(ys), max(ys))
                 if pip(px, py, r): pts.append((px, py, 1.0)); k += 1
         bw = 0.26
+        occ_pts = None
     nx, ny = 120, 70
     grid = [[0.0] * nx for _ in range(ny)]
     for j in range(ny):
@@ -135,6 +141,18 @@ def range_map(sp, seed=1):
                 if d2 < 9 * bw * bw: s += w * math.exp(-d2 / (2 * bw * bw))
             grid[j][i] = s
     mx = max(max(r) for r in grid) or 1
+    occ = None
+    if occ_pts:
+        obw = 0.2; occ = [[0.0] * nx for _ in range(ny)]
+        for j in range(ny):
+            la = Y1 - (j + .5) / ny * (Y1 - Y0)
+            for i in range(nx):
+                lo = X0 + (i + .5) / nx * (X1 - X0); num = den = 0
+                for px, py, o_ in occ_pts:
+                    dx = (lo - px) * math.cos(math.radians(39)); dy = la - py; d2 = dx * dx + dy * dy
+                    if d2 < 9 * obw * obw:
+                        kk = math.exp(-d2 / (2 * obw * obw)); num += o_ * kk; den += kk
+                occ[j][i] = num / den if den > 0.6 else 0
     o = [f'<svg viewBox="0 0 {W} {H}" class="sp-map" role="img" aria-label="General range of {esc(sp)} in Colorado">']
     for la in [37, 38, 39, 40, 41]:
         o.append(f'<line x1="{pad}" x2="{W-pad}" y1="{Y(la):.1f}" y2="{Y(la):.1f}" stroke="{SEP}" stroke-width=".4" stroke-dasharray="1 3"/>'
@@ -161,16 +179,20 @@ def range_map(sp, seed=1):
     cells = lambda t: "".join(f'<rect x="{pad+i*cw-.6:.1f}" y="{pad+j*ch-.6:.1f}" width="{cw+1.2:.1f}" height="{ch+1.2:.1f}"/>'
                               for j in range(ny) for i in range(nx) if grid[j][i] / mx >= t)
     sid = sp.split()[1]
+    OCC_T = 0.22
+    outer = ("".join(f'<rect x="{pad+i*cw-.6:.1f}" y="{pad+j*ch-.6:.1f}" width="{cw+1.2:.1f}" height="{ch+1.2:.1f}"/>'
+                     for j in range(ny) for i in range(nx) if occ[j][i] >= OCC_T or grid[j][i] / mx >= 0.25)
+             if occ else cells(0.12))
     goo = '<feGaussianBlur stdDeviation="3.2"/><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -10"/>'
     o.append(f'''<defs><filter id="goo-{sid}" x="-5%" y="-5%" width="110%" height="110%">{goo}</filter>
 <filter id="edge-{sid}" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="3.2"/><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -10" result="b"/><feMorphology in="b" operator="erode" radius="1.2" result="e"/><feComposite in="b" in2="e" operator="out"/></filter>
 <pattern id="h1-{sid}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="6" stroke="{RUST}" stroke-width="1.4"/></pattern>
 <pattern id="h2-{sid}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><line x1="0" y1="0" x2="0" y2="6" stroke="{RUST}" stroke-width="1.4"/></pattern>
-<mask id="m1-{sid}"><g fill="white" filter="url(#goo-{sid})">{cells(0.12)}</g></mask>
+<mask id="m1-{sid}"><g fill="white" filter="url(#goo-{sid})">{outer}</g></mask>
 <mask id="m2-{sid}"><g fill="white" filter="url(#goo-{sid})">{cells(0.45)}</g></mask></defs>''')
     o.append(f'<rect width="{W}" height="{H}" fill="url(#h1-{sid})" opacity=".55" mask="url(#m1-{sid})"/>'
              f'<rect width="{W}" height="{H}" fill="url(#h2-{sid})" opacity=".7" mask="url(#m2-{sid})"/>'
-             f'<g fill="{SEP}" filter="url(#edge-{sid})" opacity=".9">{cells(0.12)}</g>')
+             f'<g fill="{SEP}" filter="url(#edge-{sid})" opacity=".9">{outer}</g>')
     for name, (lo, la, rot) in LABELS.items():
         o.append(f'<text transform="translate({X(lo):.1f} {Y(la):.1f}) rotate({rot})" class="rng" paint-order="stroke" stroke="#F4EAD5" stroke-width="2.5" text-anchor="middle">{name.upper()}</text>')
     cd = [(-106.86, 41.0), (-106.7, 40.6), (-106.6, 40.38), (-106.2, 40.45), (-105.85, 40.45), (-105.75, 40.2), (-105.78, 39.8),
@@ -360,7 +382,7 @@ image: ../../{ph["file"]}
 ### Fig. 1. General range in Colorado
 {{{{< include _fig-range.md >}}}}
 
-[Hatching shows the general range, cross-hatched where the species makes up the largest share of bumble bees recorded; smoothed from county records.]{{.sp-small}}
+[Hatching shows the general range (smoothed from records in 10 km squares), cross-hatched where it makes up the largest share of bumble bees recorded. Left blank where too few bumble bees of any kind have been recorded.]{{.sp-small}}
 :::::
 
 ::::: {{}}
