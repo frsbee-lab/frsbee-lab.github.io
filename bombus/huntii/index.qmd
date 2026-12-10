@@ -53,7 +53,7 @@ image: ../../images/species/huntii.jpg
 ### Fig. 1. General range in Colorado
 {{< include _fig-range.md >}}
 
-[Stippling shows the general range, densest where the species makes up more of the bumble bees recorded; smoothed from county records.]{.sp-small}
+[Hatching shows the general range, cross-hatched where the species makes up the largest share of bumble bees recorded; smoothed from county records.]{.sp-small}
 :::::
 
 ::::: {}

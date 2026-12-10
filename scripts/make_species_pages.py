@@ -101,17 +101,21 @@ def range_map(sp, seed=1):
                     o.append(f'<path d="M{cx+side*nxv*1.2:.1f},{cy+side*nyv*1.2:.1f} l{side*nxv*ln+ux*1.2:.1f},{side*nyv*ln+uy*1.2:.1f}" '
                              f'stroke="{SEP}" stroke-width="1" opacity=".5"/>')
                 t += random.uniform(2.2, 3.4)
-    # stipple
-    random.seed(seed + 7)
-    for j in range(ny):
-        for i in range(nx):
-            d = grid[j][i] / mx
-            if d < 0.10: continue
-            p = min(1, 1.25 * d ** 0.85)
-            for _ in range(2):
-                if random.random() < p * 0.55:
-                    lo = X0 + (i + random.random()) / nx * (X1 - X0); la = Y1 - (j + random.random()) / ny * (Y1 - Y0)
-                    o.append(f'<circle cx="{X(lo):.1f}" cy="{Y(la):.1f}" r="{0.9+0.7*d:.2f}" fill="{RUST}"/>')
+    # hatched range (diagonal hatching; cross-hatched where most common) with an inked outline
+    cw, ch = (W - 2 * pad) / nx, (H - 2 * pad) / ny
+    cells = lambda t: "".join(f'<rect x="{pad+i*cw-.6:.1f}" y="{pad+j*ch-.6:.1f}" width="{cw+1.2:.1f}" height="{ch+1.2:.1f}"/>'
+                              for j in range(ny) for i in range(nx) if grid[j][i] / mx >= t)
+    sid = sp.split()[1]
+    goo = '<feGaussianBlur stdDeviation="3.2"/><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -10"/>'
+    o.append(f'''<defs><filter id="goo-{sid}" x="-5%" y="-5%" width="110%" height="110%">{goo}</filter>
+<filter id="edge-{sid}" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="3.2"/><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -10" result="b"/><feMorphology in="b" operator="erode" radius="1.2" result="e"/><feComposite in="b" in2="e" operator="out"/></filter>
+<pattern id="h1-{sid}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="6" stroke="{RUST}" stroke-width="1.4"/></pattern>
+<pattern id="h2-{sid}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><line x1="0" y1="0" x2="0" y2="6" stroke="{RUST}" stroke-width="1.4"/></pattern>
+<mask id="m1-{sid}"><g fill="white" filter="url(#goo-{sid})">{cells(0.12)}</g></mask>
+<mask id="m2-{sid}"><g fill="white" filter="url(#goo-{sid})">{cells(0.45)}</g></mask></defs>''')
+    o.append(f'<rect width="{W}" height="{H}" fill="url(#h1-{sid})" opacity=".55" mask="url(#m1-{sid})"/>'
+             f'<rect width="{W}" height="{H}" fill="url(#h2-{sid})" opacity=".7" mask="url(#m2-{sid})"/>'
+             f'<g fill="{SEP}" filter="url(#edge-{sid})" opacity=".9">{cells(0.12)}</g>')
     for name, (lo, la, rot) in LABELS.items():
         o.append(f'<text transform="translate({X(lo):.1f} {Y(la):.1f}) rotate({rot})" class="rng" paint-order="stroke" stroke="#F4EAD5" stroke-width="2.5" text-anchor="middle">{name.upper()}</text>')
     cd = [(-106.86, 41.0), (-106.7, 40.6), (-106.6, 40.38), (-106.2, 40.45), (-105.85, 40.45), (-105.75, 40.2), (-105.78, 39.8),
@@ -138,7 +142,7 @@ def range_map(sp, seed=1):
     return "".join(o)
 
 def flight(p):
-    W, H, L, R, T, B, lo, hi = 460, 210, 18, 14, 24, 34, 75, 305
+    W, H, L, R, T, B, lo, hi = 460, 210, 18, 14, 24, 34, 45, 305
     X = lambda d: L + (d - lo) / (hi - lo) * (W - L - R)
     rows = [("queens", "queen", RUST), ("workers", "worker", MUST), ("males", "male", TEAL)]
     if p["cuckoo"]: rows = [("females", "female", RUST), ("males", "male", TEAL)]
@@ -154,7 +158,7 @@ def flight(p):
                  f'<title>{lab.capitalize()}: most records {doy(a)} – {doy(c)}, peak around {doy(m)}</title></path>'
                  f'<text x="{X(m):.1f}" y="{base-hpk-7:.1f}" text-anchor="middle" class="lab it" fill="{col}">{lab}</text>')
     o.append(f'<line x1="{L}" x2="{W-R}" y1="{base}" y2="{base}" stroke="{SEP}" stroke-width="1.5"/>')
-    for mname, d in [("Apr", 91), ("May", 121), ("Jun", 152), ("Jul", 182), ("Aug", 213), ("Sep", 244), ("Oct", 274)]:
+    for mname, d in [("Mar", 60), ("Apr", 91), ("May", 121), ("Jun", 152), ("Jul", 182), ("Aug", 213), ("Sep", 244), ("Oct", 274)]:
         o.append(f'<line x1="{X(d):.1f}" x2="{X(d):.1f}" y1="{base}" y2="{base+5}" stroke="{SEP}"/>'
                  f'<text x="{X(d+15):.1f}" y="{base+19}" text-anchor="middle" class="ax">{mname}</text>')
     return "".join(o) + "</svg>"
@@ -284,7 +288,7 @@ image: ../../{ph["file"]}
 ### Fig. 1. General range in Colorado
 {{{{< include _fig-range.md >}}}}
 
-[Stippling shows the general range, densest where the species makes up more of the bumble bees recorded; smoothed from county records.]{{.sp-small}}
+[Hatching shows the general range, cross-hatched where the species makes up the largest share of bumble bees recorded; smoothed from county records.]{{.sp-small}}
 :::::
 
 ::::: {{}}
