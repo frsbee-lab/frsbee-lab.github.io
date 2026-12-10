@@ -61,7 +61,7 @@ image: ../../images/species/kirbiellus.jpg
 ### Fig. 2. When it flies
 {{< include _fig-flight.md >}}
 
-[Approximate seasonal activity, smoothed from Colorado records.]{.sp-small}
+[Bars span the middle 80% of Colorado records; the tick marks the midpoint.]{.sp-small}
 
 ### Fig. 3. Life zones
 {{< include _fig-zones.md >}}

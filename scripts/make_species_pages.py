@@ -142,25 +142,26 @@ def range_map(sp, seed=1):
     return "".join(o)
 
 def flight(p):
-    W, H, L, R, T, B, lo, hi = 460, 210, 18, 14, 24, 34, 45, 305
+    """Flight period as bars: the middle 80% of records (10th-90th percentile dates) with a tick at the midpoint.
+    (With only three dates per caste we can't draw a true seasonal curve - queens, for example, have a spring
+    peak (foundresses) and a fall peak (new queens). Once raw dates are available, swap in a smoothed curve.)"""
+    W, L, R, lo, hi = 460, 92, 12, 60, 305
     X = lambda d: L + (d - lo) / (hi - lo) * (W - L - R)
-    rows = [("queens", "queen", RUST), ("workers", "worker", MUST), ("males", "male", TEAL)]
-    if p["cuckoo"]: rows = [("females", "female", RUST), ("males", "male", TEAL)]
-    rows = [r for r in rows if p.get(f"flight_{r[1]}_p50")] or [("all records", "all", INK)]
-    base = H - B; o = [f'<svg viewBox="0 0 {W} {H}" class="sp-flight" role="img" aria-label="Seasonal activity by caste">']
+    rows = [("Queens", "queen", RUST), ("Workers", "worker", MUST), ("Males", "male", TEAL), ("All records", "all", SEP)]
+    if p["cuckoo"]: rows = [("Females", "female", RUST), ("Males", "male", TEAL), ("All records", "all", SEP)]
+    rows = [r for r in rows if p.get(f"flight_{r[1]}_p50")]
+    H = 30 * len(rows) + 30
+    o = [f'<svg viewBox="0 0 {W} {H}" class="sp-flight" role="img" aria-label="Flight period by caste">']
+    for mname, d in [("Mar", 60), ("Apr", 91), ("May", 121), ("Jun", 152), ("Jul", 182), ("Aug", 213), ("Sep", 244), ("Oct", 274), ("", 305)]:
+        o.append(f'<line x1="{X(d):.1f}" x2="{X(d):.1f}" y1="6" y2="{H-24}" stroke="{SEP}" stroke-width=".5" stroke-dasharray="1 3"/>')
+        if mname: o.append(f'<text x="{X(d+15):.1f}" y="{H-8}" text-anchor="middle" class="ax">{mname}</text>')
+    o.append(f'<line x1="{L}" x2="{W-R}" y1="{H-24}" y2="{H-24}" stroke="{SEP}" stroke-width="1.5"/>')
     for k, (lab, key, col) in enumerate(rows):
-        a, m, c = p[f"flight_{key}_p10"], p[f"flight_{key}_p50"], p[f"flight_{key}_p90"]
-        sl, sr = max((m - a) / 1.2816, 6), max((c - m) / 1.2816, 6)   # split normal through the 10/50/90% dates
-        hpk = (H - T - B) * (0.95 - 0.1 * k)
-        pts = [(X(d), base - hpk * math.exp(-0.5 * ((d - m) / (sl if d < m else sr)) ** 2)) for d in range(lo, hi + 1, 2)]
-        path = f"M{X(lo):.1f},{base} " + " ".join(f"L{x:.1f},{y:.1f}" for x, y in pts) + f" L{X(hi):.1f},{base} Z"
-        o.append(f'<path d="{path}" fill="{col}" fill-opacity=".38" stroke="{col}" stroke-width="2">'
-                 f'<title>{lab.capitalize()}: most records {doy(a)} – {doy(c)}, peak around {doy(m)}</title></path>'
-                 f'<text x="{X(m):.1f}" y="{base-hpk-7:.1f}" text-anchor="middle" class="lab it" fill="{col}">{lab}</text>')
-    o.append(f'<line x1="{L}" x2="{W-R}" y1="{base}" y2="{base}" stroke="{SEP}" stroke-width="1.5"/>')
-    for mname, d in [("Mar", 60), ("Apr", 91), ("May", 121), ("Jun", 152), ("Jul", 182), ("Aug", 213), ("Sep", 244), ("Oct", 274)]:
-        o.append(f'<line x1="{X(d):.1f}" x2="{X(d):.1f}" y1="{base}" y2="{base+5}" stroke="{SEP}"/>'
-                 f'<text x="{X(d+15):.1f}" y="{base+19}" text-anchor="middle" class="ax">{mname}</text>')
+        y = 20 + k * 30; a, m, c = p[f"flight_{key}_p10"], p[f"flight_{key}_p50"], p[f"flight_{key}_p90"]; n = p[f"flight_{key}_n"]
+        o.append(f'<text x="{L-10}" y="{y+4}" text-anchor="end" class="lab{" it" if key != "all" else ""}">{lab}</text>'
+                 f'<rect x="{X(a):.1f}" y="{y-7}" width="{X(c)-X(a):.1f}" height="14" fill="{col}" fill-opacity=".45" stroke="{col}" stroke-width="1.5">'
+                 f'<title>{lab}: {doy(a)} – {doy(c)} (middle 80% of {fmt(n)} records); midpoint {doy(m)}</title></rect>'
+                 f'<line x1="{X(m):.1f}" x2="{X(m):.1f}" y1="{y-11}" y2="{y+11}" stroke="{SEP}" stroke-width="2.5"/>')
     return "".join(o) + "</svg>"
 
 # Approximate Colorado life-zone boundaries (m) used to draw the mountain; the percentages come from the data
@@ -295,7 +296,7 @@ image: ../../{ph["file"]}
 ### Fig. 2. When it flies
 {{{{< include _fig-flight.md >}}}}
 
-[Approximate seasonal activity, smoothed from Colorado records.]{{.sp-small}}
+[Bars span the middle 80% of Colorado records; the tick marks the midpoint.]{{.sp-small}}
 
 ### Fig. 3. Life zones
 {{{{< include _fig-zones.md >}}}}
