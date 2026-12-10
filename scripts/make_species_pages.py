@@ -61,7 +61,8 @@ def load_data():
         gt_rows = list(csv.DictReader(open(f"{sp_dir}/08_grid10km_totals.csv")))
         gtot = {(r["cell_x"], r["cell_y"]): int(r["events"]) for r in gt_rows}
         gcells = {(r["cell_x"], r["cell_y"]): (float(r["cell_lon"]), float(r["cell_lat"])) for r in gt_rows}
-    return {"profiles": prof, "county_events": county, "rich": {"all": totals}, "flight": flight, "grid": grid, "grid_totals": gtot, "grid_cells": gcells if grid else None}, geo
+        gspn = {(r["cell_x"], r["cell_y"]): int(r["species"]) for r in gt_rows}
+    return {"profiles": prof, "county_events": county, "rich": {"all": totals}, "flight": flight, "grid": grid, "grid_totals": gtot, "grid_cells": gcells if grid else None, "grid_species_n": gspn if grid else {}}, geo
 
 DATA, GEO = load_data()
 X0, X1, Y0, Y1 = -109.06, -102.04, 36.99, 41.01
@@ -261,12 +262,14 @@ def flight(p, sp):
 ZONES = [("plains", "Plains", MUST, 1000, 1830), ("foothills", "Foothills", OLV, 1830, 2440),
          ("montane", "Montane", TEAL, 2440, 2900), ("subalpine", "Subalpine", "#1E4A4D", 2900, 3500),
          ("alpine", "Alpine", "#8F8670", 3500, 4500)]
-PROFILE = [(0, 1200), (.10, 1330), (.22, 1560), (.30, 1800), (.36, 2150), (.42, 2500), (.47, 2750), (.52, 3050), (.56, 3330),
-           (.60, 3650), (.63, 3930), (.655, 4300), (.68, 4120), (.70, 4180), (.735, 3880), (.78, 3550), (.84, 3200), (.92, 2900), (1, 2700)]
+# Mountain silhouette as seen facing north: Western Slope on the left (stays fairly high),
+# Front Range dropping to the plains on the right.
+PROFILE = [(0, 2050), (.06, 2250), (.12, 2520), (.18, 2820), (.23, 3180), (.27, 3560), (.30, 3880), (.325, 4300), (.345, 4110),
+           (.365, 4190), (.40, 3820), (.45, 3350), (.51, 2900), (.57, 2480), (.63, 2120), (.69, 1860), (.78, 1620), (.88, 1440), (1, 1260)]
 
 def zones(p):
     """Life zones drawn as a mountain in profile: each band is shaded by the share of locations in it."""
-    W, H, L, R, T, B = 460, 250, 54, 120, 12, 20
+    W, H, L, R, T, B = 560, 250, 150, 118, 12, 20
     E0, E1 = 1200, 4400
     X = lambda f: L + f * (W - L - R); Y = lambda e: T + (E1 - e) / (E1 - E0) * (H - T - B)
     mt = "M" + " L".join(f"{X(f):.1f},{Y(e):.1f}" for f, e in PROFILE) + f" L{X(1):.1f},{Y(E0):.1f} L{X(0):.1f},{Y(E0):.1f} Z"
@@ -286,7 +289,7 @@ def zones(p):
     for f, e in PROFILE:
         pass
     for t in range(26):
-        f = random.uniform(.36, .92); ground = None
+        f = random.uniform(.05, .72); ground = None
         for (f1, e1), (f2, e2) in zip(PROFILE, PROFILE[1:]):
             if f1 <= f <= f2: ground = e1 + (e2 - e1) * (f - f1) / (f2 - f1)
         if ground is None or not (2100 < ground < 3450): continue
@@ -295,8 +298,9 @@ def zones(p):
     o.append(f'<path d="{mt}" fill="none" stroke="{SEP}" stroke-width="1.8" stroke-linejoin="round"/>')
     # elevation axis (m, with ft)
     for e in [1500, 2000, 2500, 3000, 3500, 4000]:
-        o.append(f'<line x1="{L-4}" x2="{L}" y1="{Y(e):.1f}" y2="{Y(e):.1f}" stroke="{SEP}"/><text x="{L-7}" y="{Y(e)+3.5:.1f}" text-anchor="end" class="ax">{e:,} m</text>')
-    o.append(f'<line x1="{L}" x2="{L}" y1="{Y(E1):.1f}" y2="{Y(E0):.1f}" stroke="{SEP}"/>')
+        o.append(f'<line x1="{L-4}" x2="{L}" y1="{Y(e):.1f}" y2="{Y(e):.1f}" stroke="{SEP}"/><text x="{L-7}" y="{Y(e)+3.5:.1f}" text-anchor="end" class="ax">{e:,} m ({round(e*3.281, -2):,.0f} ft)</text>')
+    o.append(f'<line x1="{L}" x2="{L}" y1="{Y(E1):.1f}" y2="{Y(E0):.1f}" stroke="{SEP}"/>'
+)
     # where this species is found: bracket (middle 90%) + median
     a, m, b = p["elev_p05_m"], p["elev_median_m"], p["elev_p95_m"]
     xb = L + 10
@@ -408,6 +412,172 @@ image: ../../{ph["file"]}
 :::
 '''
 
+# ---- Landing page (bombus/index.qmd) -------------------------------------------------------------
+ZONE_COL = {k: c for k, _, c, _, _ in [("plains", "", MUST, 0, 0), ("foothills", "", OLV, 0, 0), ("montane", "", TEAL, 0, 0),
+                                         ("subalpine", "", "#1E4A4D", 0, 0), ("alpine", "", "#8F8670", 0, 0)]}
+ZB = [("plains", 1830), ("foothills", 2440), ("montane", 2900), ("subalpine", 3500), ("alpine", 9999)]
+def zone_of(e): return next(z for z, hi in ZB if e < hi)
+def epithet(sp): return sp.split()[1]
+
+def bee_icon(size=64, col=MUST):
+    """Generic placeholder bee (until the artist's drawings arrive)."""
+    return (f'<svg viewBox="0 0 64 64" width="{size}" height="{size}" class="sp-bee" aria-hidden="true">'
+            f'<ellipse cx="22" cy="20" rx="13" ry="8" fill="#FBF6EA" stroke="{SEP}" stroke-width="1.6" transform="rotate(-25 22 20)"/>'
+            f'<ellipse cx="42" cy="20" rx="13" ry="8" fill="#FBF6EA" stroke="{SEP}" stroke-width="1.6" transform="rotate(25 42 20)"/>'
+            f'<ellipse cx="32" cy="38" rx="13" ry="17" fill="{col}" stroke="{SEP}" stroke-width="2"/>'
+            f'<path d="M20 34 h24 M19.5 42 h25" stroke="{SEP}" stroke-width="5"/>'
+            f'<circle cx="32" cy="19" r="7" fill="{SEP}"/>'
+            f'<path d="M28 13 q-4 -7 -8 -8 M36 13 q4 -7 8 -8" stroke="{SEP}" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>')
+
+def elevation_ladder(profs):
+    """All species sorted by median elevation: bar = middle 90% of locations, dot = median, over life-zone bands."""
+    sp_sorted = sorted(profs, key=lambda sp: profs[sp]["elev_median_m"] or 0)
+    n = len(sp_sorted); W, H, L, R, T, B = 900, 390, 150, 46, 14, 100
+    E0, E1 = 1200, 4300
+    X = lambda i: L + (i + .5) * (W - L - R) / n; Y = lambda e: T + (E1 - e) / (E1 - E0) * (H - T - B)
+    o = [f'<svg viewBox="0 0 {W} {H}" class="sp-ladder" role="img" aria-label="Colorado bumble bees by elevation">']
+    lo = E0
+    for z, hi in ZB:
+        top = min(hi, E1)
+        o.append(f'<rect x="{L}" y="{Y(top):.1f}" width="{W-L-R}" height="{Y(lo)-Y(top):.1f}" fill="{ZONE_COL[z]}" fill-opacity=".14"/>'
+                 f'<text x="{L+6}" y="{Y(top)+13:.1f}" class="rng">{z.upper()}</text>')
+        lo = hi
+        if hi > E1: break
+    # faint mountain silhouette (facing north) behind the bars
+    prof = [(f, e) for f, e in PROFILE]
+    mt = "M" + " L".join(f"{L + f*(W-L-R):.1f},{Y(e):.1f}" for f, e in prof) + f" L{W-R},{Y(E0):.1f} L{L},{Y(E0):.1f} Z"
+    o.append(f'<path d="{mt}" fill="{SEP}" fill-opacity=".07" stroke="{SEP}" stroke-opacity=".35" stroke-width="1.2"/>')
+    for e in [1500, 2000, 2500, 3000, 3500, 4000]:
+        o.append(f'<line x1="{L}" x2="{W-R}" y1="{Y(e):.1f}" y2="{Y(e):.1f}" stroke="{SEP}" stroke-width=".4" stroke-dasharray="1 3"/>'
+                 f'<text x="{L-7}" y="{Y(e)+3.5:.1f}" text-anchor="end" class="ax">{e:,} m ({round(e*3.281, -2):,.0f} ft)</text>')
+    for i, sp in enumerate(sp_sorted):
+        p = profs[sp]; a, m, b = p["elev_p05_m"], p["elev_median_m"], p["elev_p95_m"]
+        if m is None: continue
+        col = ZONE_COL[zone_of(m)]; x = X(i)
+        link = os.path.exists(f"bombus/{epithet(sp)}/index.qmd")
+        o.append(f'<g><title>{sp}: median {fmt(m)} m ({fmt(m*3.281)} ft); middle 90% {fmt(a)}–{fmt(b)} m</title>'
+                 f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{Y(b):.1f}" y2="{Y(a):.1f}" stroke="{col}" stroke-width="7" stroke-linecap="round" opacity=".85"/>'
+                 f'<circle cx="{x:.1f}" cy="{Y(m):.1f}" r="4.5" fill="#FBF6EA" stroke="{SEP}" stroke-width="1.8"/></g>')
+        lab = f'<tspan font-style="italic">{epithet(sp)}</tspan>'
+        txt = f'<text transform="translate({x+4:.1f} {Y(E0)+8:.1f}) rotate(60)" class="lab">{lab}</text>'
+        o.append(txt)
+    o.append(f'<line x1="{L}" x2="{W-R}" y1="{Y(E0):.1f}" y2="{Y(E0):.1f}" stroke="{SEP}" stroke-width="1.5"/>')
+    return "".join(o) + "</svg>"
+
+def flight_strips(profs):
+    """Season 'barcode': smoothed collecting events by day of year for every species, sorted by peak."""
+    rows = []
+    for sp in profs:
+        pts = DATA["flight"].get(sp, {}).get("all", [])
+        if sum(c for _, c in pts) < 5: continue
+        ys = [sum(c * math.exp(-0.5 * ((d - x) / 9) ** 2) for x, c in pts) for d in range(60, 306, 3)]
+        mx = max(ys) or 1; rows.append((sp, [y / mx for y in ys], profs[sp]["flight_all_p50"] or 0))
+    rows.sort(key=lambda r: r[2])
+    W, L, R, rh = 900, 150, 46, 13; H = 26 + rh * len(rows)
+    X = lambda d: L + (d - 60) / (305 - 60) * (W - L - R)
+    o = [f'<svg viewBox="0 0 {W} {H}" class="sp-strips" role="img" aria-label="Flight season of each species">']
+    for i, (sp, ys, _) in enumerate(rows):
+        y = 4 + i * rh; cuck = profs[sp]["cuckoo"]
+        o.append(f'<text x="{L-7}" y="{y+rh-3}" text-anchor="end" class="lab it">{epithet(sp)}</text>')
+        for k, v in enumerate(ys):
+            d = 60 + k * 3
+            if v > .04: o.append(f'<rect x="{X(d):.1f}" y="{y+1}" width="{X(d+3)-X(d)+.3:.1f}" height="{rh-2}" fill="{TEAL if cuck else RUST}" fill-opacity="{v:.2f}"/>')
+    for mname, d in [("Mar", 60), ("Apr", 91), ("May", 121), ("Jun", 152), ("Jul", 182), ("Aug", 213), ("Sep", 244), ("Oct", 274), ("Nov", 305)]:
+        o.append(f'<line x1="{X(d):.1f}" x2="{X(d):.1f}" y1="2" y2="{H-20}" stroke="{SEP}" stroke-width=".4" stroke-dasharray="1 3"/>'
+                 f'<text x="{X(d+15):.1f}" y="{H-6}" text-anchor="middle" class="ax">{mname if d < 305 else ""}</text>')
+    return "".join(o) + "</svg>"
+
+def richness_map():
+    """Species recorded per 10 km square, as graduated dots on the same base map."""
+    import re
+    base = range_map("Bombus huntii")
+    base = re.sub(r'<defs><filter id="goo-.*?</defs>', '', base, flags=re.S)
+    base = re.sub(r'<rect width="\d+" height="\d+" fill="url\(#h1-.*?</g>', '<!--DOTS-->', base, flags=re.S)
+    W, H, pad = 460, 340, 26
+    X = lambda lo: pad + (lo - X0) / (X1 - X0) * (W - 2 * pad); Y = lambda la: pad + (Y1 - la) / (Y1 - Y0) * (H - 2 * pad)
+    dots = []
+    for k, (lo, la) in (DATA.get("grid_cells") or {}).items():
+        nsp = DATA["grid_species_n"].get(k, 0)
+        if nsp: dots.append(f'<circle cx="{X(lo):.1f}" cy="{Y(la):.1f}" r="{0.5 + 0.26*nsp:.1f}" fill="{RUST}" fill-opacity=".4" stroke="{RUST}" stroke-width=".5"><title>{nsp} species</title></circle>')
+    return base.replace('<!--DOTS-->', "".join(dots)).replace('aria-label="General range of Bombus huntii in Colorado"', 'aria-label="Species recorded per 10 km square"')
+
+def landing():
+    profs = DATA["profiles"]; d = "bombus"
+    tot_rec = sum(p["n_records"] or 0 for p in profs.values()); tot_ev = sum(p["n_events"] or 0 for p in profs.values())
+    yr0 = min(p["first_year"] for p in profs.values() if p["first_year"]); yr1 = max(p["last_year"] for p in profs.values() if p["last_year"])
+    ncuck = sum(1 for p in profs.values() if p["cuckoo"])
+    nthreat = sum(1 for p in profs.values() if p["iucn_code"] in ("VU", "EN", "CR"))
+    ncounties = len(DATA["rich"]["all"])
+    stats = (f'<div class="sp-stats sp-stats-wide"><div><b>{len(profs)}</b>species</div><div><b>{ncuck}</b>cuckoo species</div>'
+             f'<div><b>{fmt(tot_rec)}</b>records</div><div><b>{fmt(tot_ev)}</b>collecting events</div>'
+             f'<div><b>{yr0}–{yr1}</b>years</div><div><b>{ncounties}</b>of 64 counties</div><div><b>{nthreat}</b>IUCN threatened</div></div>')
+    cards = []
+    for sp in sorted(profs, key=lambda s: profs[s]["rank"] or 99):
+        p = profs[sp]; e = epithet(sp); link = os.path.exists(f"{d}/{e}/index.qmd")
+        z = zone_of(p["elev_median_m"]) if p["elev_median_m"] else ""
+        tags = "".join(t for t in [f'<i class="sp-tag" style="border-color:{ZONE_COL.get(z, SEP)};color:{ZONE_COL.get(z, SEP)}">{z}</i>' if z else "",
+                                   '<i class="sp-tag">cuckoo</i>' if p["cuckoo"] else "",
+                                   f'<i class="sp-tag">IUCN {p["iucn_code"]}</i>' if p["iucn_code"] in ("VU", "EN", "CR") else ""])
+        inner = (f'{bee_icon(64, "#E3C79A" if p["cuckoo"] else MUST)}<span class="sp-card-name"><i>B. {e}</i></span>'
+                 f'<span class="sp-card-common">{esc(p["common_name"] or "")}</span><span class="sp-card-tags">{tags}</span>'
+                 f'<span class="sp-card-more">{"profile →" if link else "coming soon"}</span>')
+        cards.append(f'<a class="sp-card" href="{e}/">{inner}</a>' if link else f'<div class="sp-card sp-card-off">{inner}</div>')
+    for name, body in [("_landing-stats.md", stats), ("_landing-cards.md", '<div class="sp-cards">' + "".join(cards) + "</div>"),
+                       ("_landing-elevation.md", elevation_ladder(profs)), ("_landing-flight.md", flight_strips(profs)),
+                       ("_landing-richness.md", richness_map())]:
+        open(f"{d}/{name}", "w").write("<!-- generated by scripts/make_species_pages.py; edits here are overwritten -->\n```{=html}\n" + body + "\n```\n")
+    if not os.path.exists(f"{d}/index.qmd"):
+        open(f"{d}/index.qmd", "w").write("""---
+pagetitle: "Bumble bees of Colorado · FRSBEE Lab"
+description: "The bumble bees of Colorado: species, elevations, seasons and where they live (draft)."
+search: false
+# DRAFT landing page (hidden: not in the menu, blocked in robots.txt). Edit the text freely;
+# the figures and species cards come from the _landing-*.md files (regenerated by scripts/make_species_pages.py).
+---
+
+::: {.sp}
+[PLATES]{.sp-plate}
+
+[Bumble bees of Colorado]{.sp-name}
+
+[A field guide in progress · FRSBEE Lab]{.sp-common}
+
+*Introduction coming soon.*
+
+{{< include _landing-stats.md >}}
+
+### The species
+
+{{< include _landing-cards.md >}}
+
+[Illustrations coming soon. Species with a finished profile are linked.]{.sp-small}
+
+### Fig. 1. Up the mountain
+
+{{< include _landing-elevation.md >}}
+
+[Each bar spans the middle 90% of the places a species has been found; the dot marks the median. Background bands are Colorado's life zones.]{.sp-small}
+
+### Fig. 2. Through the season
+
+{{< include _landing-flight.md >}}
+
+[Collecting events through the year for each species, smoothed and scaled to each species' own peak; sorted by midpoint. Cuckoo species in teal.]{.sp-small}
+
+### Fig. 3. Where bumble bees have been recorded
+
+::: {.sp-landing-map}
+{{< include _landing-richness.md >}}
+:::
+
+[Dot size: number of bumble bee species recorded in each 10 km square. Large dots partly reflect where people have looked most.]{.sp-small}
+
+[Sources: Williams et al. (2014); Wright et al. (2017); NatureServe; Hatfield et al. (2015); records from BBNA, GBIF and iNaturalist.]{.sp-src}
+:::
+""")
+        return True
+    return False
+
 def main():
     made = []
     for sp in PILOT:
@@ -419,6 +589,7 @@ def main():
         if not os.path.exists(f"{d}/index.qmd"):
             open(f"{d}/index.qmd", "w").write(page(sp, p, slug)); made.append(slug)
     print("figures updated for", len(PILOT), "species; new pages:", ", ".join(made) or "none")
+    print("landing page:", "created" if landing() else "figures updated")
 
 if __name__ == "__main__":
     main()
