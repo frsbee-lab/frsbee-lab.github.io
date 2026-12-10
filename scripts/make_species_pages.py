@@ -4,18 +4,64 @@
 Run from the repo root:   python3 scripts/make_species_pages.py
 (Python 3 standard library only.)
 
-Reads  data/species/pilot-profiles.json  (species data)  and  data/species/co-counties.json (outlines).
+Reads the 08_*.csv / 08_counties.geojson files written by scripts/08_website_export.R in the\ncolorado-bumble-bees project (copied into data/species/). Only species in PILOT get pages.
 Writes, for each species (e.g. bombus/huntii/):
   _fig-range.md, _fig-flight.md, _fig-zones.md   figures - REWRITTEN every run, don't hand-edit
   index.qmd                                       the page - written ONLY IF IT DOESN'T EXIST,
                                                   so your hand edits are never overwritten
 To regenerate a page from scratch, delete its index.qmd and run this again.
 """
-import json, math, os, random, datetime
+import csv, json, math, os, random, datetime
 
 INK = "#222019"; SEP = "#3A2F24"; MUST = "#D9A23B"; RUST = "#A6402B"; OLV = "#6F7A35"; TEAL = "#2F6F73"
-DATA = json.load(open("data/species/pilot-profiles.json"))
-GEO = json.load(open("data/species/co-counties.json"))
+PILOT = ["Bombus huntii", "Bombus occidentalis", "Bombus kirbiellus", "Bombus insularis"]   # species that get pages
+
+def _num(v):
+    if v in ("", "NA", None): return None
+    if v in ("TRUE", "FALSE"): return v == "TRUE"
+    try:
+        f = float(v); return int(f) if f.is_integer() and "." not in v else f
+    except ValueError:
+        return v
+
+def load_data():
+    """Read the files written by 08_website_export.R in the colorado-bumble-bees project."""
+    sp_dir = "data/species"
+    prof = {r["species"]: {k: _num(v) for k, v in r.items()} for r in csv.DictReader(open(f"{sp_dir}/08_species_profiles.csv"))}
+    # trend results: from the export if present, otherwise from the earlier dashboard extract
+    old = json.load(open(f"{sp_dir}/pilot-profiles.json"))["profiles"] if os.path.exists(f"{sp_dir}/pilot-profiles.json") else {}
+    for sp, p in prof.items():
+        if p.get("trend") is not None:
+            p["trend"] = {k: p.get(k) for k in ["trend", "main_or", "main_lo", "main_hi", "n_agree", "n_checks",
+                                                 "share_historical", "share_recent", "events_historical", "events_recent"]}
+        else:
+            p["trend"] = old.get(sp, {}).get("trend", {"trend": "too few events to model"})
+        p["photo"] = {"file": f"images/species/{p['photo_file']}", "attribution": p.get("photo_attribution") or "",
+                      "url": p.get("photo_url") or ""} if p.get("photo_file") else None
+        for k in ["queen_mm", "worker_mm", "female_mm", "male_mm"]:
+            if isinstance(p.get(k), (int, float)): p[k] = str(p[k])
+    county = {}
+    for r in csv.DictReader(open(f"{sp_dir}/08_county_species.csv")):
+        county.setdefault(r["species"], {})[r["county_fips"].zfill(5)] = [int(r["events"]), int(r["records"])]
+    totals = {r["county_fips"].zfill(5): [int(r["species"]), int(r["events"]), int(r["records"])]
+              for r in csv.DictReader(open(f"{sp_dir}/08_county_totals.csv"))}
+    flight = {}
+    for r in csv.DictReader(open(f"{sp_dir}/08_flight_doy.csv")):
+        flight.setdefault(r["species"], {}).setdefault(r["caste_group"], []).append((int(r["doy"]), int(r["events"])))
+    geo = {}
+    for f in json.load(open(f"{sp_dir}/08_counties.geojson"))["features"]:
+        g = f["geometry"]; polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
+        geo[f["properties"]["county_fips"]] = [ring for poly in polys for ring in poly[:1]]
+    # optional 10 km grid (sharper maps); falls back to county totals if absent
+    grid = gtot = None
+    if os.path.exists(f"{sp_dir}/08_grid10km_species.csv"):
+        grid = {}
+        for r in csv.DictReader(open(f"{sp_dir}/08_grid10km_species.csv")):
+            grid.setdefault(r["species"], {})[(r["cell_x"], r["cell_y"])] = (float(r["cell_lon"]), float(r["cell_lat"]), int(r["events"]))
+        gtot = {(r["cell_x"], r["cell_y"]): int(r["events"]) for r in csv.DictReader(open(f"{sp_dir}/08_grid10km_totals.csv"))}
+    return {"profiles": prof, "county_events": county, "rich": {"all": totals}, "flight": flight, "grid": grid, "grid_totals": gtot}, geo
+
+DATA, GEO = load_data()
 X0, X1, Y0, Y1 = -109.06, -102.04, 36.99, 41.01
 
 def fmt(n): return f"{int(round(n)):,}"
@@ -51,33 +97,42 @@ LABELS = {"Front Range": (-105.35, 40.55, -75), "San Juan Mts.": (-107.55, 37.62
           "Sawatch Range": (-106.72, 38.80, -78), "Sangre de Cristo": (-105.20, 37.62, -62)}
 
 def range_map(sp, seed=1):
-    cs = DATA["county_events"][sp]; tot = DATA["rich"]["all"]
     W, H, pad = 460, 340, 26
     X = lambda lo: pad + (lo - X0) / (X1 - X0) * (W - 2 * pad)
     Y = lambda la: pad + (Y1 - la) / (Y1 - Y0) * (H - 2 * pad)
-    # Weight counties by how common the species is among ALL bumble bee collecting events there,
-    # so heavily sampled Boulder/Denver don't dominate every map; then smooth into a general range.
-    frac = {f: (v[0] + 0.5) / (tot[f][1] + 8) for f, v in cs.items() if f in tot}
-    fmax = max(frac.values())
-    random.seed(seed); pts = []
-    for fid, rings in GEO.items():
-        if fid not in frac: continue
-        w = 6 * math.sqrt(frac[fid] / fmax) + 0.4
-        r = max(rings, key=len); xs = [p[0] for p in r]; ys = [p[1] for p in r]
-        k = tries = 0
-        while k < int(5 * w) and tries < 2000:
-            tries += 1
-            px, py = random.uniform(min(xs), max(xs)), random.uniform(min(ys), max(ys))
-            if pip(px, py, r): pts.append((px, py)); k += 1
-    nx, ny, bw = 120, 70, 0.26
+    if DATA.get("grid") and sp in DATA["grid"]:
+        # 10 km cells: weight each occupied cell by the species' share of all bumble bee events there
+        cells = DATA["grid"][sp]; gt = DATA["grid_totals"]
+        share = {k: (e + 0.5) / (gt.get(k, e) + 5) for k, (_, _, e) in cells.items()}
+        smax = max(share.values())
+        pts = [(lo, la, math.sqrt(share[k] / smax)) for k, (lo, la, _) in cells.items()]
+        bw = 0.16
+    else:
+        # county totals: weight counties by how common the species is among ALL bumble bee
+        # collecting events there, then scatter weighted points inside each county
+        cs = DATA["county_events"][sp]; tot = DATA["rich"]["all"]
+        frac = {f: (v[0] + 0.5) / (tot[f][1] + 8) for f, v in cs.items() if f in tot}
+        fmax = max(frac.values())
+        random.seed(seed); pts = []
+        for fid, rings in GEO.items():
+            if fid not in frac: continue
+            w = 6 * math.sqrt(frac[fid] / fmax) + 0.4
+            r = max(rings, key=len); xs = [p[0] for p in r]; ys = [p[1] for p in r]
+            k = tries = 0
+            while k < int(5 * w) and tries < 2000:
+                tries += 1
+                px, py = random.uniform(min(xs), max(xs)), random.uniform(min(ys), max(ys))
+                if pip(px, py, r): pts.append((px, py, 1.0)); k += 1
+        bw = 0.26
+    nx, ny = 120, 70
     grid = [[0.0] * nx for _ in range(ny)]
     for j in range(ny):
         la = Y1 - (j + .5) / ny * (Y1 - Y0)
         for i in range(nx):
             lo = X0 + (i + .5) / nx * (X1 - X0); s = 0
-            for px, py in pts:
+            for px, py, w in pts:
                 dx = (lo - px) * math.cos(math.radians(39)); dy = la - py; d2 = dx * dx + dy * dy
-                if d2 < 9 * bw * bw: s += math.exp(-d2 / (2 * bw * bw))
+                if d2 < 9 * bw * bw: s += w * math.exp(-d2 / (2 * bw * bw))
             grid[j][i] = s
     mx = max(max(r) for r in grid) or 1
     o = [f'<svg viewBox="0 0 {W} {H}" class="sp-map" role="img" aria-label="General range of {esc(sp)} in Colorado">']
@@ -141,27 +196,43 @@ def range_map(sp, seed=1):
              f'<text x="{sx+mi(50):.1f}" y="{sy-6}" text-anchor="middle" class="ax">100 miles</text></svg>')
     return "".join(o)
 
-def flight(p):
-    """Flight period as bars: the middle 80% of records (10th-90th percentile dates) with a tick at the midpoint.
-    (With only three dates per caste we can't draw a true seasonal curve - queens, for example, have a spring
-    peak (foundresses) and a fall peak (new queens). Once raw dates are available, swap in a smoothed curve.)"""
-    W, L, R, lo, hi = 460, 92, 12, 60, 305
+def flight(p, sp):
+    """Seasonal activity per caste: kernel-smoothed collecting events by day of year (Gaussian, ~10-day
+    bandwidth, wider for small samples). Each curve is scaled to its own peak, so shapes compare, not counts."""
+    W, H, L, R, T, B, lo, hi = 460, 220, 18, 14, 30, 34, 45, 320
     X = lambda d: L + (d - lo) / (hi - lo) * (W - L - R)
-    rows = [("Queens", "queen", RUST), ("Workers", "worker", MUST), ("Males", "male", TEAL), ("All records", "all", SEP)]
-    if p["cuckoo"]: rows = [("Females", "female", RUST), ("Males", "male", TEAL), ("All records", "all", SEP)]
-    rows = [r for r in rows if p.get(f"flight_{r[1]}_p50")]
-    H = 30 * len(rows) + 30
-    o = [f'<svg viewBox="0 0 {W} {H}" class="sp-flight" role="img" aria-label="Flight period by caste">']
-    for mname, d in [("Mar", 60), ("Apr", 91), ("May", 121), ("Jun", 152), ("Jul", 182), ("Aug", 213), ("Sep", 244), ("Oct", 274), ("", 305)]:
-        o.append(f'<line x1="{X(d):.1f}" x2="{X(d):.1f}" y1="6" y2="{H-24}" stroke="{SEP}" stroke-width=".5" stroke-dasharray="1 3"/>')
-        if mname: o.append(f'<text x="{X(d+15):.1f}" y="{H-8}" text-anchor="middle" class="ax">{mname}</text>')
-    o.append(f'<line x1="{L}" x2="{W-R}" y1="{H-24}" y2="{H-24}" stroke="{SEP}" stroke-width="1.5"/>')
+    rows = [("queens", "queen", RUST), ("workers", "worker", MUST), ("males", "male", TEAL)]
+    if p["cuckoo"]: rows = [("females", "female", RUST), ("males", "male", TEAL)]
+    fl = DATA["flight"].get(sp, {})
+    rows = [r for r in rows if sum(n for _, n in fl.get(r[1], [])) >= 8] or [("all records", "all", SEP)]
+    base = H - B
+    o = [f'<svg viewBox="0 0 {W} {H}" class="sp-flight" role="img" aria-label="Seasonal activity by caste">']
+    for mname, d in [("Mar", 60), ("Apr", 91), ("May", 121), ("Jun", 152), ("Jul", 182), ("Aug", 213), ("Sep", 244), ("Oct", 274), ("Nov", 305)]:
+        o.append(f'<line x1="{X(d):.1f}" x2="{X(d):.1f}" y1="{base}" y2="{base+5}" stroke="{SEP}"/>'
+                 f'<text x="{X(d+15):.1f}" y="{base+19}" text-anchor="middle" class="ax">{mname}</text>')
+    labels = []
     for k, (lab, key, col) in enumerate(rows):
-        y = 20 + k * 30; a, m, c = p[f"flight_{key}_p10"], p[f"flight_{key}_p50"], p[f"flight_{key}_p90"]; n = p[f"flight_{key}_n"]
-        o.append(f'<text x="{L-10}" y="{y+4}" text-anchor="end" class="lab{" it" if key != "all" else ""}">{lab}</text>'
-                 f'<rect x="{X(a):.1f}" y="{y-7}" width="{X(c)-X(a):.1f}" height="14" fill="{col}" fill-opacity=".45" stroke="{col}" stroke-width="1.5">'
-                 f'<title>{lab}: {doy(a)} – {doy(c)} (middle 80% of {fmt(n)} records); midpoint {doy(m)}</title></rect>'
-                 f'<line x1="{X(m):.1f}" x2="{X(m):.1f}" y1="{y-11}" y2="{y+11}" stroke="{SEP}" stroke-width="2.5"/>')
+        pts = fl.get(key, []); n = sum(c for _, c in pts)
+        bw = max(9.0, 30.0 / n ** 0.35)
+        ys = []
+        for d in range(lo, hi + 1, 2):
+            ys.append(sum(c * math.exp(-0.5 * ((d - x) / bw) ** 2) for x, c in pts))
+        mx = max(ys) or 1; hpk = (H - T - B) * 0.92
+        coords = [(X(d), base - hpk * y / mx) for d, y in zip(range(lo, hi + 1, 2), ys)]
+        path = f"M{X(lo):.1f},{base} " + " ".join(f"L{x:.1f},{y:.1f}" for x, y in coords) + f" L{X(hi):.1f},{base} Z"
+        pk = max(range(len(ys)), key=lambda i: ys[i]); px, py = coords[pk]
+        o.append(f'<path d="{path}" fill="{col}" fill-opacity=".32" stroke="{col}" stroke-width="2">'
+                 f'<title>{lab.capitalize()}: {fmt(n)} collecting events</title></path>')
+        labels.append((px, py, lab, col, n))
+    # labels at each curve's peak, nudged so they don't overlap
+    labels.sort(key=lambda t: t[0]); placed = []
+    for px, py, lab, col, n in labels:
+        y = py - 7
+        while any(abs(px - qx) < 115 and abs(y - qy) < 13 for qx, qy in placed): y -= 13
+        placed.append((px, y))
+        o.append(f'<text x="{px:.1f}" y="{max(y, 11):.1f}" text-anchor="middle" class="lab it" fill="{col}" paint-order="stroke" '
+                 f'stroke="#F4EAD5" stroke-width="3">{lab} <tspan font-size="10" font-style="normal">({fmt(n)})</tspan></text>')
+    o.append(f'<line x1="{L}" x2="{W-R}" y1="{base}" y2="{base}" stroke="{SEP}" stroke-width="1.5"/>')
     return "".join(o) + "</svg>"
 
 # Approximate Colorado life-zone boundaries (m) used to draw the mountain; the percentages come from the data
@@ -296,7 +367,7 @@ image: ../../{ph["file"]}
 ### Fig. 2. When it flies
 {{{{< include _fig-flight.md >}}}}
 
-[Bars span the middle 80% of Colorado records; the tick marks the midpoint.]{{.sp-small}}
+[Collecting events through the season, smoothed; each curve is scaled to its own peak (number of events in brackets).]{{.sp-small}}
 
 ### Fig. 3. Life zones
 {{{{< include _fig-zones.md >}}}}
@@ -317,14 +388,15 @@ image: ../../{ph["file"]}
 
 def main():
     made = []
-    for sp, p in DATA["profiles"].items():
+    for sp in PILOT:
+        p = DATA["profiles"][sp]
         slug = sp.split()[1]; d = f"bombus/{slug}"; os.makedirs(d, exist_ok=True)
         zcap = "\n\n[Darker bands hold more of the places this bee has been found; the red bar spans the middle 90% of locations. Zone boundaries are approximate.]{.sp-small}\n"
-        for name, body, cap in [("_fig-range.md", range_map(sp), ""), ("_fig-flight.md", flight(p), ""), ("_fig-zones.md", zones(p), zcap)]:
+        for name, body, cap in [("_fig-range.md", range_map(sp), ""), ("_fig-flight.md", flight(p, sp), ""), ("_fig-zones.md", zones(p), zcap)]:
             open(f"{d}/{name}", "w").write("<!-- generated by scripts/make_species_pages.py; edits here are overwritten -->\n```{=html}\n" + body + "\n```\n" + cap)
         if not os.path.exists(f"{d}/index.qmd"):
             open(f"{d}/index.qmd", "w").write(page(sp, p, slug)); made.append(slug)
-    print("figures updated for", len(DATA["profiles"]), "species; new pages:", ", ".join(made) or "none")
+    print("figures updated for", len(PILOT), "species; new pages:", ", ".join(made) or "none")
 
 if __name__ == "__main__":
     main()
