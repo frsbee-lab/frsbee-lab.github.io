@@ -5,10 +5,10 @@
 # 2. Put a square-ish photo in images/people/ named the same way, e.g. jane-doe.jpg
 # 3. Fill in the lines below and write a short bio under the dashes.
 title: "Madeline Altland"
-role: "Technician"          # Ph.D. student, M.S. student, Postdoc, Technician, Undergraduate...
+role: "Pollinator Ecology Assistant (NPS)"          # Ph.D. student, M.S. student, Postdoc, Technician, Undergraduate...
 study-areas: "NPS, bumble bees, Rocky Mountain National Park"
 image: ../images/people/madeline-altland.JPG
-group: staff                    # pi, staff, grad, undergrad, or collaborator
+group: collaborator                    # pi, staff, grad, undergrad, or collaborator
 order: 25                      # smaller numbers appear higher in Table 1
 ---
 
