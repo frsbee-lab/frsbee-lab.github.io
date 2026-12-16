@@ -4,6 +4,10 @@
 # `text` can use Markdown: [link text](https://...), *italics*, **bold**.
 # Keep the text in double quotes.
 
+- date: 2026-12-16
+  by: JMM
+  text: "Dr. Michelle Boone's Scientists in the Parks positions for 2027 are posted! See [her post on LinkedIn](https://lnkd.in/p/gxDYHwfN)!"
+
 - date: 2026-12-04
   by: JMM
   text: "Researching and discussing the responsible use of GenAI in Ecology. We recommend [this paper](https://doi.org/10.1002/ece3.74118)."
