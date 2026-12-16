@@ -9,7 +9,7 @@ role: "Pollinator Ecology Assistant (NPS)"          # Ph.D. student, M.S. studen
 study-areas: "NPS, bumble bees, Rocky Mountain National Park"
 image: ../images/people/madeline-altland.JPG
 group: collaborator                    # pi, staff, grad, undergrad, or collaborator
-order: 25                      # smaller numbers appear higher in Table 1
+order: 44                      # smaller numbers appear higher in Table 1
 ---
 
 Madeline (she/her) is a Pollinator Ecology Assistant with NPS Inventory and Assessment Program through the Scientists in Parks program. She recently graduated from Smith College with a B.A. in Biological Sciences. Previously, she worked on bumble bee disease research at the University of Massachusetts Amherst. In her free time, you can find her birding, climbing, or reading. Madeline is based at Rocky Mountain National Park during the field season and Fort Collins in the off season.
