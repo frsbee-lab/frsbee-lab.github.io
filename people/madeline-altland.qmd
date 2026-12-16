@@ -1,0 +1,15 @@
+---
+# HOW TO ADD YOURSELF
+# 1. Copy this file and rename it to your-name.qmd (lowercase, dashes, no spaces), e.g. jane-doe.qmd
+#    Files starting with an underscore (like this one) are ignored by the site.
+# 2. Put a square-ish photo in images/people/ named the same way, e.g. jane-doe.jpg
+# 3. Fill in the lines below and write a short bio under the dashes.
+title: "Madeline Altland"
+role: "Technician"          # Ph.D. student, M.S. student, Postdoc, Technician, Undergraduate...
+study-areas: "NPS, bumble bees, Rocky Mountain National Park"
+image: ../images/people/madeline-altland.JPG
+group: staff                    # pi, staff, grad, undergrad, or collaborator
+order: 25                      # smaller numbers appear higher in Table 1
+---
+
+Madeline (she/her) is a Pollinator Ecology Assistant with NPS Inventory and Assessment Program through the Scientists in Parks program. She recently graduated from Smith College with a B.A. in Biological Sciences. Previously, she worked on bumble bee disease research at the University of Massachusetts Amherst. In her free time, you can find her birding, climbing, or reading. Madeline is based at Rocky Mountain National Park during the field season and Fort Collins in the off season.
