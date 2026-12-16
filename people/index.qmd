@@ -7,7 +7,6 @@ listing:
       - "!index.qmd"
     include:
       group: pi
-    sort: ["order", "title"]
     template: ../theme/people-table.ejs
   - id: staff
     contents:
@@ -15,7 +14,6 @@ listing:
       - "!index.qmd"
     include:
       group: staff
-    sort: ["order", "title"]
     template: ../theme/people-table.ejs
   - id: grad
     contents:
@@ -23,7 +21,6 @@ listing:
       - "!index.qmd"
     include:
       group: grad
-    sort: ["order", "title"]
     template: ../theme/people-table.ejs
   - id: undergrad
     contents:
@@ -31,7 +28,6 @@ listing:
       - "!index.qmd"
     include:
       group: undergrad
-    sort: ["order", "title"]
     template: ../theme/people-table.ejs
   - id: collab
     contents:
@@ -39,7 +35,6 @@ listing:
       - "!index.qmd"
     include:
       group: collaborator
-    sort: ["order", "title"]
     template: ../theme/people-table.ejs
 ---
 

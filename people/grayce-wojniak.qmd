@@ -4,7 +4,6 @@ role: "Undergraduate Researcher"
 study-areas: "Urban bee population genetics"
 image: "../images/people/grayce-wojniak.jpeg"
 group: alumni
-order: 32
 # Imported from molalab.org/people. Edit freely.
 ---
 Grayce (she/her) is a senior undergraduate studying Fish, Wildlife, & Conservation Biology. She is currently working with Laura Lukens studying urban bee population genetics and habitat connectivity around Denver, Colorado. Her previous research focused on native and invasive plant species interactions to inform grassland conservation and drought recovery. In her free time, Grayce enjoys drawing, hiking, and crocheting.

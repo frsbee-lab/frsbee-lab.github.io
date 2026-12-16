@@ -4,7 +4,6 @@ role: "Principal Investigator"
 study-areas: "Bumble bees; movement ecology; urban ecology; forest ecology; pollinator conservation"
 image: ../images/people/john-mola.jpeg
 group: pi
-order: 1
 ---
 
 John (he/him) completed his PhD at the University of California Davis and a postdoc at U.S. Geological Survey. John grew up in Connecticut/Florida and is a first-generation college student. His favorite bee is a frisbee.
