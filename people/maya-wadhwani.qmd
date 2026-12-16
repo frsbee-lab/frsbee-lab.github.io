@@ -3,7 +3,7 @@ title: "Maya Wadhwani"
 role: "Pollinator Ecology Assistant (NPS)"
 study-areas: "Rocky Mountain NP pollinator surveys"
 image: "../images/people/maya-wadhwani.png"
-group: collaborator
+group: alumni
 order: 47
 # Imported from molalab.org/people. Edit freely.
 ---
