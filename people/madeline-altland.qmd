@@ -7,7 +7,7 @@
 title: "Madeline Altland"
 role: "Pollinator Ecology Assistant (NPS)"          # Ph.D. student, M.S. student, Postdoc, Technician, Undergraduate...
 study-areas: "NPS, bumble bees, Rocky Mountain National Park"
-image: ../images/people/madeline-altland.JPG
+image: ../images/people/madeline-altland.jpg
 group: collaborator                    # pi, staff, grad, undergrad, or collaborator
 order: 44                      # smaller numbers appear higher in Table 1
 ---
